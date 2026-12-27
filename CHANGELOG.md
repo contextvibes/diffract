@@ -67,10 +67,10 @@ A line below the table is taken for one of its rows if it reads like one. For
 the index that is eight cells, or a `|` and a finding ID. For the Scorecard it is
 a metric's name before a `|`, so a sentence that opens with `Tags | ` fails there
 too. Two whole tables, each with its header and rule row, still pass, because
-GitHub shows every row of both. The CHECK table and the lens tables are not held
-to this: nothing counts their rows but the finding IDs, which are matched with
-the index either way. A table that GitHub hides for another reason, such as an
-HTML comment around it, still passes.
+GitHub shows every row of both. The lens tables are not held to this; the IDs
+in them are matched with the index wherever the row stands, if it opens with
+`|`. Neither is the CHECK table, whose rows are not checked at all. A table that
+GitHub hides for another reason, such as an HTML comment around it, still passes.
 
 The index is no longer read from inside a fenced block either. A `~~~` block now
 counts as one, a fence is closed only by one of its own kind and at least its

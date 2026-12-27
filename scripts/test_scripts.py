@@ -832,6 +832,15 @@ class Fixtures(unittest.TestCase):
                                     f'{where} table has a header row of {head.count("|") + 1} columns '
                                     f'above a rule row of {rule.count("|") - 1}: GitHub shows no table')
 
+    def test_65_a_header_github_does_not_read_is_no_header(self):
+        for heading, where, _ in self.TABLES:
+            for mark in ('    ', '> '):
+                with self.subTest(f'{where}: {mark!r}'):
+                    self.assert_table_named(
+                        heading, lambda t: [mark + t[0], *t[1:]],
+                        f'{where} table has no header row above its rule row: '
+                        'GitHub shows no table')
+
     def test_65_two_whole_tables_pass(self):
         for heading, _, _ in self.TABLES:
             above, table, below = self.seeded_table(heading)
@@ -857,7 +866,8 @@ class Fixtures(unittest.TestCase):
                 (['p', '', '    ~~~', '', 'y'], '11111'), (['```', '    ```', 'x', '```', 'y'], '00001'),
                 (['- p', '', '    ```', '    x', '    ```', 'y'], '110001'),
                 (['1. p', '   - q', '     ~~~', 'x', '     ~~~', 'y'], '110001'),
-                (['- p', '', 'q', '', '\t```', 'y'], '111111')):
+                (['- p', '', 'q', '', '\t```', 'y'], '111111'),
+                (['* * *', '', '    ~~~', '', 'y'], '11111')):
             with self.subTest(lines):
                 self.assertEqual(''.join(str(int(n)) for n in check_review.outside_fences(lines)), live)
 

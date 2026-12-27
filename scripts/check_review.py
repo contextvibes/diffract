@@ -238,7 +238,7 @@ def table_faults(where, heading, body, is_row):
     tables pass, since GitHub shows every row of both.
     """
     lines = body.split('\n')
-    runs, cut, inside, above = [], [], False, ''
+    runs, cut, inside, above = [], [], False, 0
     for i, (line, cells) in enumerate(zip(lines, row_cells(lines))):
         if cells is None:
             text = ROW_MARK.sub('', line.strip(), count=1)
@@ -249,9 +249,12 @@ def table_faults(where, heading, body, is_row):
             runs[-1].append(cells)
         else:
             runs.append([cells])
-            if len(runs) == 1 and i and is_rule(cells) and '|' in lines[i - 1]:
-                # A header of another width: named as that, not as cut off.
-                above = lines[i - 1].strip()
+            if len(runs) == 1 and i and is_rule(cells):
+                # The line above is no header to GitHub, or it would be in this
+                # run. If it could be a row, its width is what differs. It is
+                # not named as cut off as well.
+                head = loose_row(lines[i - 1]) or []
+                above = len(head) if len(head) > 1 else 0
                 cut = [found for found in cut if found[2] != i - 1]
         inside = cells is not None
     ruled = [len(run) > 1 and is_rule(run[1]) for run in runs]
@@ -266,7 +269,7 @@ def table_faults(where, heading, body, is_row):
         faults.append(f'{where} table has no rule row (|---|) below its first '
                       f'row: GitHub shows no table')
     elif above:
-        faults.append(f'{where} table has a header row of {len(split_loose(above))} '
+        faults.append(f'{where} table has a header row of {above} '
                       f'columns above a rule row of {len(runs[0][0])}: GitHub '
                       f'shows no table')
     else:
@@ -325,6 +328,10 @@ def table_rows(body):
     return table_parts(body)[0]
 
 
+# `* * *` opens like a list item and is a line across the page.
+THEMATIC_BREAK = re.compile(r'([-_*])[ \t]*(?:\1[ \t]*){2,}$')
+
+
 def outside_fences(lines):
     """Per line, whether it sits outside a fenced block.
 
@@ -341,7 +348,8 @@ def outside_fences(lines):
         indent = len(wide) - len(wide.lstrip(' '))
         mark = re.match(r'\s*(`{3,}(?=[^`]*$)|~{3,})', line)
         if fence is None:
-            if re.match(r'\s*(?:[-+*]|\d{1,9}[.)])\s', line) and (listed or indent < 4):
+            if (re.match(r'\s*(?:[-+*]|\d{1,9}[.)])\s', line) and (listed or indent < 4)
+                    and not THEMATIC_BREAK.match(line.strip())):
                 listed = True
             elif line.strip() and not indent:
                 listed = False
