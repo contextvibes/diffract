@@ -92,15 +92,15 @@ def split_row(line):
 # block-level tags opens a block with text after it, any other tag only when it
 # stands alone on the line.
 BLOCK_START = re.compile(
-    r'#{1,6}(?:\s|$)|>|[-+*](?:\s|$)|\d{1,9}[.)](?:\s|$)|```[^`]*$|~~~'
+    r'#{1,6}(?:[ \t]|$)|>|[-+*](?:[ \t]|$)|\d{1,9}[.)](?:[ \t]|$)|`{3,}[^`]*$|~~~'
     r'|([-_*])[ \t]*(?:\1[ \t]*){2,}$|\[\^[^\]\s]+\]:'
-    r'|<!--|<\?|<![A-Z]|<!\[CDATA\[|<(?i:script|pre|style|textarea)(?:\s|>|$)'
+    r'|<!--|<\?|<![A-Z]|<!\[CDATA\[|<(?i:script|pre|style|textarea)(?:[ \t]|>|$)'
     r'|</?(?i:address|article|aside|base|basefont|blockquote|body|caption'
     r'|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption'
     r'|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe'
     r'|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p'
     r'|param|section|source|summary|table|tbody|td|tfoot|th|thead|title|tr'
-    r'|track|ul)(?:\s|/?>|$)'
+    r'|track|ul)(?:[ \t]|/?>|$)'
     r'|</[A-Za-z][A-Za-z0-9-]*\s*>$'
     r'|<[A-Za-z][A-Za-z0-9-]*(?:\s+[A-Za-z_:][\w.:-]*'
     r"""(?:\s*=\s*(?:[^\s"'=<>`]+|'[^']*'|"[^"]*"))?)*\s*/?>$""")

@@ -640,13 +640,14 @@ class Fixtures(unittest.TestCase):
         check, tail = check.split('\n## ', 1)
         rows = [l for l in check.split('\n') if l.startswith('|')]
         self.assertTrue(rows)
-        for shape, loosen in (*self.LOOSE, ('gone', lambda row: '')):
+        none = {'gone': lambda row: '', 'one column': lambda row: '| - |'}
+        for shape, loosen in (*self.LOOSE, *none.items()):
             with self.subTest(shape):
                 loose = '\n'.join(loosen(l) if l in rows else l for l in check.split('\n'))
                 review = self.write('check.md', f'{head}\n## CHECK{loose}\n## {tail}')
                 code, out = self.check(review, SEEDED_ARTIFACT)
-                self.assertEqual(code, 1 if shape == 'gone' else 0, out)
-                self.assertEqual('CHECK section contains no table' in out, shape == 'gone', out)
+                self.assertEqual(code, 1 if shape in none else 0, out)
+                self.assertEqual('CHECK section contains no table' in out, shape in none, out)
 
     def test_64_a_loose_artifact_row_names_the_artifact(self):
         text = read(SEEDED)
@@ -675,6 +676,7 @@ class Fixtures(unittest.TestCase):
                 ('    | x | y |', None), ('\t| x | y |', None), ('', None), ('# x | y', None),
                 ('> x | y', None), ('- x | y', None), ('* x | y', None), ('+ x | y', None),
                 ('-', None), ('7. x | y', None), ('---', None), ('```', None), ('~~~', None),
+                ('````', None), ('````md', None), ('#\u00a0x | y', ['#\u00a0x', 'y']),
                 ('<div>x | y</div>', None), ('<!-- x -->', None), ('|', None),
                 ('[^1]: x', None), ('<br>', None), ('</span>', None),
                 ('<a href="q">', None), ('<source> | y', None), ('<br> x | y', ['<br> x', 'y']),
