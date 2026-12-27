@@ -1,7 +1,7 @@
 # Diffract — A Review Protocol for Human-AI Collaboration
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.5.0-green.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.5.1-green.svg)](CHANGELOG.md)
 
 > **AI is not a tool. It is an agent.**
 > — paraphrasing [Yuval Noah Harari](https://en.wikipedia.org/wiki/Yuval_Noah_Harari),
@@ -108,8 +108,9 @@ You can also use `PROMPT.md` as a checklist for human-only reviews.
 This repository is an [agent skill](https://agentskills.io/specification): a
 folder a coding agent loads when you ask for it by name. Its
 [`SKILL.md`](SKILL.md) tells the agent to read [`PROMPT.md`](PROMPT.md) in
-full and follow it, so the protocol is the one you would paste, but for one
-stricter rule: in a chat the agent must wait for your answer before it starts.
+full and follow it, so the protocol is the one you would paste, but for two
+stricter rules: in a chat the agent must wait for your answer before it starts,
+and it must ask you for a missing fact instead of making one up.
 Nothing here has measured whether a review run this way is any better, and
 starting one by name in a signed-in client has not been tried yet. What was
 tried ran on macOS; Windows and Linux are untried.
@@ -128,12 +129,17 @@ folder is from their documentation; Diffract has not been tried in them:
 git clone https://github.com/contextvibes/diffract ~/.agents/skills/diffract
 ```
 
+To see that it worked, start a new session in Claude Code and type `/`:
+`diffract` is in the list.
+
 Then ask by name: `/diffract docs/design.md` in Claude Code, or "run a Diffract
 review on docs/design.md". The agent is told to propose a goal, a level of
 caution and a rule for evidence, and to wait for your yes.
 
-- **It can change your files.** After that yes it applies every fix it settles
-  on, for up to three rounds, and may not ask again in between. A run with
+- **It can change your files.** After that yes it applies the fixes it settles
+  on, for up to three rounds, and may not ask again in between. It is told to
+  leave a fix open when it needs a fact that only you have, and to ask. Read
+  the changes all the same. A run with
   nobody there to answer goes ahead without the yes, and in trials of earlier
   wordings a small model did so four times with somebody there. Commit your
   work first, or say "review only" to get a list instead.
@@ -154,7 +160,8 @@ automatically. Per-tool adapters are planned, not built; see
 
 The agent can change your files this way too. After your yes it applies every
 fix it settles on, for up to three rounds, and `PROMPT.md` also lets it go ahead
-when no answer comes. Commit your work first, or say "review only" to get a list
+when no answer comes. Nothing there tells it not to fill in a fact that your
+text leaves out. Commit your work first, or say "review only" to get a list
 instead.
 
 **Start simple (human checklist use):** You don't need all 10 lenses to

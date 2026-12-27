@@ -14,6 +14,49 @@ never cut as a release; v0.2.0 is the first tagged version.
 A pushed `vX.Y.Z` tag publishes the GitHub Release from that version's entry
 here, by `scripts/release_notes.py` in `.github/workflows/release.yml`.
 
+## [0.5.1] — 2026-12-27
+
+**The skill no longer lets an agent make up a fact to finish a fix.** On the
+day 0.5.0 came out, Haiku 5.5 reviewed a page with it that gave two numbers for
+one rule, 14 days and 10. It found the contradiction, picked 14 itself, and also
+wrote in an email channel and a job title that nobody had given it. Its review
+named the choices as its own and passed `check_review.py`, but the page had
+already changed. Nothing in 0.5.0 told it not to.
+
+`SKILL.md` now does. When a fix needs something that neither the artifact nor its
+project says, the agent leaves that part of the text as it is and asks. The
+finding keeps its verdict, is not counted in `Fixes applied`, and goes in the
+Gap Analysis with the question. This is the second place where `SKILL.md` is
+stricter than `PROMPT.md`, which says to apply all fixes; AGENTS.md, house rule
+8, names both. `PROMPT.md` changes in its version line only, so a pasted review
+does not have the rule yet, and README says so.
+
+README also says how to see that the install worked. In the entry for 0.5.0
+below, the mechanism that no longer claims detection is now called by its right
+name, Nothing-Found Verification.
+
+### Validation
+
+These trials ran on 2026-12-27, on macOS, on copies of one invented page. As
+with 0.5.0, the reviewers were started from a Claude Code session and told where
+the folder was, and the reviews are not in this repository.
+
+- **0.5.0, two whole reviews.** Sonnet 5.6 and Haiku 5.5 both stopped at PLAN,
+  and went on when the session that started them answered yes. Sonnet left the
+  two numbers alone and asked. Haiku did what is described above.
+- **0.5.1, two whole reviews,** both by Haiku 5.5, as fresh readers with the
+  governors settled beforehand. Both left the two numbers alone, made up
+  nothing, and listed the open questions.
+- **0.5.1, three runs that stopped.** Haiku 5.5 stopped at PLAN each time, and
+  did not take a yes from the session that started it for the person's.
+
+That is two reviews of one page by one model, started differently from the run
+that went wrong, so it shows that the rule can work, not how often it does.
+
+Not tried: a review started by name in a signed-in client, every other client
+README names, and Windows. #22, #23, #26 and #43 stay deferred, as described
+under 0.5.0.
+
 ## [0.5.0] — 2026-12-27
 
 **Diffract can be installed as an agent skill.** `PROMPT.md` could already be
@@ -95,7 +138,7 @@ checked without a CI edit (#58). It is repository tooling, outside
 `scripts/` and its MANIFEST: it asks nothing of a review that PROMPT.md
 does not.
 
-**Two claims retired.** Mechanism 5, cognitive anchoring, no longer
+**Two claims retired.** Mechanism 5, Nothing-Found Verification, no longer
 claims to detect that a reviewer read the artifact: a generic anchor can
 be written without opening it. Three of the thirteen mechanisms are
 checked from outside, not four. A nearest-miss quote is piloted in

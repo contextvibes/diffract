@@ -107,8 +107,9 @@ on top, are mapped once, in [`docs/lenses.md`](docs/lenses.md#automation-tools-f
 
 ### v0.5 — Installable as an Agent Skill
 - [x] Root `SKILL.md` (shipped in 0.5.0) that points at `PROMPT.md` and
-      defines nothing of the protocol but a stricter wait at PLAN, its form
-      and its pointer held by `tools/check_skill.py`
+      defines nothing of the protocol but two stricter rules, a wait at PLAN
+      and, from 0.5.1, no made-up facts in a fix. Its form and its pointer are
+      held by `tools/check_skill.py`
 - [ ] `gh skill install` straight from GitHub. GitHub CLI 2.108.0 does not
       find a skill at the root of a repository; a copy under `skills/` would
       be a second PROMPT.md to keep in step, so any such copy has to be

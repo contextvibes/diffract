@@ -8,8 +8,8 @@ license: MIT
 
 This file points at the review protocol, [PROMPT.md](PROMPT.md) in the same
 folder, and adds advice on running it in an agent. It defines nothing of the
-protocol. Where the two seem to disagree, `PROMPT.md` is right, with one
-exception: in a chat, the wait in step 3 holds.
+protocol. Where the two seem to disagree, `PROMPT.md` is right, with two
+exceptions, both stricter: the wait in step 3 and the open question in step 4.
 
 ## Run the review
 
@@ -34,7 +34,14 @@ exception: in a chat, the wait in step 3 holds.
    somebody can: wait for the answer, however long it takes. `PROMPT.md` also
    lets a run go on when a person in a chat does not answer. Do not use that
    here: on this one point this file is right.
-4. If the conversation is summarized before the review is done, read
+4. **At LEARN, never make up a fact to complete a fix.** Some fixes need
+   something that neither the artifact nor its project says, such as which of
+   two numbers is right, who does a task, or how people are told. Leave that
+   part of the text as it is and ask the person, also when you could name a
+   likely answer. The finding keeps its verdict, is not counted in `Fixes
+   applied`, and goes in the Gap Analysis with the question. `PROMPT.md` says
+   to apply all fixes: on this point too, this file is right.
+5. If the conversation is summarized before the review is done, read
    `PROMPT.md` again before you go on.
 
 ## Prefer a fresh reader

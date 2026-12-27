@@ -42,9 +42,11 @@ of truth — never restate a definition here or anywhere else.
 7. **Attribute honestly.** No component of Diffract is original; new ideas
    enter with their sources named in README's References table. Overclaiming
    is this repo's cardinal sin — its research docs publish its failures.
-8. **SKILL.md defines nothing of the protocol, with one exception.** In a
-   chat it makes the agent wait at PLAN until the person answers, where
-   PROMPT.md lets a run go on when no answer comes. For the rest it says when
+8. **SKILL.md defines nothing of the protocol, with two exceptions, both
+   stricter.** In a chat it makes the agent wait at PLAN until the person
+   answers, where PROMPT.md lets a run go on when no answer comes. And at LEARN
+   it leaves a fix open when the fix needs a fact that nobody has given, where
+   PROMPT.md says to apply all fixes. For the rest it says when
    to load Diffract, tells the agent to read PROMPT.md, and advises on running
    it in an agent: what to tell the person first, who should read, and how to
    run the scripts. Any other rule or definition of the review goes in
