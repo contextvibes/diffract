@@ -14,7 +14,33 @@ never cut as a release; v0.2.0 is the first tagged version.
 A pushed `vX.Y.Z` tag publishes the GitHub Release from that version's entry
 here, by `scripts/release_notes.py` in `.github/workflows/release.yml`.
 
-## [Unreleased]
+## [0.5.2] — 2026-12-27
+
+**A review that passed 0.5.1's scripts may fail these.** This release closes
+four gaps in the scripts that check a finished review, and one in the check this
+repository runs on its own files. The way a review is done has not changed:
+`PROMPT.md` changes in its version line only.
+
+These shapes passed `check_review.py` in 0.5.1 and fail now:
+
+- In the Scorecard: a metric written twice, a metric the template does not have,
+  a second header row, or a metric where the header should be.
+- A Scorecard with no `|---|` row, or a second two-column table in its section.
+- A Findings Index with neither a header nor a `|---|` row.
+- Either of the two tables cut by a blank line, or wholly inside a code fence.
+- A wrong count in the Scorecard with the right one quoted in a fence below it.
+- An extra row in the Scorecard, the index or a lens table that has no outer `|`
+  or is indented by up to three spaces. GitHub shows it; it used to go unread.
+- A sentence on the line straight under either table, which GitHub shows as a
+  row of it. Leave a blank line there. `PROMPT.md` does not say so yet (#80).
+- A sentence further down that reads like a cut-off row, such as one that opens
+  with `Tags | `.
+
+`score_seeds.py` also stops at a `Line(s)` cell with no line number. A few sound
+reviews that failed before now pass: a row that only lacks its outer pipes is
+read, and an index row or a Scorecard row quoted in a fence is left alone. The
+list comes from running both versions on altered copies of good reviews, so
+there may be more.
 
 **The seed score no longer leaves a finding out without saying so.**
 `score_seeds.py` matches a finding to a seed by the line it cites, and it
@@ -22,9 +48,9 @@ skipped every index row that had no `:<line>` in `Line(s)`. The count it printed
 was then too low and nothing showed why. It now names the row and stops, as it
 already did for a row of the wrong width (#67). That includes a row that cites
 `file § heading`, which `PROMPT.md` allows and which no seed can be matched to.
-Two gaps beside it stay open: only the first line or range in a cell is matched,
-and `check_review.py` does not check what `Line(s)` holds, so it passes such a
-row.
+Two gaps beside it stay open: only the first line or range in a cell is matched
+(#78), and `check_review.py` does not check what `Line(s)` holds, so it passes
+such a row (#77).
 
 **A Scorecard metric is written once, and only if the template has it.** An
 extra `| Findings raised | 99 |` above the real row passed `check_review.py`,
@@ -52,7 +78,7 @@ Findings Index, and in a lens table it raises its finding (#64). It is read, not
 refused, because `PROMPT.md` does not ask for the outer pipes. A CHECK table
 written this way counts as one; what its rows hold is still not checked. A line
 of prose straight under a table is a row to GitHub too, so under the Scorecard
-or the index it fails for its width; a blank line keeps it out.
+or the index it fails for its width; a blank line keeps it out (#80).
 
 **The Scorecard and the Findings Index must each be a table on GitHub.** The
 scripts checked the rows and never the table. An index with no `|---|` row,
@@ -82,6 +108,33 @@ of `PROMPT.md`, but its search passed over folders whose name begins with a dot.
 So the issue forms and the workflows could restate a verdict wrongly and nothing
 said so. They are read now, and none of them needed a change (#60). Other hidden
 files and folders are still passed over, since they belong to tools.
+
+`examples/web-service.md` moves to 0.5.2 with the version, because it shows the
+current form and carries no hash. The two reviews of the Semantic Versioning
+text stay at 0.3.0: each is pinned to its artifact by hash, and editing one would
+end its use as evidence. All three pass the new scripts with no other edit.
+
+### Validation
+
+- **Regression tests.** 33 were added, which makes 105, and they pass. Each fix
+  has at least one that fails when the fix is taken out.
+- **0.5.1 against 0.5.2.** Both versions of `check_review.py` and
+  `render_scorecard.py` ran on two published reviews, each altered in 36 ways,
+  and both versions of `score_seeds.py` on one of them. The lists at the top of
+  this entry come from that run.
+- **GitHub's own renderer.** When #64 was fixed, 121 invented lines were each put
+  straight under a small table and sent to it, and the scripts read all 121 as
+  GitHub does. 39 of them are kept as a regression test. The rest were not run
+  again after #65 changed the code around them.
+
+Not tested: a review written by a person or a model under 0.5.2. No reviewer was
+run for this release, so it says nothing about whether reviews get better, and
+nothing about calibration. The scripts ran on macOS and, in CI, on Linux; Windows
+is untried.
+
+Still open: #77, #78 and #80, named above, and an older gap, a correct review
+that fails because a path it quotes from has a space in it (#79). #22, #23, #26
+and #43 stay deferred, as described in the entry for 0.5.0.
 
 ## [0.5.1] — 2026-12-27
 
