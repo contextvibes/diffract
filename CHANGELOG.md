@@ -107,10 +107,11 @@ The index is no longer read from inside a fenced block either. A `~~~` block now
 counts as one, a fence is closed only by one of its own kind and at least its
 length, and a line indented by four spaces is no fence unless it is in a list.
 
-Two rare shapes are left. A cut-off index row with no outer pipes and fewer than
-eight cells is taken for text, so nothing names it. And a `~~~` in code six
-spaces deep under a list item is taken for a fence, so what follows it is hidden
-from the scripts though GitHub shows it.
+Two rare shapes are still misread. A cut-off index row that does not open with a
+pipe, and has any number of cells but eight, is taken for text: `score_seeds.py`
+leaves it out, and `check_review.py` fails only if a lens raised its finding. And
+an unclosed `~~~` in code six spaces deep under a list item is now taken for a
+fence, so a sound review that passed 0.5.1 can fail for it.
 
 **The vocabulary check reads `.github/`.** `check.py` holds every Markdown and
 YAML file to the verdicts, tags, Severity and Confidence lists and config values
@@ -139,9 +140,9 @@ end its use as evidence. All three pass the new scripts with no other edit.
   again after #65 changed the code around them.
 
 Not tested: a review written by a person or a model under 0.5.2. No Diffract
-review was run with this version, so it says nothing about whether reviews get better, and
-nothing about calibration. The scripts ran on macOS and, in CI, on Linux; Windows
-is untried.
+review was run with this version, so it says nothing about whether reviews get
+better, and nothing about calibration. The scripts ran on macOS and, in CI, on
+Linux; Windows is untried.
 
 Still open: #77, #78 and #80, named above, and two older gaps. A correct review
 fails when a path it quotes from has a space in it (#79), and one can fail where
