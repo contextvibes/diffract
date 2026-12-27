@@ -980,6 +980,30 @@ class Fixtures(unittest.TestCase):
         self.assertIn("'Skip:Scope' is not a PROMPT.md verdict", joined)
         self.assertIn("'High/Low' is not PROMPT.md's High/Medium/Low", joined)
 
+    def test_60_the_vocabulary_check_reads_github(self):
+        root = self.copy_of_repo()
+        self.assertEqual(self.drift_failures(root), (0, []))
+        for name in ('.github/ISSUE_TEMPLATE/zz.yml', '.github/ISSUE_TEMPLATE/zz.yaml',
+                     '.github/workflows/zz.yml', '.github/zz.yml', '.github/zz.md'):
+            with self.subTest(name):
+                self.put(root, name, 'about: x\nverdict: Skip:Banana\n')
+                self.assertEqual(self.drift_failures(root), (1, [
+                    f"FAIL: {name}:2: 'Skip:Banana' is not a PROMPT.md verdict"]))
+                os.remove(os.path.join(root, name))
+        # The forms themselves are read, not only a file beside them.
+        form = '.github/ISSUE_TEMPLATE/bug.yml'
+        self.put(root, form, read(os.path.join(root, form)) + '# Severity is Minor/Major\n')
+        code, failures = self.drift_failures(root)
+        self.assertEqual((code, len(failures)), (1, 1), failures)
+        self.assertIn(form, failures[0])
+
+    def test_60_another_hidden_directory_is_not_read(self):
+        root = self.copy_of_repo()
+        os.mkdir(os.path.join(root, '.zz-tool'))
+        for name in ('.zz-tool/zz.yml', '.zz-tool/zz.md'):
+            self.put(root, name, 'Skip:Banana\n')
+        self.assertEqual(self.drift_failures(root), (0, []))
+
     def test_39_a_verdict_added_to_prompt_is_accepted_from_it(self):
         prompt = read(os.path.join(ROOT, 'PROMPT.md'))
         row = '| `Discard:Integrity` | Fails the evidence bar — not established as real |\n'

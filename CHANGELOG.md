@@ -76,6 +76,13 @@ The index is no longer read from inside a fenced block either. A `~~~` block now
 counts as one, a fence is closed only by one of its own kind and at least its
 length, and a line indented by four spaces is no fence unless it is in a list.
 
+**The vocabulary check reads `.github/`.** `check.py` holds every Markdown and
+YAML file to the verdicts, tags, Severity and Confidence lists and config values
+of `PROMPT.md`, but its search passed over folders whose name begins with a dot.
+So the issue forms and the workflows could restate a verdict wrongly and nothing
+said so. They are read now, and none of them needed a change (#60). Other hidden
+files and folders are still passed over, since they belong to tools.
+
 ## [0.5.1] — 2026-12-27
 
 **The skill no longer lets an agent make up a fact to finish a fix.** On the

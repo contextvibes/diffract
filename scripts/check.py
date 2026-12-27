@@ -382,8 +382,15 @@ CONFIG_EXAMPLE = os.path.join('examples', 'diffract.yaml')
 
 
 def drift_files():
-    """Every Markdown and YAML file outside the exempt set, PROMPT.md included."""
-    found = list(md_files()) + sorted(glob.glob('**/*.y*ml', recursive=True))
+    """Every Markdown and YAML file outside the exempt set, PROMPT.md included.
+
+    `**` passes over a name that opens with a dot, so nothing in .github/ was
+    read, the issue forms among it (issue #60). It is named here; any other
+    hidden file or directory is taken for a tool's own and passed over.
+    """
+    found = list(md_files())
+    for pattern in ('**/*.y*ml', '.github/**/*.y*ml', '.github/**/*.md'):
+        found += sorted(glob.glob(pattern, recursive=True))
     return [p for p in found if p not in DRIFT_EXEMPT
             and not any(part in p.split(os.sep) for part in SKIP_DIRS)]
 
