@@ -386,7 +386,7 @@ def drift_files():
 
     `**` passes over a name that opens with a dot, so nothing in .github/ was
     read, the issue forms among it (issue #60). It is named here; any other
-    hidden directory is a tool's own and not this repository's text.
+    hidden file or directory is taken for a tool's own and passed over.
     """
     found = list(md_files())
     for pattern in ('**/*.y*ml', '.github/**/*.y*ml', '.github/**/*.md'):

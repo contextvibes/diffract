@@ -999,8 +999,8 @@ class Fixtures(unittest.TestCase):
 
     def test_60_another_hidden_directory_is_not_read(self):
         root = self.copy_of_repo()
-        os.mkdir(os.path.join(root, '.venv'))
-        for name in ('.venv/zz.yml', '.venv/zz.md'):
+        os.mkdir(os.path.join(root, '.zz-tool'))
+        for name in ('.zz-tool/zz.yml', '.zz-tool/zz.md'):
             self.put(root, name, 'Skip:Banana\n')
         self.assertEqual(self.drift_failures(root), (0, []))
 

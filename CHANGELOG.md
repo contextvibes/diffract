@@ -81,7 +81,7 @@ YAML file to the verdicts, tags, Severity and Confidence lists and config values
 of `PROMPT.md`, but its search passed over folders whose name begins with a dot.
 So the issue forms and the workflows could restate a verdict wrongly and nothing
 said so. They are read now, and none of them needed a change (#60). Other hidden
-folders are still passed over, since they belong to tools.
+files and folders are still passed over, since they belong to tools.
 
 ## [0.5.1] — 2026-12-27
 
