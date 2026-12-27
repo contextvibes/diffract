@@ -405,6 +405,31 @@ class Fixtures(unittest.TestCase):
         self.assertNotEqual(code, 0, out)
         self.assertIn("index row 'SUB-2' is 9 columns, expected 8", out)
 
+    # -- issue #67: a row the seed score cannot place is named --------------
+
+    def test_67_score_seeds_names_a_row_with_no_line_number(self):
+        cite = '| SUB-2 | Subtract | 1 | semver-2.0.0-seeded.md:84-85 |'
+        text = read(SEEDED)
+        self.assertIn(cite, text)
+        for cell in ('none', '', 'semver-2.0.0-seeded.md § Summary'):
+            review = self.write('no-line.md', text.replace(
+                cite, f'| SUB-2 | Subtract | 1 | {cell} |', 1))
+            code, out = run('score_seeds.py', review, '--seeds',
+                            os.path.join(ROOT, 'calibration', 'seeds.md'))
+            self.assertNotEqual(code, 0, out)
+            self.assertIn(f"index row 'SUB-2' has no :<line> in its Line(s) cell, "
+                          f"so no seed can be matched to it: {cell!r}", out)
+
+    def test_67_score_seeds_names_a_row_of_empty_cells(self):
+        rule = '|----|------|-------|---------|----------|---------|----------------------|------------|\n'
+        text = read(SEEDED)
+        self.assertIn(rule, text)
+        review = self.write('empty-row.md', text.replace(rule, rule + '|' + '  |' * 8 + '\n', 1))
+        code, out = run('score_seeds.py', review, '--seeds',
+                        os.path.join(ROOT, 'calibration', 'seeds.md'))
+        self.assertNotEqual(code, 0, out)
+        self.assertIn("index row '' has no :<line>", out)
+
     # -- issue #47: no failure state survives between calls ----------------
 
     def test_47_no_module_level_failure_list(self):

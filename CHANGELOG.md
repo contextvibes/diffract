@@ -14,6 +14,18 @@ never cut as a release; v0.2.0 is the first tagged version.
 A pushed `vX.Y.Z` tag publishes the GitHub Release from that version's entry
 here, by `scripts/release_notes.py` in `.github/workflows/release.yml`.
 
+## [Unreleased]
+
+**The seed score no longer leaves a finding out without saying so.**
+`score_seeds.py` matches a finding to a seed by the line it cites, and it
+skipped every index row that had no `:<line>` in `Line(s)`. The count it printed
+was then too low and nothing showed why. It now names the row and stops, as it
+already did for a row of the wrong width (#67). That includes a row that cites
+`file § heading`, which `PROMPT.md` allows and which no seed can be matched to.
+Two gaps beside it stay open: only the first line or range in a cell is matched,
+and `check_review.py` does not check what `Line(s)` holds, so it passes such a
+row.
+
 ## [0.5.1] — 2026-12-27
 
 **The skill no longer lets an agent make up a fact to finish a fix.** On the
