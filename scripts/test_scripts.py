@@ -526,6 +526,172 @@ class Fixtures(unittest.TestCase):
                  "table's header: GitHub shows it as a data row")
         self.assert_scorecard_named(text.replace(rule, rule + '| Metric | Value |\n', 1), named)
 
+    # -- issue #64: a row GitHub shows is read, whatever its outer pipes ----
+
+    LOOSE = (('no closing pipe', lambda row: row[:-2]),
+             ('no leading pipe', lambda row: row[2:]),
+             ('neither', lambda row: row[2:-2]),
+             ('indented', lambda row: '   ' + row))
+
+    def seeds(self, review):
+        return run('score_seeds.py', review, '--seeds',
+                   os.path.join(ROOT, 'calibration', 'seeds.md'))
+
+    def seeded_row(self, start):
+        index = read(SEEDED).split('\n## FINDINGS INDEX\n', 1)[1]
+        return next(l for l in index.split('\n') if l.startswith(start))
+
+    def test_64_a_loose_index_row_is_read_by_every_reader(self):
+        text, row = read(SEEDED), self.seeded_row('| SUB-2 |')
+        for shape, loosen in self.LOOSE:
+            with self.subTest(shape):
+                review = self.write('loose.md', text.replace(row, loosen(row), 1))
+                code, out = self.check(review, SEEDED_ARTIFACT)
+                self.assertEqual(code, 0, out)
+                self.assertIn('index rows 24 |', out)
+                code, out = run('render_scorecard.py', review)
+                self.assertEqual(code, 0, out)
+                code, out = self.seeds(review)
+                self.assertEqual(code, 0, out)
+                self.assertIn('| 24 findings in the review', out)
+
+    def test_64_a_loose_scorecard_row_is_read_by_both_readers(self):
+        text, row = read(SEEDED), '| Findings raised | 24 |'
+        self.assertIn(row, text)
+        for shape, loosen in self.LOOSE:
+            with self.subTest(shape):
+                review = self.write('loose.md', text.replace(row, loosen(row), 1))
+                code, out = self.check(review, SEEDED_ARTIFACT)
+                self.assertEqual(code, 0, out)
+                code, out = run('render_scorecard.py', review)
+                self.assertEqual(code, 0, out)
+                self.assertTrue(out.startswith(read(review)), out)
+                # A wrong count is named by one and corrected by the other.
+                wrong = self.write('loose.md', text.replace(
+                    row, loosen(row.replace('24', '99')), 1))
+                code, out = self.check(wrong, SEEDED_ARTIFACT)
+                self.assertEqual(code, 1, out)
+                self.assertIn('FAIL: Scorecard Findings raised = 99, index says 24\n', out)
+                code, out = run('render_scorecard.py', wrong)
+                self.assertEqual(code, 1, out)
+                self.assertIn(f'\n{row}\n', out)
+                # And a second row for the metric is one, however it is written.
+                twice = text.replace(row, f'{row}\n{loosen(row)}', 1)
+                self.assert_scorecard_named(
+                    twice, "Scorecard metric 'Findings raised' is written 2 times, expected once")
+
+    def test_64_a_loose_header_and_rule_row_are_read(self):
+        text = read(SEEDED)
+        index = ('| ID | Lens | Cycle | Line(s) | Severity | Verdict | Claim (one sentence) | Confidence |',
+                 '|----|------|-------|---------|----------|---------|----------------------|------------|')
+        card = ('| Metric | Value |', '|--------|-------|')
+        for head, rule in (index, card):
+            self.assertIn(f'{head}\n{rule}\n', text)
+            for new in ((head[2:-2], rule), (head, rule[1:-1]), (head[2:-2], rule[1:-1]),
+                        ('  ' + head, '  ' + rule)):
+                with self.subTest(new[0][:20] + ' / ' + new[1][:12]):
+                    review = self.write('loose.md', text.replace(
+                        f'{head}\n{rule}\n', '\n'.join(new) + '\n', 1))
+                    for code, out in (self.check(review, SEEDED_ARTIFACT),
+                                      run('render_scorecard.py', review), self.seeds(review)):
+                        self.assertEqual(code, 0, out)
+
+    def test_64_a_line_with_no_pipe_under_a_table_is_named(self):
+        text, row = read(SEEDED), self.seeded_row('| W5H-4 |')
+        named = "index row 'A closing remark.' is 1 column, expected 8"
+        review = self.write('remark.md', text.replace(row, row + '\nA closing remark.', 1))
+        for code, out in (self.check(review, SEEDED_ARTIFACT), self.seeds(review)):
+            self.assertEqual(code, 1, out)
+            self.assertIn(named, out)
+
+    def test_64_a_loose_lens_row_needs_its_index_row(self):
+        text, row = read(SEEDED), self.seeded_row('| SUB-2 |')
+        lens = next(l for l in text.split('\n') if l.startswith('| SUB-2 |'))
+        self.assertNotEqual(lens, row)
+        for shape, loosen in self.LOOSE:
+            with self.subTest(shape):
+                loose = text.replace(lens, loosen(lens), 1)
+                review = self.write('lens.md', loose)
+                code, out = self.check(review, SEEDED_ARTIFACT)
+                self.assertEqual(code, 0, out)
+                code, out = self.check(self.write('lens.md', loose.replace(row + '\n', '', 1)),
+                                       SEEDED_ARTIFACT)
+                self.assertEqual(code, 1, out)
+                self.assertIn('SUB-2: raised in the Subtract lens table, no index row', out)
+
+    def test_64_a_lens_row_split_off_its_table_still_raises_its_finding(self):
+        text = read(WEB)
+        last = [l for l in text.split('\n## FINDINGS INDEX\n')[0].split('\n')
+                if re.match(r'\| W5H-\d+ \| [^|]*\.go', l)][-1]
+        self.assertEqual(self.both(text)[0], 0)
+        extra = re.sub(r'W5H-\d+', 'W5H-9', last, count=1)
+        for row in (extra, extra[:-2]):
+            code, out, _, _ = self.both(text.replace(last, f'{last}\n\n{row}', 1))
+            self.assertEqual(code, 1, out)
+            self.assertIn('W5H-9: raised in the W5H1 lens table, no index row', out)
+        # A cell that only opens like an ID raises none.
+        note = extra.replace('W5H-9', 'W5H-9 withdrawn')
+        code, out, _, _ = self.both(text.replace(last, f'{last}\n{note}', 1))
+        self.assertEqual(code, 0, out)
+
+    def test_64_a_loose_check_table_is_a_table(self):
+        text = read(SEEDED)
+        head, check = text.split('\n## CHECK', 1)
+        check, tail = check.split('\n## ', 1)
+        rows = [l for l in check.split('\n') if l.startswith('|')]
+        self.assertTrue(rows)
+        none = {'gone': lambda row: '', 'one column': lambda row: '| - |'}
+        for shape, loosen in (*self.LOOSE, *none.items()):
+            with self.subTest(shape):
+                loose = '\n'.join(loosen(l) if l in rows else l for l in check.split('\n'))
+                review = self.write('check.md', f'{head}\n## CHECK{loose}\n## {tail}')
+                code, out = self.check(review, SEEDED_ARTIFACT)
+                self.assertEqual(code, 1 if shape in none else 0, out)
+                self.assertEqual('CHECK section contains no table' in out, shape in none, out)
+
+    def test_64_a_loose_artifact_row_names_the_artifact(self):
+        text = read(SEEDED)
+        row = next(l for l in text.split('\n') if l.startswith('| Artifact |'))
+        root = self.copy_of_repo()
+        for shape, loosen in self.LOOSE:
+            with self.subTest(shape):
+                self.put(root, 'calibration/semver-2.0.0-seeded-review.md',
+                         text.replace(row, loosen(row), 1))
+                code, out = self.examples(root)
+                self.assertEqual(code, 0, out)
+
+    def test_64_rows_are_the_ones_github_shows(self):
+        # Each expectation is what GitHub's own renderer made of the line.
+        sys.path.insert(0, SCRIPTS)
+        try:
+            import check_review
+        finally:
+            sys.path.pop(0)
+        table = ['| A | B |', '|---|---|']
+        for line, want in (
+                ('| x | y', ['x', 'y']), ('x | y |', ['x', 'y']), ('x | y', ['x', 'y']),
+                ('   | x | y |', ['x', 'y']), ('| x | y \\|', ['x', 'y \\|']), ('x', ['x']),
+                ('#x | y', ['#x', 'y']), ('**x** | y', ['**x**', 'y']),
+                ('<span>x</span> | y', ['<span>x</span>', 'y']), ('--- | ---', ['---', '---']),
+                ('    | x | y |', None), ('\t| x | y |', None), ('', None), ('# x | y', None),
+                ('> x | y', None), ('- x | y', None), ('* x | y', None), ('+ x | y', None),
+                ('-', None), ('7. x | y', None), ('---', None), ('```', None), ('~~~', None),
+                ('````', None), ('````md', None), ('#\u00a0x | y', ['#\u00a0x', 'y']),
+                ('<div>x | y</div>', None), ('<!-- x -->', None), ('|', None),
+                ('[^1]: x', None), ('<br>', None), ('</span>', None),
+                ('<a href="q">', None), ('<source> | y', None), ('<br> x | y', ['<br> x', 'y']),
+                ('</pre> | y', ['</pre>', 'y']), ('<search> | y', ['<search>', 'y']),
+                ('```a``` | y', ['```a```', 'y']), ('[1]: x | y', ['[1]: x', 'y'])):
+            with self.subTest(line):
+                self.assertEqual(check_review.row_cells(table + [line])[2], want)
+        # A header is one only above a rule row of its width; prose is not.
+        for lines in (['x | y'], ['x | y', 'z'], ['x', '--'], ['x | y', '---'],
+                      ['x | y', '---|---|---'], ['- x | y', '---|---'],
+                      ['    x | y', '---|---']):
+            with self.subTest(lines):
+                self.assertIsNone(check_review.row_cells(lines)[0])
+        self.assertEqual(check_review.row_cells(['x | y', '---|:-:'])[0], ['x', 'y'])
+
     # -- issue #67: a row the seed score cannot place is named --------------
 
     def test_67_score_seeds_names_a_row_with_no_line_number(self):

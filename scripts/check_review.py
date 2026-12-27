@@ -65,7 +65,10 @@ def plain(text):
 
 
 def split_row(line):
-    """The raw cells of a Markdown table row, or None if it is not one.
+    """The raw cells of a table row written `| a | b |`, or None.
+
+    A row in any other form is one only by its place in a table, which one
+    line cannot show: row_cells() reads those.
 
     Escape-aware: `\\|` is a literal pipe inside a cell, as in GitHub's
     table syntax, and does not end the cell. Splitting on every `|` shifted
@@ -77,10 +80,69 @@ def split_row(line):
     `unescape()` gives the value.
     """
     line = line.rstrip()
-    if not (line.startswith('|') and line.endswith('|') and len(line) > 1):
+    if not re.match(r'\|(?:.*(?<!\\))?\|$', line):
         return None
     cells = re.split(r'(?<!\\)\|', line[1:-1])
     return [c.strip() for c in cells]
+
+
+# A line that opens another block, and so ends a table with no blank line
+# between: a heading, a quote, a list item, a fence, a thematic break, a
+# footnote, or HTML. Each part follows what GitHub's renderer does: one of its
+# block-level tags opens a block with text after it, any other tag only when it
+# stands alone on the line.
+BLOCK_START = re.compile(
+    r'#{1,6}(?:[ \t]|$)|>|[-+*](?:[ \t]|$)|\d{1,9}[.)](?:[ \t]|$)|`{3,}[^`]*$|~~~'
+    r'|([-_*])[ \t]*(?:\1[ \t]*){2,}$|\[\^[^\]\s]+\]:'
+    r'|<!--|<\?|<![A-Z]|<!\[CDATA\[|<(?i:script|pre|style|textarea)(?:[ \t]|>|$)'
+    r'|</?(?i:address|article|aside|base|basefont|blockquote|body|caption'
+    r'|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption'
+    r'|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe'
+    r'|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p'
+    r'|param|section|source|summary|table|tbody|td|tfoot|th|thead|title|tr'
+    r'|track|ul)(?:[ \t]|/?>|$)'
+    r'|</[A-Za-z][A-Za-z0-9-]*\s*>$'
+    r'|<[A-Za-z][A-Za-z0-9-]*(?:\s+[A-Za-z_:][\w.:-]*'
+    r"""(?:\s*=\s*(?:[^\s"'=<>`]+|'[^']*'|"[^"]*"))?)*\s*/?>$""")
+
+
+def loose_row(line):
+    """The raw cells GitHub reads in a line that stands in a table, or None.
+
+    None for a line that ends the table instead: a blank one, a `|` alone, one
+    indented by four columns or more, or one that opens another block.
+    """
+    text = line.strip(' \t\r')
+    wide = line.expandtabs(4)
+    if (text in ('', '|') or len(wide) - len(wide.lstrip(' ')) > 3
+            or BLOCK_START.match(text)):
+        return None
+    text = re.sub(r'(?<!\\)\|$', '', re.sub(r'^\|', '', text))
+    return [c.strip() for c in re.split(r'(?<!\\)\|', text)]
+
+
+def row_cells(lines):
+    """Per line, the raw cells of the table row it is, or None.
+
+    GitHub needs neither outer pipe on a row and allows an indent of up to
+    three spaces, and under a table's header it takes every line for a row
+    until the table ends, one with no pipe at all included. Read by
+    split_row() alone, such a row was on the page and in no count (issue #64).
+    A header in that form is known by the rule row below it, which GitHub
+    requires to be of the same width.
+    """
+    out, inside = [], False
+    for line, below in zip(lines, [*lines[1:], '']):
+        cells = split_row(line)
+        if cells is None:
+            cells = loose_row(line)
+            if cells and not inside:
+                rule = loose_row(below) if '|' in below else None
+                if not (rule and is_rule(rule) and len(rule) == len(cells)):
+                    cells = None
+        inside = cells is not None
+        out.append(cells)
+    return out
 
 
 def unescape(cell):
@@ -129,8 +191,7 @@ def table_parts(body):
     """
     rows, rules, strays, heads = [], [], [], []
     at, first = 0, None
-    for line in body.split('\n'):
-        cells = split_row(line)
+    for cells in row_cells(body.split('\n')):
         if cells is None:
             at = 0
             continue
@@ -621,6 +682,22 @@ def misnamed_metrics(table, allowed):
     return wrong
 
 
+def finding_cells(body):
+    """The first cell of every row in a lens section that opens with an ID.
+
+    A line that opens with `|` counts wherever it stands: a row split off its
+    table raises its finding all the same, and one left out is a finding whose
+    missing index row nobody is told of.
+    """
+    lines, firsts = body.split('\n'), []
+    for line, cells in zip(lines, row_cells(lines)):
+        if cells is None and line.startswith('|'):
+            cells = re.split(r'(?<!\\)\|', line[1:])
+        if cells and re.match(ID_SHAPE, unescape(cells[0])):
+            firsts.append(unescape(cells[0]))
+    return firsts
+
+
 def check_lenses(review, lenses, scope, vocab, failures):
     found, order = lens_sections(review, lenses)
     present = [n for n in lenses if n in found]
@@ -658,7 +735,7 @@ def check_lenses(review, lenses, scope, vocab, failures):
         for literal in vocab['literals_always']:
             if literal not in body:
                 failures.append(f"{name}: no {literal!r} line")
-        if re.search(r'^\|\s*' + ID_SHAPE, body, re.M):
+        if finding_cells(body):
             continue
         for literal in vocab['literals_nothing_found']:
             if literal not in body:
@@ -678,8 +755,9 @@ def check_index_completeness(review, rows, lenses, failures):
     order = [n for n in lenses if n in found] + (['W5H1'] if 'W5H1' in found else [])
     raised = {}
     for name in order:
-        for fid in re.findall(r'^\|\s*(' + ID_SHAPE + r')\s*\|', found[name], re.M):
-            raised.setdefault(fid, name)
+        for fid in finding_cells(found[name]):
+            if re.fullmatch(ID_SHAPE, fid):
+                raised.setdefault(fid, name)
     indexed = {r[0] for r in rows}
     for fid, name in sorted(raised.items()):
         if fid not in indexed:
@@ -843,7 +921,7 @@ def check_structure(review, rows, vocab, failures):
     if check_body is None:
         failures.append('no "## CHECK" or "### CHECK" section')
         return []
-    if not re.search(r'^\|.*\|.*\|', check_body, re.M):
+    if not any(cells and len(cells) > 1 for cells in row_cells(check_body.split('\n'))):
         failures.append('CHECK section contains no table')
 
     checked = []

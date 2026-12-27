@@ -121,7 +121,6 @@ def render(review, prompt_path=None):
     body = lines[span[0] + 1:span[1]]
     # Read as the checker reads it: a fenced row is a quotation, neither
     # corrected nor counted as the Scorecard's (issue #66).
-    live = check_review.outside_fences(body)
     table = check_review.blank_fences('\n'.join(body))
     if not check_review.table_rows(table):
         return review, [], [], ['no table in "### Scorecard" outside a fenced block']
@@ -136,10 +135,11 @@ def render(review, prompt_path=None):
     refused.extend(failure for _, failure in misnamed)
     held = {metric for metric, _ in misnamed}
 
-    def fix_row(line):
-        # Escape-aware, as check_review.py parses it: a value carrying a
-        # literal `\|` is one cell, not two (cycle-6 VAR-3, issue #43).
-        cells = check_review.split_row(line)
+    def fix_row(line, cells):
+        # `cells` is the row as check_review.py parses it: escape-aware, so a
+        # value carrying a literal `\|` is one cell, not two (cycle-6 VAR-3,
+        # issue #43), and read in its table, so a row with no outer pipe is
+        # one (issue #64). Such a row is written `| a | b |` if corrected.
         if cells is None:
             return line
         if len(cells) != 2:
@@ -217,7 +217,9 @@ def render(review, prompt_path=None):
 
         return line
 
-    body = [fix_row(line) if on else line for line, on in zip(body, live)]
+    # A fenced line is blank in `table`, so its cells are None.
+    body = [fix_row(line, cells) for line, cells
+            in zip(body, check_review.row_cells(table.split('\n')))]
     # A stray is two cells wide, so fix_row reads it as a row named '---';
     # it is named here instead (issue #43, D1).
     refused.extend(check_review.stray_rules('Scorecard', table))

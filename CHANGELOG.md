@@ -44,6 +44,17 @@ was quoted below it, and a right count failed on a wrong quotation. A Scorecard
 that is wholly inside one now fails: GitHub shows no table there. The
 Findings Index still reads fenced rows; that is left to #65.
 
+**A row that GitHub shows is a row to the scripts.** They read a line as a row
+only if it began and ended with `|` and was not indented. GitHub asks for none
+of that, so a row without an outer pipe, or indented by up to three spaces, was
+on the page and in no count, and `score_seeds.py` and `render_scorecard.py` did
+not say so. Such a row is now read like any other in the Scorecard and the
+Findings Index, and in a lens table it raises its finding (#64). It is read, not
+refused, because `PROMPT.md` does not ask for the outer pipes. A CHECK table
+written this way counts as one; what its rows hold is still not checked. A line
+of prose straight under a table is a row to GitHub too, so under the Scorecard
+or the index it fails for its width; a blank line keeps it out.
+
 ## [0.5.1] — 2026-12-27
 
 **The skill no longer lets an agent make up a fact to finish a fix.** On the

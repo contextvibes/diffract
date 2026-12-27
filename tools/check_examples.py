@@ -43,11 +43,10 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = os.path.join(ROOT, 'scripts')
 sys.path.insert(0, SCRIPTS)
-from check_review import heading_span, outside_fences, section  # noqa: E402
+from check_review import heading_span, row_cells, scorecard_table, unescape  # noqa: E402
 
 DIRS = ('examples', 'calibration')
 CHECKS = ('check_review.py', 'render_scorecard.py')
-ARTIFACT_ROW = re.compile(r'^\| *Artifact *\|(.*)\|\s*$')
 
 
 def reviews(root):
@@ -64,15 +63,13 @@ def reviews(root):
 
 def artifacts_of(text, root):
     """([artifact paths], failure or None) from the Scorecard's Artifact row."""
-    table = section(text, 'Scorecard', level=3)
-    lines = (table or '').split('\n')
-    row = next((ARTIFACT_ROW.match(line) for line, live
-                in zip(lines, outside_fences(lines))
-                if live and ARTIFACT_ROW.match(line)), None)
+    lines = (scorecard_table(text) or '').split('\n')
+    row = next((' | '.join(cells[1:]) for cells in row_cells(lines)
+                if cells and unescape(cells[0]) == 'Artifact'), None)
     if row is None:
         return [], 'no "| Artifact |" row in its ### Scorecard names the artifact'
     found = []
-    for span in re.findall(r'`([^`]+)`', row.group(1)):
+    for span in re.findall(r'`([^`]+)`', row):
         if os.path.isabs(span) or '..' in span.split('/'):
             return [], f'the Artifact row names {span}, which is outside the repository'
         if os.path.isfile(os.path.join(root, span)):
