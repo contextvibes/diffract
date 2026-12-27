@@ -106,6 +106,12 @@ BLOCK_START = re.compile(
     r"""(?:\s*=\s*(?:[^\s"'=<>`]+|'[^']*'|"[^"]*"))?)*\s*/?>$""")
 
 
+def split_loose(text):
+    """The raw cells of a row's text, with either outer pipe or without it."""
+    text = re.sub(r'(?<!\\)\|$', '', re.sub(r'^\|', '', text))
+    return [c.strip() for c in re.split(r'(?<!\\)\|', text)]
+
+
 def loose_row(line):
     """The raw cells GitHub reads in a line that stands in a table, or None.
 
@@ -117,8 +123,7 @@ def loose_row(line):
     if (text in ('', '|') or len(wide) - len(wide.lstrip(' ')) > 3
             or BLOCK_START.match(text)):
         return None
-    text = re.sub(r'(?<!\\)\|$', '', re.sub(r'^\|', '', text))
-    return [c.strip() for c in re.split(r'(?<!\\)\|', text)]
+    return split_loose(text)
 
 
 def row_cells(lines):
@@ -217,42 +222,57 @@ def table_parts(body):
     return rows, rules, strays, heads, openers
 
 
-def table_faults(where, heading, body, keyed):
-    """The failure for each way a mandated table is not one table on GitHub.
+# What may stand before the `|` of a row that GitHub shows in a quote or a list.
+ROW_MARK = re.compile(r'(?:>|[-+*]|\d{1,9}[.)])\s*(?=\|)')
+
+
+def table_faults(where, heading, body, is_row):
+    """The failure for each part of a mandated table GitHub does not show as one.
 
     Every reader checked the rows and none checked the table, so an index with
     no rule row, which GitHub shows as a paragraph of pipes, and one cut in two
     by a blank line both passed (issue #65). `body` has its fenced lines
-    emptied. `keyed` says whether a first cell is one this table's rows open
-    with: it finds the row that is cut off and has no outer pipe to know it by,
-    which no reader reads and none said so.
+    emptied. `is_row(opens, cells)` says whether a line that stands in no table
+    is one of this table's rows all the same, given whether it opens with `|`:
+    without both outer pipes no reader reads it, and none said so. Two whole
+    tables pass, since GitHub shows every row of both.
     """
     lines = body.split('\n')
-    runs, cut, inside = [], [], False
-    for line, cells in zip(lines, row_cells(lines)):
+    runs, cut, inside, above = [], [], False, ''
+    for i, (line, cells) in enumerate(zip(lines, row_cells(lines))):
         if cells is None:
-            text = line.strip()
-            loose = re.split(r'(?<!\\)\|', re.sub(r'^\|', '', text))
-            if text != '|' and '|' in text and (
-                    text.startswith('|') or keyed(unescape(loose[0]))):
-                cut.append((unescape(loose[0]), 1))
+            text = ROW_MARK.sub('', line.strip(), count=1)
+            loose = [unescape(c) for c in split_loose(text)]
+            if is_row(text.startswith('|'), loose):
+                cut.append((loose[0], 1, i))
         elif inside:
             runs[-1].append(cells)
         else:
             runs.append([cells])
+            if len(runs) == 1 and i and is_rule(cells) and '|' in lines[i - 1]:
+                # A header of another width: named as that, not as cut off.
+                above = lines[i - 1].strip()
+                cut = [found for found in cut if found[2] != i - 1]
         inside = cells is not None
     ruled = [len(run) > 1 and is_rule(run[1]) for run in runs]
-    faults = []
     if not runs:
-        faults.append(f'no table in "{heading}" outside a fenced block')
-    elif not any(ruled):
-        faults.append(f'{where} table has no ' + (
-            'header row above its rule row' if is_rule(runs[0][0]) else
-            'rule row (|---|) below its first row') + ': GitHub shows no table')
-    else:
-        cut += [(unescape(run[0][0]), len(run))
+        return [f'no table in "{heading}" that GitHub shows outside a fence, '
+                f'a quote and a list']
+    faults = []
+    if any(ruled):
+        cut += [(unescape(run[0][0]), len(run), None)
                 for run, has_rule in zip(runs, ruled) if not has_rule]
-    for first, count in cut:
+    elif not is_rule(runs[0][0]):
+        faults.append(f'{where} table has no rule row (|---|) below its first '
+                      f'row: GitHub shows no table')
+    elif above:
+        faults.append(f'{where} table has a header row of {len(split_loose(above))} '
+                      f'columns above a rule row of {len(runs[0][0])}: GitHub '
+                      f'shows no table')
+    else:
+        faults.append(f'{where} table has no header row above its rule row: '
+                      f'GitHub shows no table')
+    for first, count, _ in cut:
         more = f', with the {count - 1} below it,' if count > 1 else ''
         faults.append(f'{where} row {first[:40]!r}{more} is outside the table: '
                       f'GitHub shows it as text, not as a row')
@@ -311,15 +331,29 @@ def outside_fences(lines):
     A fence is three or more backticks or tildes, and only a line of at least
     as many of the same, and nothing else, closes it. Any line with three
     backticks used to open or close one: a table inside a ~~~ block was read as
-    a table, and a fence quoted in a longer one ended it (issue #65).
+    a table, and a fence quoted in a longer one ended it (issue #65). Indented
+    by four columns or more it is code, not a fence, unless a list item is open
+    above it: there it may be the item's own.
     """
-    fence, live = None, []
+    fence, most, listed, live = None, 3, False, []
     for line in lines:
+        wide = line.expandtabs(4)
+        indent = len(wide) - len(wide.lstrip(' '))
         mark = re.match(r'\s*(`{3,}(?=[^`]*$)|~{3,})', line)
-        live.append(fence is None and mark is None)
         if fence is None:
-            fence = mark and mark.group(1)
-        elif mark and mark.group(1).startswith(fence) and line.strip() == mark.group(1):
+            if re.match(r'\s*(?:[-+*]|\d{1,9}[.)])\s', line) and (listed or indent < 4):
+                listed = True
+            elif line.strip() and not indent:
+                listed = False
+            if mark and (listed or indent < 4):
+                fence, most = mark.group(1), 3 + (indent if listed else 0)
+                live.append(False)
+            else:
+                live.append(True)
+            continue
+        live.append(False)
+        if (mark and mark.group(1).startswith(fence) and indent <= most
+                and line.strip() == mark.group(1)):
             fence = None
     return live
 
@@ -610,15 +644,17 @@ def index_table(review):
 
 
 def index_faults(body):
-    """table_faults() of the Findings Index."""
-    return table_faults('index', '## FINDINGS INDEX', body,
-                        lambda first: re.fullmatch(ID_SHAPE, first))
+    """table_faults() of the Findings Index: a row has eight cells, or its ID."""
+    return table_faults(
+        'index', '## FINDINGS INDEX', body, lambda opens, cells:
+        len(cells) == 8 or opens and re.fullmatch(ID_SHAPE, cells[0]))
 
 
 def scorecard_faults(table, metrics):
     """table_faults() of the Scorecard, whose rows open with one of `metrics`."""
-    return table_faults('Scorecard', '### Scorecard', table,
-                        lambda first: first in metrics)
+    return table_faults(
+        'Scorecard', '### Scorecard', table, lambda opens, cells:
+        cells[0] in metrics and (opens or len(cells) == 2))
 
 
 def instrument_version(review):
@@ -1305,8 +1341,8 @@ def main():
     traces = '; '.join(ran)
     evidence = ('' if args.no_artifact else
                 'every Evidence quote verbatim at its citation; ')
-    print('checked: the Scorecard and the Findings Index each a table on '
-          'GitHub, with no row cut off from it; '
+    print('checked: the Scorecard and the Findings Index each a table with '
+          'its header and rule rows, and no row found outside it; '
           'lens sections present, in normative order, and agreeing '
           'with the declared scope; cognitive anchoring on nothing-found '
           'lenses; every finding in a lens table carried into the Findings '

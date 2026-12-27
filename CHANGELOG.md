@@ -54,19 +54,27 @@ written this way counts as one; what its rows hold is still not checked. A line
 of prose straight under a table is a row to GitHub too, so under the Scorecard
 or the index it fails for its width; a blank line keeps it out.
 
-**The Scorecard and the Findings Index must each be one table on GitHub.** The
+**The Scorecard and the Findings Index must each be a table on GitHub.** The
 scripts checked the rows and never the table. An index with no `|---|` row,
 which GitHub shows as a paragraph of pipes, passed in some shapes and failed for
 the wrong reason in others, and one cut in two by a blank line passed all three
-scripts. Each script now names the fault in the tables it reads: no rule row, no
-header row, no table outside a fenced block, or a row cut off from the table
-(#65). A cut-off row that also lacked an outer pipe was read by nothing, so
-`score_seeds.py` left its finding out of the score; it is named too.
+scripts. Each script now names the fault in whichever of the two it reads: no
+rule row, no header row, no table outside a fence, a quote or a list, or a row
+that stands outside the table (#65). Such a row was read by nothing if it also
+lacked an outer pipe, and `score_seeds.py` left its finding out of the score.
 
-The index is no longer read from inside a fenced block either, and a fence now
-ends where Markdown ends it. A `~~~` block counts as one, and a fence quoted
-inside a longer fence does not end it. A Scorecard or an index that GitHub hides
-for another reason, such as an HTML comment around it, still passes.
+A line below the table is taken for one of its rows if it reads like one. For
+the index that is eight cells, or a `|` and a finding ID. For the Scorecard it is
+a metric's name before a `|`, so a sentence that opens with `Tags | ` fails there
+too. Two whole tables, each with its header and rule row, still pass, because
+GitHub shows every row of both. The CHECK table and the lens tables are not held
+to this: nothing counts their rows but the finding IDs, which are matched with
+the index either way. A table that GitHub hides for another reason, such as an
+HTML comment around it, still passes.
+
+The index is no longer read from inside a fenced block either. A `~~~` block now
+counts as one, a fence is closed only by one of its own kind and at least its
+length, and a line indented by four spaces is no fence unless it is in a list.
 
 ## [0.5.1] — 2026-12-27
 

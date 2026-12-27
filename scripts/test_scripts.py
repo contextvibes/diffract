@@ -488,7 +488,7 @@ class Fixtures(unittest.TestCase):
             text.replace(head, '```\n' + head, 1).replace(last, last + '```\n', 1))
         self.assertEqual((checked, rendered), (1, 2), out + shown)
         self.assertIn("FAIL: Scorecard has no 'Findings raised' row\n", out)
-        self.assertIn('REFUSED: no table in "### Scorecard" outside a fenced block\n', shown)
+        self.assertIn('REFUSED: no table in "### Scorecard" that GitHub shows outside a fence, a quote and a list\n', shown)
 
     def test_66_no_metric_is_unknown_when_the_template_is_unread(self):
         prompt = self.write('none.md', read(os.path.join(ROOT, 'PROMPT.md')).replace(
@@ -752,7 +752,8 @@ class Fixtures(unittest.TestCase):
         # No reader reads such a line, so the seed score dropped its finding.
         above, table, below = self.seeded_table('## FINDINGS INDEX')
         self.assertTrue(table[-1].startswith('| W5H-4 |'))
-        for shape, loosen in (*self.LOOSE, ('indented by four', lambda row: '    ' + row)):
+        for shape, loosen in (*self.LOOSE, ('indented by four', lambda row: '    ' + row),
+                              ('a cell short', lambda row: row.rsplit(' |', 2)[0])):
             with self.subTest(shape):
                 review = self.write('cut.md', above + '\n'.join(
                     table[:-1] + ['', loosen(table[-1])]) + '\n' + below)
@@ -772,7 +773,8 @@ class Fixtures(unittest.TestCase):
         text = read(SEEDED)
         for heading, _, _ in self.TABLES:
             above, table, below = self.seeded_table(heading)
-            prose = 'Severity is Major | Minor, and `a | b` is a pipe.\n'
+            prose = ('Severity is Major | Minor, and `a | b` is a pipe.\n'
+                     'SUB-1 | SUB-2 share a cause.\n|x| is a size.\n')
             review = self.write('prose.md', f'{above}{prose}\n' + '\n'.join(table)
                                 + f'\n\n{prose}|\n\n{below}')
             self.assertEqual(self.check(review, SEEDED_ARTIFACT)[0], 0)
@@ -781,7 +783,8 @@ class Fixtures(unittest.TestCase):
         self.assertEqual(read(SEEDED), text)
 
     def test_65_a_fenced_index_is_no_table(self):
-        named = 'no table in "## FINDINGS INDEX" outside a fenced block'
+        named = ('no table in "## FINDINGS INDEX" that GitHub shows outside a '
+                 'fence, a quote and a list')
         above, table, below = self.seeded_table('## FINDINGS INDEX')
         for fence in ('```', '~~~', '````'):
             with self.subTest(fence):
@@ -798,6 +801,46 @@ class Fixtures(unittest.TestCase):
                 self.assertEqual(run('render_scorecard.py', quoted)[0], 0)
                 self.assertIn('| 24 findings in the review', self.seeds(quoted)[1])
 
+    def test_65_a_row_in_a_quote_or_a_list_is_named(self):
+        for heading, where, _ in self.TABLES:
+            above, table, below = self.seeded_table(heading)
+            last = table[-1].split('|')[1].strip()
+            for mark in ('> ', '- ', '1. '):
+                with self.subTest(f'{where}: {mark}'):
+                    self.assert_cut(above, [*table[:-1], mark + table[-1]], below,
+                                    where, f'{where} row {last!r} {self.CUT}')
+                    self.assert_cut(above, [mark + row for row in table], below, where,
+                                    f'no table in "{heading}" that GitHub shows '
+                                    'outside a fence, a quote and a list')
+
+    def assert_cut(self, above, table, below, where, named):
+        review = self.write('cut.md', above + '\n'.join(table) + '\n' + below)
+        self.assertIn(f'FAIL: {named}\n', self.check(review, SEEDED_ARTIFACT)[1])
+        code, out = run('render_scorecard.py', review)
+        self.assertEqual(code, 2, out)
+        self.assertIn(f'{named}\n', out)
+        if where == 'index':
+            self.assertEqual(self.seeds(review), (1, f'{named}\n'))
+
+    def test_65_a_header_of_another_width_is_named_as_that(self):
+        for heading, where, _ in self.TABLES:
+            above, table, below = self.seeded_table(heading)
+            for head, rule in ((table[0][2:-2], table[1] + '---|'),
+                               (table[0][2:-2] + ' | x', table[1])):
+                with self.subTest(f'{where}: {head}'):
+                    self.assert_cut(above, [head, rule, *table[2:]], below, where,
+                                    f'{where} table has a header row of {head.count("|") + 1} columns '
+                                    f'above a rule row of {rule.count("|") - 1}: GitHub shows no table')
+
+    def test_65_two_whole_tables_pass(self):
+        for heading, _, _ in self.TABLES:
+            above, table, below = self.seeded_table(heading)
+            review = self.write('two.md', above + '\n'.join(
+                [*table[:4], '', *table[:2], *table[4:]]) + '\n' + below)
+            self.assertEqual(self.check(review, SEEDED_ARTIFACT)[0], 0)
+            self.assertEqual(run('render_scorecard.py', review)[0], 0)
+            self.assertIn('| 24 findings in the review', self.seeds(review)[1])
+
     def test_65_a_fence_ends_at_its_own_kind(self):
         sys.path.insert(0, SCRIPTS)
         try:
@@ -809,7 +852,12 @@ class Fixtures(unittest.TestCase):
                 (['````md', '```', 'x', '```', '````', 'y'], '000001'),
                 (['~~~', '```', '~~~', 'y'], '0001'), (['```', '~~~', '```', 'y'], '0001'),
                 (['```', '```js', 'x', '`````', 'y'], '00001'), (['```a``` b', 'y'], '11'),
-                (['  ```', 'x', '  ```', 'y'], '0001'), (['~~~ a`b', 'x', '~~~~', 'y'], '0001')):
+                (['  ```', 'x', '  ```', 'y'], '0001'), (['~~~ a`b', 'x', '~~~~', 'y'], '0001'),
+                # Four columns in is code, unless a list item is open above it.
+                (['p', '', '    ~~~', '', 'y'], '11111'), (['```', '    ```', 'x', '```', 'y'], '00001'),
+                (['- p', '', '    ```', '    x', '    ```', 'y'], '110001'),
+                (['1. p', '   - q', '     ~~~', 'x', '     ~~~', 'y'], '110001'),
+                (['- p', '', 'q', '', '\t```', 'y'], '111111')):
             with self.subTest(lines):
                 self.assertEqual(''.join(str(int(n)) for n in check_review.outside_fences(lines)), live)
 

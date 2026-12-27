@@ -124,7 +124,7 @@ def render(review, prompt_path=None):
     # corrected nor counted as the Scorecard's (issue #66).
     table = check_review.blank_fences('\n'.join(body))
     if not check_review.table_rows(table):
-        return review, [], [], ['no table in "### Scorecard" outside a fenced block']
+        return review, [], [], check_review.scorecard_faults(table, [])
 
     counts = derived_counts(rows)
     lead, lead_n, tied = leading_lens(rows)
