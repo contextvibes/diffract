@@ -5,8 +5,9 @@ Takes a review and the artifact(s) it reviewed, and reports form violations:
 missing or misordered lens sections, nothing-found lenses without cognitive
 anchoring, a missing CHECK table or competing-hypotheses block, missing
 mandated sections, illegal verdict or severity values, Scorecard rows that
-are absent or disagree with the Findings Index, and Evidence quotes that do
-not appear verbatim at the place they cite.
+are absent, repeated, not in the template or in disagreement with the
+Findings Index, and Evidence quotes that do not appear verbatim at the place
+they cite.
 
 This checks form, never judgment. It cannot tell you whether a finding is
 real, whether its severity is right, or whether a lens was applied well.
@@ -465,9 +466,29 @@ def trace_heading(name):
     return re.compile(r'^(?:#+\s+|\*\*)[^\n]*' + re.escape(name), re.I)
 
 
+def blank_fences(body):
+    """The body with every line of a fenced block emptied, line count kept."""
+    lines = body.split('\n')
+    return '\n'.join(line if live else ''
+                     for line, live in zip(lines, outside_fences(lines)))
+
+
+def scorecard_table(review):
+    """The Scorecard section with its fenced lines emptied, or None.
+
+    A fenced row is a quotation and GitHub shows it as text, so no reader may
+    take it for a row: read as one, it replaced the live row for its metric,
+    and a wrong count on the page passed on the number in the quotation
+    (issue #66).
+    """
+    body = section(review, 'Scorecard', level=3)
+    return None if body is None else blank_fences(body)
+
+
 def instrument_version(review):
-    """(major, minor) of the instrument the review declares, or None."""
-    m = re.search(r'^\| Instrument \| Diffract v?(\d+)\.(\d+)', review, re.M)
+    """(major, minor) of the instrument the Scorecard declares, or None."""
+    value = scorecard_cells(scorecard_table(review) or '').get('Instrument', '')
+    m = re.match(r'Diffract v?(\d+)\.(\d+)', value)
     return (int(m.group(1)), int(m.group(2))) if m else None
 
 
@@ -537,7 +558,7 @@ def lenses_run_row(review, vocab):
     Read only in the form the spec block gives, `X of 10`. A value in any
     other form is None here, and check_scorecard fails it (issue #41, call 6).
     """
-    body = section(review, 'Scorecard', level=3)
+    body = scorecard_table(review)
     pattern = lenses_run_pattern(vocab)
     if body is None or pattern is None:
         return None
@@ -564,6 +585,40 @@ def scorecard_cells(table, failures=None):
                         for cells in rule_rows(table) if len(cells) != 2)
         failures.extend(stray_rules('Scorecard', table))
     return card
+
+
+def misnamed_metrics(table, allowed):
+    """(metric, failure) for each Scorecard row whose metric is not to be read.
+
+    scorecard_cells() keys rows by metric, so a metric written twice kept its
+    last value and nothing named the other, and a metric outside the template
+    was never looked at, though GitHub shows both (issue #66). A row in the
+    header's place, or one that repeats the header, is named as the index
+    names it. `allowed` is empty only when PROMPT.md could not be read, which
+    is its own failure, so nothing is called unknown then. Rows of the wrong
+    width are scorecard_cells()'s to name.
+    """
+    wrong, seen = [], {}
+    rows, _, _, heads = table_parts(table)
+    for cells in rows:
+        if len(cells) != 2:
+            continue
+        metric = unescape(cells[0])
+        if is_header(cells, heads):
+            if metric != 'Metric':
+                wrong.append((metric, misplaced_header('Scorecard', cells)))
+        elif metric == 'Metric':
+            wrong.append((metric, repeated_header('Scorecard', cells)))
+        else:
+            seen[metric] = seen.get(metric, 0) + 1
+    for metric, times in seen.items():
+        if allowed and metric not in allowed:
+            wrong.append((metric, f'Scorecard row {metric[:40]!r} is not a metric '
+                                  f"in the template's Scorecard"))
+        if times > 1:
+            wrong.append((metric, f'Scorecard metric {metric[:40]!r} is written '
+                                  f'{times} times, expected once'))
+    return wrong
 
 
 def check_lenses(review, lenses, scope, vocab, failures):
@@ -679,8 +734,17 @@ def index_rows(review, vocab, failures):
     return [r for r in rows if len(r) == 8]
 
 
+def scorecard_row_set(review, prompt_path, failures):
+    """The Scorecard metrics of the instrument the review declares."""
+    version = instrument_version(review)
+    if version is not None and version < (0, 4):
+        return PRE_040_ROWS
+    return normative_scorecard_rows(prompt_path, failures)
+
+
 def check_scorecard(review, rows, prompt_path, vocab, failures):
-    """Every mandated Scorecard row is present, and every derived count is right.
+    """Every mandated Scorecard row is present once, no other row is, and every
+    derived count is right.
 
     Presence and arithmetic are separate failures. Before cycle 6 only the
     arithmetic was checked, so a review that simply omitted eleven of the
@@ -693,20 +757,16 @@ def check_scorecard(review, rows, prompt_path, vocab, failures):
     applied (issue #33), so it is accepted unchecked; a review that states the
     0.4.0 'Fix verdicts' row instead has it reconciled.
     """
-    table = section(review, 'Scorecard', level=3)
+    table = scorecard_table(review)
     if table is None:
         failures.append('no "### Scorecard" section')
         return
     card = scorecard_cells(table, failures)
 
-    version = instrument_version(review)
-    if version is None:
+    if instrument_version(review) is None:
         failures.append('Scorecard states no "Instrument | Diffract X.Y" row')
-        required = normative_scorecard_rows(prompt_path, failures)
-    elif version >= (0, 4):
-        required = normative_scorecard_rows(prompt_path, failures)
-    else:
-        required = PRE_040_ROWS
+    required = scorecard_row_set(review, prompt_path, failures)
+    failures.extend(f for _, f in misnamed_metrics(table, required))
     for key in required:
         if key not in card:
             failures.append(f'Scorecard has no {key!r} row')
@@ -1091,8 +1151,8 @@ def main():
           'lenses; every finding in a lens table carried into the Findings '
           'Index and every index row raised by a lens; the CHECK table; index '
           'IDs, lenses, verdicts, severities and Confidence legal; every '
-          'mandated Scorecard row present '
-          'and every derived count equal to the index; '
+          'mandated Scorecard row present once and no other; '
+          'every derived count equal to the index; '
           f'{evidence}and these mandated sections: {traces}.')
     if args.no_artifact:
         print('skipped (--no-artifact): the artifact hash, and whether any '

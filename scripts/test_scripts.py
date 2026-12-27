@@ -405,6 +405,127 @@ class Fixtures(unittest.TestCase):
         self.assertNotEqual(code, 0, out)
         self.assertIn("index row 'SUB-2' is 9 columns, expected 8", out)
 
+    # -- issue #66: a Scorecard metric is written once, from the template ----
+
+    def assert_scorecard_named(self, text, named, line=None):
+        """Both Scorecard readers name `named` once; `line` stays as written."""
+        review = self.write('metrics.md', text)
+        code, out = self.check(review, SEEDED_ARTIFACT)
+        self.assertEqual(code, 1, out)
+        self.assertEqual(out.count(f'FAIL: {named}\n'), 1, out)
+        code, out = run('render_scorecard.py', review)
+        self.assertEqual(code, 2, out)
+        self.assertEqual(out.count(f'REFUSED: {named}\n'), 1, out)
+        self.assertNotIn('CORRECTED', out)
+        if line:
+            self.assertIn(f'\n{line}\n', out)
+
+    def test_66_a_metric_written_twice_is_named(self):
+        text, row = read(SEEDED), '| Findings raised | 24 |'
+        self.assertIn(row, text)
+        extra = '| Findings raised | 99 |'
+        named = "Scorecard metric 'Findings raised' is written 2 times, expected once"
+        self.assert_scorecard_named(text.replace(row, f'{extra}\n{row}', 1), named, extra)
+        self.assert_scorecard_named(text.replace(row, f'{row}\n{extra}', 1), named, extra)
+        # Not only the derived counts, and not only an exact copy of the cell.
+        tags = '| Tags | '
+        self.assertIn(tags, text)
+        self.assert_scorecard_named(text.replace(tags, f'| **Tags** | none |\n{tags}', 1),
+                                    "Scorecard metric 'Tags' is written 2 times, expected once")
+
+    def test_66_a_metric_not_in_the_template_is_named(self):
+        text, row = read(SEEDED), '| Findings raised | 24 |'
+        self.assertIn(row, text)
+        # The published review is pre-0.4.0, so a 0.4.0 metric is not in its set.
+        for metric in ('Findings raised (corrected)', 'Fix verdicts', '', ':'):
+            self.assert_scorecard_named(
+                text.replace(row, f'{row}\n| {metric} | 99 |', 1),
+                f"Scorecard row {metric!r} is not a metric in the template's Scorecard")
+
+    def both(self, text):
+        """(check exit, output, render exit, output) of a web-service mutant."""
+        review = self.write('web.md', text)
+        return (*run('check_review.py', review, '--no-artifact'),
+                *run('render_scorecard.py', review))
+
+    def test_66_a_fenced_row_is_a_quotation(self):
+        # Read as a row, a fenced count after the table replaced the live one:
+        # a wrong count passed on it, and a right one failed on it.
+        text = read(WEB)
+        row, last = '| Findings raised | 15 |\n', '| Tags | none |\n'
+        self.assertIn(row, text)
+        self.assertIn(last, text)
+        def quoting(live, fenced):
+            return text.replace(row, live).replace(last, f'{last}\n```\n{fenced}```\n', 1)
+        wrong = row.replace('15', '99')
+        checked, out, rendered, shown = self.both(quoting(row, wrong + '| Spare | x |\n'))
+        self.assertEqual((checked, rendered), (0, 0), out + shown)
+        self.assertIn(wrong, shown)
+        checked, out, rendered, shown = self.both(quoting(wrong, row))
+        self.assertEqual((checked, rendered), (1, 1), out + shown)
+        self.assertIn('FAIL: Scorecard Findings raised = 99, index says 15\n', out)
+        checked, out, _, _ = self.both(quoting('', row))
+        self.assertEqual(checked, 1, out)
+        self.assertIn("FAIL: Scorecard has no 'Findings raised' row\n", out)
+        # The version the rows are held to is the live one, wherever it is quoted.
+        old, head = '| Instrument | Diffract 0.3.0 |\n', '| Metric | Value |\n'
+        for mutant in (quoting(row, old),
+                       text.replace(head, f'```\n{old}```\n\n{head}', 1)):
+            checked, out, rendered, shown = self.both(mutant)
+            self.assertEqual((checked, rendered), (0, 0), out + shown)
+        # So is the scope: nine lenses declared, ten in the quotation.
+        ran = '| Lenses run | 10 of 10 — none omitted |\n'
+        self.assertIn(ran, text)
+        nine = quoting(row, ran).replace(ran, ran.replace('10 of', '9 of'), 1)
+        checked, out, _, _ = self.both(nine)
+        self.assertEqual(checked, 1, out)
+        self.assertIn('FAIL: Scorecard declares 9 of 10 lenses run', out)
+
+    def test_66_a_scorecard_in_a_fence_is_not_a_table(self):
+        text = read(WEB)
+        head, last = '| Metric | Value |\n', '| Tags | none |\n'
+        checked, out, rendered, shown = self.both(
+            text.replace(head, '```\n' + head, 1).replace(last, last + '```\n', 1))
+        self.assertEqual((checked, rendered), (1, 2), out + shown)
+        self.assertIn("FAIL: Scorecard has no 'Findings raised' row\n", out)
+        self.assertIn('REFUSED: no table in "### Scorecard" outside a fenced block\n', shown)
+
+    def test_66_no_metric_is_unknown_when_the_template_is_unread(self):
+        prompt = self.write('none.md', read(os.path.join(ROOT, 'PROMPT.md')).replace(
+            '```json diffract-spec', '```json', 1))
+        code, out = run('check_review.py', WEB, '--no-artifact', '--prompt', prompt)
+        self.assertEqual(code, 1, out)
+        self.assertNotIn('is not a metric', out)
+
+    def test_66_the_template_is_the_declared_instruments(self):
+        # `Fixed` left the template in 0.4.0: named in a review that declares a
+        # later version, and required in the older published ones.
+        text, row = read(WEB), '| Fix verdicts | 13 |'
+        self.assertIn(row, text)
+        review = self.write('fixed.md', text.replace(row, f'{row}\n| Fixed | 13 |', 1))
+        named = "Scorecard row 'Fixed' is not a metric in the template's Scorecard"
+        code, out = run('check_review.py', review, '--no-artifact')
+        self.assertEqual(code, 1, out)
+        self.assertIn(f'FAIL: {named}\n', out)
+        code, out = run('render_scorecard.py', review)
+        self.assertEqual(code, 2, out)
+        self.assertIn(f'REFUSED: {named}\n', out)
+
+    def test_66_a_metric_in_the_header_place_is_named(self):
+        text, head = read(SEEDED), '| Metric | Value |\n'
+        self.assertEqual(text.count(head), 1)
+        row = '| Findings raised | 24 |\n'
+        named = ("Scorecard row 'Findings raised' is above the rule row: GitHub "
+                 "shows it as the header, not as a row")
+        self.assert_scorecard_named(text.replace(row, '').replace(head, row), named)
+
+    def test_66_a_row_repeating_the_scorecard_header_is_named(self):
+        text, rule = read(SEEDED), '| Metric | Value |\n|--------|-------|\n'
+        self.assertIn(rule, text)
+        named = ("Scorecard row 'Metric' repeats the header but is not the "
+                 "table's header: GitHub shows it as a data row")
+        self.assert_scorecard_named(text.replace(rule, rule + '| Metric | Value |\n', 1), named)
+
     # -- issue #67: a row the seed score cannot place is named --------------
 
     def test_67_score_seeds_names_a_row_with_no_line_number(self):

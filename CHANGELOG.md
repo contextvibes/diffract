@@ -26,6 +26,24 @@ Two gaps beside it stay open: only the first line or range in a cell is matched,
 and `check_review.py` does not check what `Line(s)` holds, so it passes such a
 row.
 
+**A Scorecard metric is written once, and only if the template has it.** An
+extra `| Findings raised | 99 |` above the real row passed `check_review.py`,
+because the last row won and the first was never looked at, and
+`render_scorecard.py` corrected it to match without saying there were two. A
+metric that the template does not have was not looked at either.
+`check_review.py` now names both, `render_scorecard.py` refuses both and leaves
+the rows as they were written, and the same goes for a metric that stands in
+the header's place and for a second header row (#66). The template is that of
+the version the review declares, so a review from before 0.4.0 keeps its
+`Fixed` row, and one from after it may not have one. A second table inside
+`### Scorecard` fails too, since its rows are not the template's.
+
+Both scripts now leave a ```` ``` ```` block in that section alone. A row quoted in
+one was read as a row of the table, so a wrong count passed when the right one
+was quoted below it, and a right count failed on a wrong quotation. A Scorecard
+that is wholly inside one now fails: GitHub shows no table there. The
+Findings Index still reads fenced rows; that is left to #65.
+
 ## [0.5.1] — 2026-12-27
 
 **The skill no longer lets an agent make up a fact to finish a fix.** On the

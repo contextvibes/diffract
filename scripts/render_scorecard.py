@@ -34,7 +34,8 @@ Run from the repository root:
     python3 scripts/render_scorecard.py REVIEW.md --write   # rewrite in place
 Exit 0 if the review's counts already agreed, 1 if any were corrected, 2 if
 something was refused rather than corrected — an index the checker rejects, no
-Scorecard, a `Lenses run` claim higher than the lens sections present, or a
+Scorecard table outside a fenced block, a metric written twice or not in the
+template, a `Lenses run` claim higher than the lens sections present, or a
 `Lenses run` value not in PROMPT.md's `X of 10` form.
 
 `Lenses run` is corrected in one direction only. A number lower than the
@@ -117,11 +118,23 @@ def render(review, prompt_path=None):
     if span is None:
         return review, [], [], ['no "### Scorecard" section']
     prefix, suffix = lines[:span[0] + 1], lines[span[1]:]
-    table = '\n'.join(lines[span[0] + 1:span[1]])
+    body = lines[span[0] + 1:span[1]]
+    # Read as the checker reads it: a fenced row is a quotation, neither
+    # corrected nor counted as the Scorecard's (issue #66).
+    live = check_review.outside_fences(body)
+    table = check_review.blank_fences('\n'.join(body))
+    if not check_review.table_rows(table):
+        return review, [], [], ['no table in "### Scorecard" outside a fenced block']
 
     counts = derived_counts(rows)
     lead, lead_n, tied = leading_lens(rows)
     changes, notes, refused = [], [], []
+    # Named by the checker's own rule, and left as written: correcting one of
+    # two rows for a metric would pick for the reviewer which one counts (#66).
+    misnamed = check_review.misnamed_metrics(table, check_review.scorecard_row_set(
+        review, prompt_path or check_review.default_prompt(), failures))
+    refused.extend(failure for _, failure in misnamed)
+    held = {metric for metric, _ in misnamed}
 
     def fix_row(line):
         # Escape-aware, as check_review.py parses it: a value carrying a
@@ -137,6 +150,8 @@ def render(review, prompt_path=None):
             return line
         raw_key, value = cells
         key = check_review.unescape(raw_key)
+        if key in held:
+            return line
         stated = re.match(r'\s*(\d+)', value)
 
         if key in counts:
@@ -202,12 +217,12 @@ def render(review, prompt_path=None):
 
         return line
 
-    table = '\n'.join(fix_row(line) for line in table.split('\n'))
+    body = [fix_row(line) if on else line for line, on in zip(body, live)]
     # A stray is two cells wide, so fix_row reads it as a row named '---';
     # it is named here instead (issue #43, D1).
     refused.extend(check_review.stray_rules('Scorecard', table))
     refused.extend(f'instrument rejected: {f}' for f in failures)
-    return '\n'.join(prefix + table.split('\n') + suffix), changes, notes, refused
+    return '\n'.join(prefix + body + suffix), changes, notes, refused
 
 
 def main():
