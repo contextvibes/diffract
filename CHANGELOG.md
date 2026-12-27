@@ -22,6 +22,9 @@ skipped every index row that had no `:<line>` in `Line(s)`. The count it printed
 was then too low and nothing showed why. It now names the row and stops, as it
 already did for a row of the wrong width (#67). That includes a row that cites
 `file § heading`, which `PROMPT.md` allows and which no seed can be matched to.
+Two gaps beside it stay open: only the first line or range in a cell is matched,
+and `check_review.py` does not check what `Line(s)` holds, so it passes such a
+row.
 
 ## [0.5.1] — 2026-12-27
 
