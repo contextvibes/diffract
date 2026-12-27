@@ -28,6 +28,11 @@ These shapes passed `check_review.py` in 0.5.1 and fail now:
 - A Scorecard with no `|---|` row, or a second two-column table in its section.
 - A Findings Index with neither a header nor a `|---|` row.
 - Either of the two tables cut by a blank line, or wholly inside a code fence.
+- An index row in a quote or a list below the table.
+- A code fence that is never properly closed, such as one opened with four
+  backticks and closed with three, or a `~~~` with no end. GitHub hides all that
+  follows it, and now so do the scripts, so the message names a missing section
+  and not the fence.
 - A wrong count in the Scorecard with the right one quoted in a fence below it.
 - An extra row in the Scorecard, the index or a lens table that has no outer `|`
   or is indented by up to three spaces. GitHub shows it; it used to go unread.
@@ -102,6 +107,11 @@ The index is no longer read from inside a fenced block either. A `~~~` block now
 counts as one, a fence is closed only by one of its own kind and at least its
 length, and a line indented by four spaces is no fence unless it is in a list.
 
+Two rare shapes are left. A cut-off index row with no outer pipes and fewer than
+eight cells is taken for text, so nothing names it. And a `~~~` in code six
+spaces deep under a list item is taken for a fence, so what follows it is hidden
+from the scripts though GitHub shows it.
+
 **The vocabulary check reads `.github/`.** `check.py` holds every Markdown and
 YAML file to the verdicts, tags, Severity and Confidence lists and config values
 of `PROMPT.md`, but its search passed over folders whose name begins with a dot.
@@ -121,20 +131,23 @@ end its use as evidence. All three pass the new scripts with no other edit.
 - **0.5.1 against 0.5.2.** Both versions of `check_review.py` and
   `render_scorecard.py` ran on two published reviews, each altered in 36 ways,
   and both versions of `score_seeds.py` on one of them. The lists at the top of
-  this entry come from that run.
+  this entry come from that run, and the fence and the quoted row from a smaller
+  one after it.
 - **GitHub's own renderer.** When #64 was fixed, 121 invented lines were each put
   straight under a small table and sent to it, and the scripts read all 121 as
   GitHub does. 39 of them are kept as a regression test. The rest were not run
   again after #65 changed the code around them.
 
-Not tested: a review written by a person or a model under 0.5.2. No reviewer was
-run for this release, so it says nothing about whether reviews get better, and
+Not tested: a review written by a person or a model under 0.5.2. No Diffract
+review was run with this version, so it says nothing about whether reviews get better, and
 nothing about calibration. The scripts ran on macOS and, in CI, on Linux; Windows
 is untried.
 
-Still open: #77, #78 and #80, named above, and an older gap, a correct review
-that fails because a path it quotes from has a space in it (#79). #22, #23, #26
-and #43 stay deferred, as described in the entry for 0.5.0.
+Still open: #77, #78 and #80, named above, and two older gaps. A correct review
+fails when a path it quotes from has a space in it (#79), and one can fail where
+the system's encoding is not UTF-8, unless the scripts are run with
+`python3 -X utf8`. #22, #23, #26 and #43 stay deferred, as described in the entry
+for 0.5.0.
 
 ## [0.5.1] — 2026-12-27
 
