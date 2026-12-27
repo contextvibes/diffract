@@ -41,8 +41,7 @@ the version the review declares, so a review from before 0.4.0 keeps its
 Both scripts now leave a ```` ``` ```` block in that section alone. A row quoted in
 one was read as a row of the table, so a wrong count passed when the right one
 was quoted below it, and a right count failed on a wrong quotation. A Scorecard
-that is wholly inside one now fails: GitHub shows no table there. The
-Findings Index still reads fenced rows; that is left to #65.
+that is wholly inside one now fails: GitHub shows no table there.
 
 **A row that GitHub shows is a row to the scripts.** They read a line as a row
 only if it began and ended with `|` and was not indented. GitHub asks for none
@@ -54,6 +53,28 @@ refused, because `PROMPT.md` does not ask for the outer pipes. A CHECK table
 written this way counts as one; what its rows hold is still not checked. A line
 of prose straight under a table is a row to GitHub too, so under the Scorecard
 or the index it fails for its width; a blank line keeps it out.
+
+**The Scorecard and the Findings Index must each be a table on GitHub.** The
+scripts checked the rows and never the table. An index with no `|---|` row,
+which GitHub shows as a paragraph of pipes, passed in some shapes and failed for
+the wrong reason in others, and one cut in two by a blank line passed all three
+scripts. Each script now names the fault in whichever of the two it reads: no
+rule row, no header row, no table outside a fence, a quote or a list, or a row
+that stands outside the table (#65). Such a row was read by nothing if it also
+lacked an outer pipe, and `score_seeds.py` left its finding out of the score.
+
+A line below the table is taken for one of its rows if it reads like one. For
+the index that is eight cells, or a `|` and a finding ID. For the Scorecard it is
+a metric's name before a `|`, so a sentence that opens with `Tags | ` fails there
+too. Two whole tables, each with its header and rule row, still pass, because
+GitHub shows every row of both. The lens tables are not held to this; the IDs
+in them are matched with the index wherever the row stands, if it opens with
+`|`. Neither is the CHECK table, whose rows are not checked at all. A table that
+GitHub hides for another reason, such as an HTML comment around it, still passes.
+
+The index is no longer read from inside a fenced block either. A `~~~` block now
+counts as one, a fence is closed only by one of its own kind and at least its
+length, and a line indented by four spaces is no fence unless it is in a list.
 
 ## [0.5.1] — 2026-12-27
 

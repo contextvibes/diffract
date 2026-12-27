@@ -106,6 +106,12 @@ BLOCK_START = re.compile(
     r"""(?:\s*=\s*(?:[^\s"'=<>`]+|'[^']*'|"[^"]*"))?)*\s*/?>$""")
 
 
+def split_loose(text):
+    """The raw cells of a row's text, with either outer pipe or without it."""
+    text = re.sub(r'(?<!\\)\|$', '', re.sub(r'^\|', '', text))
+    return [c.strip() for c in re.split(r'(?<!\\)\|', text)]
+
+
 def loose_row(line):
     """The raw cells GitHub reads in a line that stands in a table, or None.
 
@@ -117,8 +123,7 @@ def loose_row(line):
     if (text in ('', '|') or len(wide) - len(wide.lstrip(' ')) > 3
             or BLOCK_START.match(text)):
         return None
-    text = re.sub(r'(?<!\\)\|$', '', re.sub(r'^\|', '', text))
-    return [c.strip() for c in re.split(r'(?<!\\)\|', text)]
+    return split_loose(text)
 
 
 def row_cells(lines):
@@ -178,7 +183,7 @@ def is_rule(cells):
 
 
 def table_parts(body):
-    """(rows, rules, strays, heads) of the tables in a body.
+    """(rows, rules, strays, heads, openers) of the tables in a body.
 
     The rule row is the line straight after a table's header: GFM reads only
     that one as the rule. `rules` holds those, `strays` every other row whose
@@ -187,9 +192,11 @@ def table_parts(body):
     row, so a reader that dropped it read a table GitHub does not show (issue
     #43, D1). `heads` holds each table's header, the row above its rule row,
     by position: a reader that skips its header by content skipped a data row
-    that merely repeated it.
+    that merely repeated it. `openers` holds the first row of each run of rows
+    with no rule row under it, and a rule row with nothing above it is in no
+    list: GitHub shows no table there, and table_faults() says so (issue #65).
     """
-    rows, rules, strays, heads = [], [], [], []
+    rows, rules, strays, heads, openers = [], [], [], [], []
     at, first = 0, None
     for cells in row_cells(body.split('\n')):
         if cells is None:
@@ -197,16 +204,82 @@ def table_parts(body):
             continue
         if at == 0:
             first = cells
-        if is_rule(cells):
-            if at == 1:
-                rules.append(cells)
-                heads.append(first)
-            else:
-                strays.append(cells)
-        else:
+            if not is_rule(cells):
+                rows.append(cells)
+                openers.append(cells)
+        elif not is_rule(cells):
             rows.append(cells)
+        elif at == 1:
+            rules.append(cells)
+            heads.append(first)
+            if is_rule(first):
+                rows.append(first)
+            else:
+                openers.pop()
+        else:
+            strays.append(cells)
         at += 1
-    return rows, rules, strays, heads
+    return rows, rules, strays, heads, openers
+
+
+# What may stand before the `|` of a row that GitHub shows in a quote or a list.
+ROW_MARK = re.compile(r'(?:>|[-+*]|\d{1,9}[.)])\s*(?=\|)')
+
+
+def table_faults(where, heading, body, is_row):
+    """The failure for each part of a mandated table GitHub does not show as one.
+
+    Every reader checked the rows and none checked the table, so an index with
+    no rule row, which GitHub shows as a paragraph of pipes, and one cut in two
+    by a blank line both passed (issue #65). `body` has its fenced lines
+    emptied. `is_row(opens, cells)` says whether a line that stands in no table
+    is one of this table's rows all the same, given whether it opens with `|`:
+    without both outer pipes no reader reads it, and none said so. Two whole
+    tables pass, since GitHub shows every row of both.
+    """
+    lines = body.split('\n')
+    runs, cut, inside, above = [], [], False, 0
+    for i, (line, cells) in enumerate(zip(lines, row_cells(lines))):
+        if cells is None:
+            text = ROW_MARK.sub('', line.strip(), count=1)
+            loose = [unescape(c) for c in split_loose(text)]
+            if is_row(text.startswith('|'), loose):
+                cut.append((loose[0], 1, i))
+        elif inside:
+            runs[-1].append(cells)
+        else:
+            runs.append([cells])
+            if len(runs) == 1 and i and is_rule(cells):
+                # The line above is no header to GitHub, or it would be in this
+                # run. If it could be a row, its width is what differs. It is
+                # not named as cut off as well.
+                head = loose_row(lines[i - 1]) or []
+                above = len(head) if len(head) > 1 else 0
+                cut = [found for found in cut if found[2] != i - 1]
+        inside = cells is not None
+    ruled = [len(run) > 1 and is_rule(run[1]) for run in runs]
+    if not runs:
+        return [f'no table in "{heading}" that GitHub shows outside a fence, '
+                f'a quote and a list']
+    faults = []
+    if any(ruled):
+        cut += [(unescape(run[0][0]), len(run), None)
+                for run, has_rule in zip(runs, ruled) if not has_rule]
+    elif not is_rule(runs[0][0]):
+        faults.append(f'{where} table has no rule row (|---|) below its first '
+                      f'row: GitHub shows no table')
+    elif above:
+        faults.append(f'{where} table has a header row of {above} '
+                      f'columns above a rule row of {len(runs[0][0])}: GitHub '
+                      f'shows no table')
+    else:
+        faults.append(f'{where} table has no header row above its rule row: '
+                      f'GitHub shows no table')
+    for first, count, _ in cut:
+        more = f', with the {count - 1} below it,' if count > 1 else ''
+        faults.append(f'{where} row {first[:40]!r}{more} is outside the table: '
+                      f'GitHub shows it as text, not as a row')
+    return faults
 
 
 def is_header(cells, heads):
@@ -255,15 +328,41 @@ def table_rows(body):
     return table_parts(body)[0]
 
 
+# `* * *` opens like a list item and is a line across the page.
+THEMATIC_BREAK = re.compile(r'([-_*])[ \t]*(?:\1[ \t]*){2,}$')
+
+
 def outside_fences(lines):
-    """Per line, whether it sits outside a ``` fenced block."""
-    inside, live = False, []
+    """Per line, whether it sits outside a fenced block.
+
+    A fence is three or more backticks or tildes, and only a line of at least
+    as many of the same, and nothing else, closes it. Any line with three
+    backticks used to open or close one: a table inside a ~~~ block was read as
+    a table, and a fence quoted in a longer one ended it (issue #65). Indented
+    by four columns or more it is code, not a fence, unless a list item is open
+    above it: there it may be the item's own.
+    """
+    fence, most, listed, live = None, 3, False, []
     for line in lines:
-        if re.match(r'^\s*```', line):
-            live.append(False)
-            inside = not inside
-        else:
-            live.append(not inside)
+        wide = line.expandtabs(4)
+        indent = len(wide) - len(wide.lstrip(' '))
+        mark = re.match(r'\s*(`{3,}(?=[^`]*$)|~{3,})', line)
+        if fence is None:
+            if (re.match(r'\s*(?:[-+*]|\d{1,9}[.)])\s', line) and (listed or indent < 4)
+                    and not THEMATIC_BREAK.match(line.strip())):
+                listed = True
+            elif line.strip() and not indent:
+                listed = False
+            if mark and (listed or indent < 4):
+                fence, most = mark.group(1), 3 + (indent if listed else 0)
+                live.append(False)
+            else:
+                live.append(True)
+            continue
+        live.append(False)
+        if (mark and mark.group(1).startswith(fence) and indent <= most
+                and line.strip() == mark.group(1)):
+            fence = None
     return live
 
 
@@ -546,6 +645,26 @@ def scorecard_table(review):
     return None if body is None else blank_fences(body)
 
 
+def index_table(review):
+    """The FINDINGS INDEX section with its fenced lines emptied, or None."""
+    body = section(review, 'FINDINGS INDEX', level=2)
+    return None if body is None else blank_fences(body)
+
+
+def index_faults(body):
+    """table_faults() of the Findings Index: a row has eight cells, or its ID."""
+    return table_faults(
+        'index', '## FINDINGS INDEX', body, lambda opens, cells:
+        len(cells) == 8 or opens and re.fullmatch(ID_SHAPE, cells[0]))
+
+
+def scorecard_faults(table, metrics):
+    """table_faults() of the Scorecard, whose rows open with one of `metrics`."""
+    return table_faults(
+        'Scorecard', '### Scorecard', table, lambda opens, cells:
+        cells[0] in metrics and (opens or len(cells) == 2))
+
+
 def instrument_version(review):
     """(major, minor) of the instrument the Scorecard declares, or None."""
     value = scorecard_cells(scorecard_table(review) or '').get('Instrument', '')
@@ -660,7 +779,7 @@ def misnamed_metrics(table, allowed):
     width are scorecard_cells()'s to name.
     """
     wrong, seen = [], {}
-    rows, _, _, heads = table_parts(table)
+    rows, _, _, heads, openers = table_parts(table)
     for cells in rows:
         if len(cells) != 2:
             continue
@@ -668,6 +787,8 @@ def misnamed_metrics(table, allowed):
         if is_header(cells, heads):
             if metric != 'Metric':
                 wrong.append((metric, misplaced_header('Scorecard', cells)))
+        elif metric == 'Metric' and is_header(cells, openers):
+            continue
         elif metric == 'Metric':
             wrong.append((metric, repeated_header('Scorecard', cells)))
         else:
@@ -769,17 +890,18 @@ def check_index_completeness(review, rows, lenses, failures):
 def index_rows(review, vocab, failures):
     """The Findings Index rows, each checked against PROMPT.md's vocabularies:
     the ID grammar and its lens, the verdict, the severity, the Confidence."""
-    body = section(review, 'FINDINGS INDEX', level=2)
+    body = index_table(review)
     if body is None:
         failures.append('no "## FINDINGS INDEX" section')
         return []
+    failures.extend(index_faults(body))
     # The header and rule rows are dropped, but only once they are the right
     # width: either one of the wrong width was dropped unnamed (issue #43, D1).
     failures.extend(wrong_width('index', cells, 8)
                     for cells in rule_rows(body) if len(cells) != 8)
     failures.extend(stray_rules('index', body))
     rows = []
-    parts, _, _, heads = table_parts(body)
+    parts, _, _, heads, openers = table_parts(body)
     for cells in parts:
         if is_header(cells, heads):
             if unescape(cells[0]) != 'ID':
@@ -788,6 +910,8 @@ def index_rows(review, vocab, failures):
                 failures.append(wrong_width('index', cells, 8))
             continue
         if unescape(cells[0]) == 'ID':
+            if is_header(cells, openers):
+                continue
             # Skipped by content, this row was a finding no check read.
             failures.append(repeated_header('index', cells))
             continue
@@ -844,6 +968,7 @@ def check_scorecard(review, rows, prompt_path, vocab, failures):
     if instrument_version(review) is None:
         failures.append('Scorecard states no "Instrument | Diffract X.Y" row')
     required = scorecard_row_set(review, prompt_path, failures)
+    failures.extend(scorecard_faults(table, required))
     failures.extend(f for _, f in misnamed_metrics(table, required))
     for key in required:
         if key not in card:
@@ -1224,7 +1349,9 @@ def main():
     traces = '; '.join(ran)
     evidence = ('' if args.no_artifact else
                 'every Evidence quote verbatim at its citation; ')
-    print('checked: lens sections present, in normative order, and agreeing '
+    print('checked: the Scorecard and the Findings Index each a table with '
+          'its header and rule rows, and no row found outside it; '
+          'lens sections present, in normative order, and agreeing '
           'with the declared scope; cognitive anchoring on nothing-found '
           'lenses; every finding in a lens table carried into the Findings '
           'Index and every index row raised by a lens; the CHECK table; index '
