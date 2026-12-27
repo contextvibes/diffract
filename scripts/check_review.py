@@ -87,28 +87,35 @@ def split_row(line):
 
 
 # A line that opens another block, and so ends a table with no blank line
-# between: a heading, a quote, a list item, a fence, a thematic break, or one
-# of the HTML blocks that need no blank line before them (GFM 4.6, kinds 1-6).
+# between: a heading, a quote, a list item, a fence, a thematic break, a
+# footnote, or HTML. Each part follows what GitHub's renderer does: one of its
+# block-level tags opens a block with text after it, any other tag only when it
+# stands alone on the line.
 BLOCK_START = re.compile(
-    r'#{1,6}(?:\s|$)|>|[-+*](?:\s|$)|\d{1,9}[.)](?:\s|$)|```|~~~'
-    r'|([-_*])[ \t]*(?:\1[ \t]*){2,}$|<[!?]|</?(?:script|pre|style|textarea'
-    r'|address|article|aside|base|basefont|blockquote|body|caption|center|col'
-    r'|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure'
-    r'|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li'
-    r'|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search'
-    r'|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)'
-    r'(?:\s|/?>|$)', re.I)
+    r'#{1,6}(?:\s|$)|>|[-+*](?:\s|$)|\d{1,9}[.)](?:\s|$)|```[^`]*$|~~~'
+    r'|([-_*])[ \t]*(?:\1[ \t]*){2,}$|\[\^[^\]\s]+\]:'
+    r'|<!--|<\?|<![A-Z]|<!\[CDATA\[|<(?i:script|pre|style|textarea)(?:\s|>|$)'
+    r'|</?(?i:address|article|aside|base|basefont|blockquote|body|caption'
+    r'|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption'
+    r'|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe'
+    r'|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p'
+    r'|param|section|source|summary|table|tbody|td|tfoot|th|thead|title|tr'
+    r'|track|ul)(?:\s|/?>|$)'
+    r'|</[A-Za-z][A-Za-z0-9-]*\s*>$'
+    r'|<[A-Za-z][A-Za-z0-9-]*(?:\s+[A-Za-z_:][\w.:-]*'
+    r"""(?:\s*=\s*(?:[^\s"'=<>`]+|'[^']*'|"[^"]*"))?)*\s*/?>$""")
 
 
 def loose_row(line):
     """The raw cells GitHub reads in a line that stands in a table, or None.
 
-    None for a line that ends the table instead: a blank one, one indented by
-    four columns or more, or one that opens another block.
+    None for a line that ends the table instead: a blank one, a `|` alone, one
+    indented by four columns or more, or one that opens another block.
     """
-    text = line.strip()
+    text = line.strip(' \t\r')
     wide = line.expandtabs(4)
-    if not text or len(wide) - len(wide.lstrip()) > 3 or BLOCK_START.match(text):
+    if (text in ('', '|') or len(wide) - len(wide.lstrip(' ')) > 3
+            or BLOCK_START.match(text)):
         return None
     text = re.sub(r'(?<!\\)\|$', '', re.sub(r'^\|', '', text))
     return [c.strip() for c in re.split(r'(?<!\\)\|', text)]
@@ -676,9 +683,19 @@ def misnamed_metrics(table, allowed):
 
 
 def finding_cells(body):
-    """The first cell of every table row in a lens section that opens with an ID."""
-    firsts = [unescape(cells[0]) for cells in row_cells(body.split('\n')) if cells]
-    return [first for first in firsts if re.match(ID_SHAPE, first)]
+    """The first cell of every row in a lens section that opens with an ID.
+
+    A line that opens with `|` counts wherever it stands: a row split off its
+    table raises its finding all the same, and one left out is a finding whose
+    missing index row nobody is told of.
+    """
+    lines, firsts = body.split('\n'), []
+    for line, cells in zip(lines, row_cells(lines)):
+        if cells is None and line.startswith('|'):
+            cells = re.split(r'(?<!\\)\|', line[1:])
+        if cells and re.match(ID_SHAPE, unescape(cells[0])):
+            firsts.append(unescape(cells[0]))
+    return firsts
 
 
 def check_lenses(review, lenses, scope, vocab, failures):
@@ -904,7 +921,7 @@ def check_structure(review, rows, vocab, failures):
     if check_body is None:
         failures.append('no "## CHECK" or "### CHECK" section')
         return []
-    if not re.search(r'^\|.*\|.*\|', check_body, re.M):
+    if not any(cells and len(cells) > 1 for cells in row_cells(check_body.split('\n'))):
         failures.append('CHECK section contains no table')
 
     checked = []

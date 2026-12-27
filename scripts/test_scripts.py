@@ -619,6 +619,46 @@ class Fixtures(unittest.TestCase):
                 self.assertEqual(code, 1, out)
                 self.assertIn('SUB-2: raised in the Subtract lens table, no index row', out)
 
+    def test_64_a_lens_row_split_off_its_table_still_raises_its_finding(self):
+        text = read(WEB)
+        last = [l for l in text.split('\n## FINDINGS INDEX\n')[0].split('\n')
+                if re.match(r'\| W5H-\d+ \| [^|]*\.go', l)][-1]
+        self.assertEqual(self.both(text)[0], 0)
+        extra = re.sub(r'W5H-\d+', 'W5H-9', last, count=1)
+        for row in (extra, extra[:-2]):
+            code, out, _, _ = self.both(text.replace(last, f'{last}\n\n{row}', 1))
+            self.assertEqual(code, 1, out)
+            self.assertIn('W5H-9: raised in the W5H1 lens table, no index row', out)
+        # A cell that only opens like an ID raises none.
+        note = extra.replace('W5H-9', 'W5H-9 withdrawn')
+        code, out, _, _ = self.both(text.replace(last, f'{last}\n{note}', 1))
+        self.assertEqual(code, 0, out)
+
+    def test_64_a_loose_check_table_is_a_table(self):
+        text = read(SEEDED)
+        head, check = text.split('\n## CHECK', 1)
+        check, tail = check.split('\n## ', 1)
+        rows = [l for l in check.split('\n') if l.startswith('|')]
+        self.assertTrue(rows)
+        for shape, loosen in (*self.LOOSE, ('gone', lambda row: '')):
+            with self.subTest(shape):
+                loose = '\n'.join(loosen(l) if l in rows else l for l in check.split('\n'))
+                review = self.write('check.md', f'{head}\n## CHECK{loose}\n## {tail}')
+                code, out = self.check(review, SEEDED_ARTIFACT)
+                self.assertEqual(code, 1 if shape == 'gone' else 0, out)
+                self.assertEqual('CHECK section contains no table' in out, shape == 'gone', out)
+
+    def test_64_a_loose_artifact_row_names_the_artifact(self):
+        text = read(SEEDED)
+        row = next(l for l in text.split('\n') if l.startswith('| Artifact |'))
+        root = self.copy_of_repo()
+        for shape, loosen in self.LOOSE:
+            with self.subTest(shape):
+                self.put(root, 'calibration/semver-2.0.0-seeded-review.md',
+                         text.replace(row, loosen(row), 1))
+                code, out = self.examples(root)
+                self.assertEqual(code, 0, out)
+
     def test_64_rows_are_the_ones_github_shows(self):
         # Each expectation is what GitHub's own renderer made of the line.
         sys.path.insert(0, SCRIPTS)
@@ -635,12 +675,17 @@ class Fixtures(unittest.TestCase):
                 ('    | x | y |', None), ('\t| x | y |', None), ('', None), ('# x | y', None),
                 ('> x | y', None), ('- x | y', None), ('* x | y', None), ('+ x | y', None),
                 ('-', None), ('7. x | y', None), ('---', None), ('```', None), ('~~~', None),
-                ('<div>x | y</div>', None), ('<!-- x -->', None)):
+                ('<div>x | y</div>', None), ('<!-- x -->', None), ('|', None),
+                ('[^1]: x', None), ('<br>', None), ('</span>', None),
+                ('<a href="q">', None), ('<source> | y', None), ('<br> x | y', ['<br> x', 'y']),
+                ('</pre> | y', ['</pre>', 'y']), ('<search> | y', ['<search>', 'y']),
+                ('```a``` | y', ['```a```', 'y']), ('[1]: x | y', ['[1]: x', 'y'])):
             with self.subTest(line):
                 self.assertEqual(check_review.row_cells(table + [line])[2], want)
         # A header is one only above a rule row of its width; prose is not.
-        for lines in (['x | y'], ['x | y', 'z'], ['x', '---'], ['x | y', '---'], ['x | y', '---|---|---'],
-                      ['- x | y', '---|---'], ['    x | y', '---|---']):
+        for lines in (['x | y'], ['x | y', 'z'], ['x', '--'], ['x | y', '---'],
+                      ['x | y', '---|---|---'], ['- x | y', '---|---'],
+                      ['    x | y', '---|---']):
             with self.subTest(lines):
                 self.assertIsNone(check_review.row_cells(lines)[0])
         self.assertEqual(check_review.row_cells(['x | y', '---|:-:'])[0], ['x', 'y'])
