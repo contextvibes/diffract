@@ -41,8 +41,7 @@ the version the review declares, so a review from before 0.4.0 keeps its
 Both scripts now leave a ```` ``` ```` block in that section alone. A row quoted in
 one was read as a row of the table, so a wrong count passed when the right one
 was quoted below it, and a right count failed on a wrong quotation. A Scorecard
-that is wholly inside one now fails: GitHub shows no table there. The
-Findings Index still reads fenced rows; that is left to #65.
+that is wholly inside one now fails: GitHub shows no table there.
 
 **A row that GitHub shows is a row to the scripts.** They read a line as a row
 only if it began and ended with `|` and was not indented. GitHub asks for none
@@ -54,6 +53,20 @@ refused, because `PROMPT.md` does not ask for the outer pipes. A CHECK table
 written this way counts as one; what its rows hold is still not checked. A line
 of prose straight under a table is a row to GitHub too, so under the Scorecard
 or the index it fails for its width; a blank line keeps it out.
+
+**The Scorecard and the Findings Index must each be one table on GitHub.** The
+scripts checked the rows and never the table. An index with no `|---|` row,
+which GitHub shows as a paragraph of pipes, passed in some shapes and failed for
+the wrong reason in others, and one cut in two by a blank line passed all three
+scripts. Each script now names the fault in the tables it reads: no rule row, no
+header row, no table outside a fenced block, or a row cut off from the table
+(#65). A cut-off row that also lacked an outer pipe was read by nothing, so
+`score_seeds.py` left its finding out of the score; it is named too.
+
+The index is no longer read from inside a fenced block either, and a fence now
+ends where Markdown ends it. A `~~~` block counts as one, and a fence quoted
+inside a longer fence does not end it. A Scorecard or an index that GitHub hides
+for another reason, such as an HTML comment around it, still passes.
 
 ## [0.5.1] — 2026-12-27
 

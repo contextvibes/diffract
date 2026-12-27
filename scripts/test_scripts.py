@@ -305,7 +305,7 @@ class Fixtures(unittest.TestCase):
         finally:
             sys.path.pop(0)
         body = '| A | B |\n|---|---|\n| 1 | 2 |\n\ntext\n\n| C | D |\n|---|---|\n| 3 | 4 |\n'
-        rows, rules, strays, heads = check_review.table_parts(body)
+        rows, rules, strays, heads, _ = check_review.table_parts(body)
         self.assertEqual([h[0] for h in heads], ['A', 'C'])
         self.assertEqual(len(rules), 2, (rules, strays))
         self.assertEqual(strays, [])
@@ -691,6 +691,135 @@ class Fixtures(unittest.TestCase):
             with self.subTest(lines):
                 self.assertIsNone(check_review.row_cells(lines)[0])
         self.assertEqual(check_review.row_cells(['x | y', '---|:-:'])[0], ['x', 'y'])
+
+    # -- issue #65: a mandated table is one table on GitHub -----------------
+
+    CUT = 'is outside the table: GitHub shows it as text, not as a row'
+
+    def seeded_table(self, heading):
+        """(text above, the table's lines, text below) of the seeded review."""
+        text = read(SEEDED)
+        start = text.index('\n|', text.index(f'\n{heading}\n')) + 1
+        table = re.match(r'(?:\|.*\n)+', text[start:]).group(0)
+        return text[:start], table.splitlines(), text[start + len(table):]
+
+    def assert_table_named(self, heading, change, named):
+        """Every reader of the table gives `named`, once and as its only reason."""
+        above, table, below = self.seeded_table(heading)
+        review = self.write('table.md', above + '\n'.join(change(table)) + '\n' + below)
+        index = heading == '## FINDINGS INDEX'
+        code, out = self.check(review, SEEDED_ARTIFACT)
+        self.assertEqual(code, 1, out)
+        self.assertEqual(out.count(f'FAIL: {named}\n'), 1, out)
+        for wrong in ('repeats the header', 'all dashes', 'above the rule row'):
+            self.assertNotIn(wrong, out)
+        code, out = run('render_scorecard.py', review)
+        self.assertEqual(code, 2, out)
+        self.assertEqual(re.findall('REFUSED: (.*)', out),
+                         [f'index rejected: {named}' if index else named])
+        if index:
+            self.assertEqual(self.seeds(review), (1, f'{named}\n'))
+
+    TABLES = (('## FINDINGS INDEX', 'index', 'SUB-2'), ('### Scorecard', 'Scorecard', 'Artifact'))
+
+    def test_65_a_table_with_no_rule_row_is_named(self):
+        for heading, where, _ in self.TABLES:
+            for shape, change in (('no rule', lambda t: t[:1] + t[2:]),
+                                  ('no header, no rule', lambda t: t[2:]),
+                                  ('blank above the rule', lambda t: t[:1] + [''] + t[1:])):
+                with self.subTest(f'{where}: {shape}'):
+                    self.assert_table_named(
+                        heading, change, f'{where} table has no rule row (|---|) below its '
+                                         'first row: GitHub shows no table')
+
+    def test_65_a_table_with_no_header_row_is_named(self):
+        for heading, where, _ in self.TABLES:
+            with self.subTest(where):
+                self.assert_table_named(
+                    heading, lambda t: t[1:], f'{where} table has no header row above its '
+                                              'rule row: GitHub shows no table')
+
+    def test_65_a_table_cut_in_two_is_named(self):
+        for heading, where, first in self.TABLES:
+            for cut in ([''], ['', 'Continued.', ''], ['<!-- more -->']):
+                with self.subTest(f'{where}: {cut}'):
+                    left = len(self.seeded_table(heading)[1]) - 4
+                    self.assert_table_named(
+                        heading, lambda t: t[:3] + cut + t[3:],
+                        f'{where} row {first!r}, with the {left} below it, {self.CUT}')
+
+    def test_65_a_cut_off_row_with_no_outer_pipe_is_named(self):
+        # No reader reads such a line, so the seed score dropped its finding.
+        above, table, below = self.seeded_table('## FINDINGS INDEX')
+        self.assertTrue(table[-1].startswith('| W5H-4 |'))
+        for shape, loosen in (*self.LOOSE, ('indented by four', lambda row: '    ' + row)):
+            with self.subTest(shape):
+                review = self.write('cut.md', above + '\n'.join(
+                    table[:-1] + ['', loosen(table[-1])]) + '\n' + below)
+                named = f"index row 'W5H-4' {self.CUT}"
+                self.assertIn(f'FAIL: {named}\n', self.check(review, SEEDED_ARTIFACT)[1])
+                self.assertEqual(self.seeds(review), (1, f'{named}\n'))
+        above, table, below = self.seeded_table('### Scorecard')
+        for shape, loosen in self.LOOSE:
+            with self.subTest(f'Scorecard: {shape}'):
+                review = self.write('cut.md', above + '\n'.join(
+                    table[:-1] + ['', loosen(table[-1])]) + '\n' + below)
+                named = f"Scorecard row 'Tags' {self.CUT}"
+                self.assertIn(f'FAIL: {named}\n', self.check(review, SEEDED_ARTIFACT)[1])
+                self.assertIn(f'REFUSED: {named}\n', run('render_scorecard.py', review)[1])
+
+    def test_65_prose_beside_a_table_is_not_a_cut_off_row(self):
+        text = read(SEEDED)
+        for heading, _, _ in self.TABLES:
+            above, table, below = self.seeded_table(heading)
+            prose = 'Severity is Major | Minor, and `a | b` is a pipe.\n'
+            review = self.write('prose.md', f'{above}{prose}\n' + '\n'.join(table)
+                                + f'\n\n{prose}|\n\n{below}')
+            self.assertEqual(self.check(review, SEEDED_ARTIFACT)[0], 0)
+            self.assertEqual(run('render_scorecard.py', review)[0], 0)
+            self.assertEqual(self.seeds(review)[0], 0)
+        self.assertEqual(read(SEEDED), text)
+
+    def test_65_a_fenced_index_is_no_table(self):
+        named = 'no table in "## FINDINGS INDEX" outside a fenced block'
+        above, table, below = self.seeded_table('## FINDINGS INDEX')
+        for fence in ('```', '~~~', '````'):
+            with self.subTest(fence):
+                whole = self.write('fenced.md', above + '\n'.join([fence, *table, fence]) + '\n' + below)
+                self.assertIn(f'FAIL: {named}\n', self.check(whole, SEEDED_ARTIFACT)[1])
+                code, out = run('render_scorecard.py', whole)
+                self.assertEqual(code, 2, out)
+                self.assertTrue(out.startswith(read(whole)), out)
+                self.assertEqual(self.seeds(whole), (1, f'{named}\n'))
+                # A row quoted below the index is not a second finding.
+                quoted = self.write('quoted.md', above + '\n'.join(
+                    [*table, '', fence, table[-1], fence]) + '\n' + below)
+                self.assertEqual(self.check(quoted, SEEDED_ARTIFACT)[0], 0)
+                self.assertEqual(run('render_scorecard.py', quoted)[0], 0)
+                self.assertIn('| 24 findings in the review', self.seeds(quoted)[1])
+
+    def test_65_a_fence_ends_at_its_own_kind(self):
+        sys.path.insert(0, SCRIPTS)
+        try:
+            import check_review
+        finally:
+            sys.path.pop(0)
+        for lines, live in (
+                (['```', 'x', '```', 'y'], '0001'), (['~~~', 'x', '~~~', 'y'], '0001'),
+                (['````md', '```', 'x', '```', '````', 'y'], '000001'),
+                (['~~~', '```', '~~~', 'y'], '0001'), (['```', '~~~', '```', 'y'], '0001'),
+                (['```', '```js', 'x', '`````', 'y'], '00001'), (['```a``` b', 'y'], '11'),
+                (['  ```', 'x', '  ```', 'y'], '0001'), (['~~~ a`b', 'x', '~~~~', 'y'], '0001')):
+            with self.subTest(lines):
+                self.assertEqual(''.join(str(int(n)) for n in check_review.outside_fences(lines)), live)
+
+    def test_65_a_row_of_dashes_in_the_header_place_is_named(self):
+        for heading, where, _ in self.TABLES:
+            above, table, below = self.seeded_table(heading)
+            review = self.write('dashes.md', above + '\n'.join(table[1:2] + table[1:]) + '\n' + below)
+            code, out = self.check(review, SEEDED_ARTIFACT)
+            self.assertEqual(code, 1, out)
+            self.assertRegex(out, rf"FAIL: {where} row '-+' is above the rule row")
 
     # -- issue #67: a row the seed score cannot place is named --------------
 
