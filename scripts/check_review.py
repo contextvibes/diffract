@@ -65,7 +65,10 @@ def plain(text):
 
 
 def split_row(line):
-    """The raw cells of a Markdown table row, or None if it is not one.
+    """The raw cells of a table row written `| a | b |`, or None.
+
+    A row in any other form is one only by its place in a table, which one
+    line cannot show: row_cells() reads those.
 
     Escape-aware: `\\|` is a literal pipe inside a cell, as in GitHub's
     table syntax, and does not end the cell. Splitting on every `|` shifted
@@ -77,10 +80,62 @@ def split_row(line):
     `unescape()` gives the value.
     """
     line = line.rstrip()
-    if not (line.startswith('|') and line.endswith('|') and len(line) > 1):
+    if not re.match(r'\|(?:.*(?<!\\))?\|$', line):
         return None
     cells = re.split(r'(?<!\\)\|', line[1:-1])
     return [c.strip() for c in cells]
+
+
+# A line that opens another block, and so ends a table with no blank line
+# between: a heading, a quote, a list item, a fence, a thematic break, or one
+# of the HTML blocks that need no blank line before them (GFM 4.6, kinds 1-6).
+BLOCK_START = re.compile(
+    r'#{1,6}(?:\s|$)|>|[-+*](?:\s|$)|\d{1,9}[.)](?:\s|$)|```|~~~'
+    r'|([-_*])[ \t]*(?:\1[ \t]*){2,}$|<[!?]|</?(?:script|pre|style|textarea'
+    r'|address|article|aside|base|basefont|blockquote|body|caption|center|col'
+    r'|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure'
+    r'|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li'
+    r'|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|search'
+    r'|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)'
+    r'(?:\s|/?>|$)', re.I)
+
+
+def loose_row(line):
+    """The raw cells GitHub reads in a line that stands in a table, or None.
+
+    None for a line that ends the table instead: a blank one, one indented by
+    four columns or more, or one that opens another block.
+    """
+    text = line.strip()
+    wide = line.expandtabs(4)
+    if not text or len(wide) - len(wide.lstrip()) > 3 or BLOCK_START.match(text):
+        return None
+    text = re.sub(r'(?<!\\)\|$', '', re.sub(r'^\|', '', text))
+    return [c.strip() for c in re.split(r'(?<!\\)\|', text)]
+
+
+def row_cells(lines):
+    """Per line, the raw cells of the table row it is, or None.
+
+    GitHub needs neither outer pipe on a row and allows an indent of up to
+    three spaces, and under a table's header it takes every line for a row
+    until the table ends, one with no pipe at all included. Read by
+    split_row() alone, such a row was on the page and in no count (issue #64).
+    A header in that form is known by the rule row below it, which GitHub
+    requires to be of the same width.
+    """
+    out, inside = [], False
+    for line, below in zip(lines, [*lines[1:], '']):
+        cells = split_row(line)
+        if cells is None:
+            cells = loose_row(line)
+            if cells and not inside:
+                rule = loose_row(below) if '|' in below else None
+                if not (rule and is_rule(rule) and len(rule) == len(cells)):
+                    cells = None
+        inside = cells is not None
+        out.append(cells)
+    return out
 
 
 def unescape(cell):
@@ -129,8 +184,7 @@ def table_parts(body):
     """
     rows, rules, strays, heads = [], [], [], []
     at, first = 0, None
-    for line in body.split('\n'):
-        cells = split_row(line)
+    for cells in row_cells(body.split('\n')):
         if cells is None:
             at = 0
             continue
@@ -621,6 +675,12 @@ def misnamed_metrics(table, allowed):
     return wrong
 
 
+def finding_cells(body):
+    """The first cell of every table row in a lens section that opens with an ID."""
+    firsts = [unescape(cells[0]) for cells in row_cells(body.split('\n')) if cells]
+    return [first for first in firsts if re.match(ID_SHAPE, first)]
+
+
 def check_lenses(review, lenses, scope, vocab, failures):
     found, order = lens_sections(review, lenses)
     present = [n for n in lenses if n in found]
@@ -658,7 +718,7 @@ def check_lenses(review, lenses, scope, vocab, failures):
         for literal in vocab['literals_always']:
             if literal not in body:
                 failures.append(f"{name}: no {literal!r} line")
-        if re.search(r'^\|\s*' + ID_SHAPE, body, re.M):
+        if finding_cells(body):
             continue
         for literal in vocab['literals_nothing_found']:
             if literal not in body:
@@ -678,8 +738,9 @@ def check_index_completeness(review, rows, lenses, failures):
     order = [n for n in lenses if n in found] + (['W5H1'] if 'W5H1' in found else [])
     raised = {}
     for name in order:
-        for fid in re.findall(r'^\|\s*(' + ID_SHAPE + r')\s*\|', found[name], re.M):
-            raised.setdefault(fid, name)
+        for fid in finding_cells(found[name]):
+            if re.fullmatch(ID_SHAPE, fid):
+                raised.setdefault(fid, name)
     indexed = {r[0] for r in rows}
     for fid, name in sorted(raised.items()):
         if fid not in indexed:
