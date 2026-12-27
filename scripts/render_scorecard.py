@@ -34,8 +34,9 @@ Run from the repository root:
     python3 scripts/render_scorecard.py REVIEW.md --write   # rewrite in place
 Exit 0 if the review's counts already agreed, 1 if any were corrected, 2 if
 something was refused rather than corrected — an index the checker rejects, no
-Scorecard, a `Lenses run` claim higher than the lens sections present, or a
-`Lenses run` value not in PROMPT.md's `X of 10` form.
+Scorecard, a metric written twice or not in the template, a `Lenses run` claim
+higher than the lens sections present, or a `Lenses run` value not in
+PROMPT.md's `X of 10` form.
 
 `Lenses run` is corrected in one direction only. A number lower than the
 sections present is a counting slip and is corrected like any count. A number
@@ -122,6 +123,12 @@ def render(review, prompt_path=None):
     counts = derived_counts(rows)
     lead, lead_n, tied = leading_lens(rows)
     changes, notes, refused = [], [], []
+    # Named by the checker's own rule, and left as written: correcting one of
+    # two rows for a metric would pick for the reviewer which one counts (#66).
+    misnamed = check_review.misnamed_metrics(table, check_review.scorecard_row_set(
+        review, prompt_path or check_review.default_prompt(), failures))
+    refused.extend(failure for _, failure in misnamed)
+    held = {metric for metric, _ in misnamed}
 
     def fix_row(line):
         # Escape-aware, as check_review.py parses it: a value carrying a
@@ -137,6 +144,8 @@ def render(review, prompt_path=None):
             return line
         raw_key, value = cells
         key = check_review.unescape(raw_key)
+        if key in held:
+            return line
         stated = re.match(r'\s*(\d+)', value)
 
         if key in counts:
