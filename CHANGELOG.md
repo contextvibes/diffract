@@ -38,10 +38,10 @@ the version the review declares, so a review from before 0.4.0 keeps its
 `Fixed` row, and one from after it may not have one. A second table inside
 `### Scorecard` fails too, since its rows are not the template's.
 
-Both scripts now leave a fenced block in that section alone. A row quoted in
+Both scripts now leave a ```` ``` ```` block in that section alone. A row quoted in
 one was read as a row of the table, so a wrong count passed when the right one
 was quoted below it, and a right count failed on a wrong quotation. A Scorecard
-that is wholly inside a fence now fails: GitHub shows no table there. The
+that is wholly inside one now fails: GitHub shows no table there. The
 Findings Index still reads fenced rows; that is left to #65.
 
 ## [0.5.1] — 2026-12-27

@@ -467,11 +467,19 @@ class Fixtures(unittest.TestCase):
         checked, out, _, _ = self.both(quoting('', row))
         self.assertEqual(checked, 1, out)
         self.assertIn("FAIL: Scorecard has no 'Findings raised' row\n", out)
-        # The version the rows are held to is the live one as well.
-        head = '| Metric | Value |\n'
-        checked, out, rendered, shown = self.both(text.replace(
-            head, f'```\n| Instrument | Diffract 0.3.0 |\n```\n\n{head}', 1))
-        self.assertEqual((checked, rendered), (0, 0), out + shown)
+        # The version the rows are held to is the live one, wherever it is quoted.
+        old, head = '| Instrument | Diffract 0.3.0 |\n', '| Metric | Value |\n'
+        for mutant in (quoting(row, old),
+                       text.replace(head, f'```\n{old}```\n\n{head}', 1)):
+            checked, out, rendered, shown = self.both(mutant)
+            self.assertEqual((checked, rendered), (0, 0), out + shown)
+        # So is the scope: nine lenses declared, ten in the quotation.
+        ran = '| Lenses run | 10 of 10 — none omitted |\n'
+        self.assertIn(ran, text)
+        nine = quoting(row, ran).replace(ran, ran.replace('10 of', '9 of'), 1)
+        checked, out, _, _ = self.both(nine)
+        self.assertEqual(checked, 1, out)
+        self.assertIn('FAIL: Scorecard declares 9 of 10 lenses run', out)
 
     def test_66_a_scorecard_in_a_fence_is_not_a_table(self):
         text = read(WEB)

@@ -34,9 +34,9 @@ Run from the repository root:
     python3 scripts/render_scorecard.py REVIEW.md --write   # rewrite in place
 Exit 0 if the review's counts already agreed, 1 if any were corrected, 2 if
 something was refused rather than corrected — an index the checker rejects, no
-Scorecard table outside a fenced block, a metric written twice or not in the template, a `Lenses run` claim
-higher than the lens sections present, or a `Lenses run` value not in
-PROMPT.md's `X of 10` form.
+Scorecard table outside a fenced block, a metric written twice or not in the
+template, a `Lenses run` claim higher than the lens sections present, or a
+`Lenses run` value not in PROMPT.md's `X of 10` form.
 
 `Lenses run` is corrected in one direction only. A number lower than the
 sections present is a counting slip and is corrected like any count. A number
