@@ -442,15 +442,52 @@ class Fixtures(unittest.TestCase):
                 text.replace(row, f'{row}\n| {metric} | 99 |', 1),
                 f"Scorecard row {metric!r} is not a metric in the template's Scorecard")
 
-    def test_66_a_fenced_row_is_not_a_second_row(self):
-        text, head = read(SEEDED), '| Metric | Value |\n'
-        self.assertEqual(text.count(head), 1)
-        review = self.write('fenced.md', text.replace(
-            head, f'```\n{head}| Findings raised | 24 |\n| Spare | x |\n```\n\n{head}', 1))
-        code, out = self.check(review, SEEDED_ARTIFACT)
-        self.assertEqual(code, 0, out)
-        code, out = run('render_scorecard.py', review)
-        self.assertEqual(code, 0, out)
+    def both(self, text):
+        """(check exit, output, render exit, output) of a web-service mutant."""
+        review = self.write('web.md', text)
+        return (*run('check_review.py', review, '--no-artifact'),
+                *run('render_scorecard.py', review))
+
+    def test_66_a_fenced_row_is_a_quotation(self):
+        # Read as a row, a fenced count after the table replaced the live one:
+        # a wrong count passed on it, and a right one failed on it.
+        text = read(WEB)
+        row, last = '| Findings raised | 15 |\n', '| Tags | none |\n'
+        self.assertIn(row, text)
+        self.assertIn(last, text)
+        def quoting(live, fenced):
+            return text.replace(row, live).replace(last, f'{last}\n```\n{fenced}```\n', 1)
+        wrong = row.replace('15', '99')
+        checked, out, rendered, shown = self.both(quoting(row, wrong + '| Spare | x |\n'))
+        self.assertEqual((checked, rendered), (0, 0), out + shown)
+        self.assertIn(wrong, shown)
+        checked, out, rendered, shown = self.both(quoting(wrong, row))
+        self.assertEqual((checked, rendered), (1, 1), out + shown)
+        self.assertIn('FAIL: Scorecard Findings raised = 99, index says 15\n', out)
+        checked, out, _, _ = self.both(quoting('', row))
+        self.assertEqual(checked, 1, out)
+        self.assertIn("FAIL: Scorecard has no 'Findings raised' row\n", out)
+        # The version the rows are held to is the live one as well.
+        head = '| Metric | Value |\n'
+        checked, out, rendered, shown = self.both(text.replace(
+            head, f'```\n| Instrument | Diffract 0.3.0 |\n```\n\n{head}', 1))
+        self.assertEqual((checked, rendered), (0, 0), out + shown)
+
+    def test_66_a_scorecard_in_a_fence_is_not_a_table(self):
+        text = read(WEB)
+        head, last = '| Metric | Value |\n', '| Tags | none |\n'
+        checked, out, rendered, shown = self.both(
+            text.replace(head, '```\n' + head, 1).replace(last, last + '```\n', 1))
+        self.assertEqual((checked, rendered), (1, 2), out + shown)
+        self.assertIn("FAIL: Scorecard has no 'Findings raised' row\n", out)
+        self.assertIn('REFUSED: no table in "### Scorecard" outside a fenced block\n', shown)
+
+    def test_66_no_metric_is_unknown_when_the_template_is_unread(self):
+        prompt = self.write('none.md', read(os.path.join(ROOT, 'PROMPT.md')).replace(
+            '```json diffract-spec', '```json', 1))
+        code, out = run('check_review.py', WEB, '--no-artifact', '--prompt', prompt)
+        self.assertEqual(code, 1, out)
+        self.assertNotIn('is not a metric', out)
 
     def test_66_the_template_is_the_declared_instruments(self):
         # `Fixed` left the template in 0.4.0: named in a review that declares a

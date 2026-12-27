@@ -466,9 +466,29 @@ def trace_heading(name):
     return re.compile(r'^(?:#+\s+|\*\*)[^\n]*' + re.escape(name), re.I)
 
 
+def blank_fences(body):
+    """The body with every line of a fenced block emptied, line count kept."""
+    lines = body.split('\n')
+    return '\n'.join(line if live else ''
+                     for line, live in zip(lines, outside_fences(lines)))
+
+
+def scorecard_table(review):
+    """The Scorecard section with its fenced lines emptied, or None.
+
+    A fenced row is a quotation and GitHub shows it as text, so no reader may
+    take it for a row: read as one, it replaced the live row for its metric,
+    and a wrong count on the page passed on the number in the quotation
+    (issue #66).
+    """
+    body = section(review, 'Scorecard', level=3)
+    return None if body is None else blank_fences(body)
+
+
 def instrument_version(review):
-    """(major, minor) of the instrument the review declares, or None."""
-    m = re.search(r'^\| Instrument \| Diffract v?(\d+)\.(\d+)', review, re.M)
+    """(major, minor) of the instrument the Scorecard declares, or None."""
+    value = scorecard_cells(scorecard_table(review) or '').get('Instrument', '')
+    m = re.match(r'Diffract v?(\d+)\.(\d+)', value)
     return (int(m.group(1)), int(m.group(2))) if m else None
 
 
@@ -538,7 +558,7 @@ def lenses_run_row(review, vocab):
     Read only in the form the spec block gives, `X of 10`. A value in any
     other form is None here, and check_scorecard fails it (issue #41, call 6).
     """
-    body = section(review, 'Scorecard', level=3)
+    body = scorecard_table(review)
     pattern = lenses_run_pattern(vocab)
     if body is None or pattern is None:
         return None
@@ -576,13 +596,10 @@ def misnamed_metrics(table, allowed):
     header's place, or one that repeats the header, is named as the index
     names it. `allowed` is empty only when PROMPT.md could not be read, which
     is its own failure, so nothing is called unknown then. Rows of the wrong
-    width are scorecard_cells()'s to name. A fenced row is a quotation, not a
-    second row for its metric.
+    width are scorecard_cells()'s to name.
     """
     wrong, seen = [], {}
-    lines = table.split('\n')
-    rows, _, _, heads = table_parts('\n'.join(
-        line if live else '' for line, live in zip(lines, outside_fences(lines))))
+    rows, _, _, heads = table_parts(table)
     for cells in rows:
         if len(cells) != 2:
             continue
@@ -740,7 +757,7 @@ def check_scorecard(review, rows, prompt_path, vocab, failures):
     applied (issue #33), so it is accepted unchecked; a review that states the
     0.4.0 'Fix verdicts' row instead has it reconciled.
     """
-    table = section(review, 'Scorecard', level=3)
+    table = scorecard_table(review)
     if table is None:
         failures.append('no "### Scorecard" section')
         return
