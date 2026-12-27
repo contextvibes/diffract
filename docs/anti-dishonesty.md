@@ -213,9 +213,11 @@ performs a repair is legally barred from signing off on the inspection. An
 independent inspector, reporting to a separate management chain, must
 validate the work.
 
-**In Diffract:** Lenses find issues. Governors decide whether to fix them.
-The reviewer who identifies a finding does not unilaterally decide its
-disposition — the governors (Compass, Cobra) make that determination.
+**In Diffract:** One reviewer does both, in two steps. It collects every finding
+in DO, then tests each one in CHECK against governors set beforehand, and every
+skip or discard names its governor. That separates two steps, not two people:
+no independent inspector signs off, as one does in aviation. The user can
+overrule a verdict by naming the governor that applies.
 
 ### 8. Retro
 
@@ -326,7 +328,7 @@ Any finding based purely on "best practice" dogmatism without a universal system
 | 4 | Calibration | Metrology + Radiology (dual-reading) | Reviewer-dependent outcomes | Self-attested |
 | 5 | Nothing-Found Verification | UXO / Radiology / Law | Nothing demonstrated — no recorded detection; see mechanism 5 | Retired as a detection claim; `calibration/` measures recall separately |
 | 6 | Challenge-Response | Aviation (CRM) | Passive agreement | Self-attested |
-| 7 | Finder/Decider Separation | Aviation (RII) | Conflict of interest | Self-attested |
+| 7 | Finder/Decider Separation | Aviation (RII) | Findings dropped without a stated reason; one reviewer still finds and vets | Self-attested |
 | 8 | Retro | Manufacturing (Deming) | Framework stagnation | Self-attested |
 | 9 | Context Fidelity | Pharma (CoA) | Tool hallucination, confabulated evidence | External — `check_review.py` |
 | 10 | Chunked Attestation | Aviation (duty limits) | Nothing — no executable form ships; see mechanism 10 | Nothing ships |

@@ -1,7 +1,7 @@
 # Diffract — A Review Protocol for Human-AI Collaboration
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.4.0-green.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.5.0-green.svg)](CHANGELOG.md)
 
 > **AI is not a tool. It is an agent.**
 > — paraphrasing [Yuval Noah Harari](https://en.wikipedia.org/wiki/Yuval_Noah_Harari),
@@ -55,7 +55,9 @@ structural honesty mechanisms that aviation, nuclear, and medicine use for
 their human inspectors:
 
 - Evidence for every claim (not just "looks good")
-- Separation of finding from vetting (the agent who finds doesn't decide)
+- Separation of finding from vetting (one agent does both, in two steps: it
+  collects every finding first, then tests each against the
+  [governors](#1-plan--set-your-governors) set beforehand)
 - Testable findings (objective, not opinion)
 - [Anti-manipulation mechanisms](docs/anti-dishonesty.md) borrowed from
   aviation, medicine, and other high-stakes industries
@@ -101,13 +103,59 @@ find what's wrong. You find what's missing.
 
 You can also use `PROMPT.md` as a checklist for human-only reviews.
 
-### Agentic (any coding agent)
+### As an agent skill
 
-No skill package ships with this repo. To run Diffract inside a coding agent
-— Claude Code, Antigravity, Cursor — point the agent at
-[`PROMPT.md`](PROMPT.md) and ask it to follow the protocol. Agents that read
-[`AGENTS.md`](AGENTS.md) on arrival are pointed there automatically.
-Per-tool adapters are planned, not built; see [ROADMAP](ROADMAP.md).
+This repository is an [agent skill](https://agentskills.io/specification): a
+folder a coding agent loads when you ask for it by name. Its
+[`SKILL.md`](SKILL.md) tells the agent to read [`PROMPT.md`](PROMPT.md) in
+full and follow it, so the protocol is the one you would paste, but for one
+stricter rule: in a chat the agent must wait for your answer before it starts.
+Nothing here has measured whether a review run this way is any better, and
+starting one by name in a signed-in client has not been tried yet. What was
+tried ran on macOS; Windows and Linux are untried.
+
+Clone it into the folder your client reads skills from, and keep the folder's
+name, `diffract`. For Claude Code:
+
+```bash
+git clone https://github.com/contextvibes/diffract ~/.claude/skills/diffract
+```
+
+For Codex, Gemini CLI, GitHub Copilot and the Antigravity app and CLI. The
+folder is from their documentation; Diffract has not been tried in them:
+
+```bash
+git clone https://github.com/contextvibes/diffract ~/.agents/skills/diffract
+```
+
+Then ask by name: `/diffract docs/design.md` in Claude Code, or "run a Diffract
+review on docs/design.md". The agent is told to propose a goal, a level of
+caution and a rule for evidence, and to wait for your yes.
+
+- **It can change your files.** After that yes it applies every fix it settles
+  on, for up to three rounds, and may not ask again in between. A run with
+  nobody there to answer goes ahead without the yes, and in trials of earlier
+  wordings a small model did so four times with somebody there. Commit your
+  work first, or say "review only" to get a list instead.
+- **To update,** run `git checkout main && git pull` inside the clone. `main`
+  can be ahead of the newest release. Inside the clone,
+  `git checkout "$(git describe --tags --abbrev=0)"` goes back to that release,
+  and `git checkout main` returns.
+- **To remove it,** delete the folder.
+- **`gh skill install contextvibes/diffract` does not find it.** GitHub CLI
+  2.108.0 looks for skills in folders inside a repository, not at its root.
+
+### Without installing
+
+Point the agent at [`PROMPT.md`](PROMPT.md) and ask it to follow the protocol.
+Agents that read [`AGENTS.md`](AGENTS.md) on arrival are pointed there
+automatically. Per-tool adapters are planned, not built; see
+[ROADMAP](ROADMAP.md).
+
+The agent can change your files this way too. After your yes it applies every
+fix it settles on, for up to three rounds, and `PROMPT.md` also lets it go ahead
+when no answer comes. Commit your work first, or say "review only" to get a list
+instead.
 
 **Start simple (human checklist use):** You don't need all 10 lenses to
 review by hand — try 🗑️ Subtract and 🛡️ Shield on your next PR and declare
@@ -270,6 +318,7 @@ number can be verified against the original text.
 | [Anti-Dishonesty](docs/anti-dishonesty.md) | 13 structural mechanisms adapted from high-stakes industries |
 | [W5H1](docs/w5h1.md) | Completeness scan for what's missing |
 | [Review Prompt](PROMPT.md) | Self-contained instructions for running a Diffract review |
+| [Agent Skill](SKILL.md) | What an agent loads when Diffract is installed as a skill: it points at PROMPT.md and advises on running it in an agent |
 | [Agent Entry Point](AGENTS.md) | Where coding agents start: review runs → PROMPT.md, repo work → house rules |
 | [Calibration](docs/calibration.md) | How to validate review consistency across reviewers |
 | [Example Review](examples/web-service.md) | Full Diffract cycle on a web service; the repo's demonstration of Output B (nothing-found lenses) |
@@ -397,6 +446,8 @@ No single component of Diffract is original. The value is in the combination.
 | Dual-reading / Calibration | Radiology |
 | Blind seeding (adapted as a reviewer self-check, not implemented as seeding) | UXO clearance, Radiology, Legal e-discovery |
 | "First, do no harm" | Hippocratic tradition |
+| Advice that a session does not review its own artifact (`SKILL.md`) | Aviation, Required Inspection Items ([mechanism 7](docs/anti-dishonesty.md#7-finderdecider-separation)) |
+| Agent skill format | Anthropic; an open standard at [agentskills.io](https://agentskills.io) |
 
 ## License
 

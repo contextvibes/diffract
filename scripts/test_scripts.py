@@ -901,9 +901,8 @@ class Fixtures(unittest.TestCase):
             self.assertIn(failure, err)
 
     def test_release_the_newest_entry_prints_and_the_next_is_refused(self):
-        # Against the repository as it stands: the newest entry is the
-        # released state (v0.4.0 at this writing), and its tag prints that
-        # section alone; a version not yet cut is refused.
+        # Against the repository as it stands: the newest entry's tag prints
+        # that section alone; a version not yet cut is refused.
         changelog = read(os.path.join(ROOT, 'CHANGELOG.md'))
         newest = re.search(r'^## \[(\d+\.\d+\.\d+)\]', changelog, re.M).group(1)
         major, minor, _ = newest.split('.')
@@ -924,6 +923,7 @@ class Fixtures(unittest.TestCase):
         major, minor, _ = newest.split('.')
         nxt = f'{major}.{int(minor) + 1}.0'
         # Cut [Unreleased] as the next minor in a copy, the way a release will.
+        # Right after a release there is none, so one line stands in for it.
         def edit(name, old, new):
             path = os.path.join(root, name)
             text = read(path)
@@ -932,8 +932,13 @@ class Fixtures(unittest.TestCase):
                 handle.write(text.replace(old, new, 1))
         edit('PROMPT.md', f'**Version: {newest}**', f'**Version: {nxt}**')
         edit('README.md', f'version-{newest}-green', f'version-{nxt}-green')
-        head = re.search(r'^## \[Unreleased\]\n\n[^\n]*\n', changelog, re.M).group(0)
-        edit('CHANGELOG.md', head, f'## [{nxt}] — 2026-11-09\n')
+        unreleased = re.search(r'^## \[Unreleased\]\n(.*?)(?=^## \[)', changelog, re.M | re.S)
+        body = unreleased.group(1).strip() if unreleased else ''
+        cut = f'## [{nxt}] — 2026-11-09\n\n{body or "Next."}\n\n'
+        if unreleased:
+            edit('CHANGELOG.md', unreleased.group(0), cut)
+        else:
+            edit('CHANGELOG.md', f'## [{newest}]', f'{cut}## [{newest}]')
         code, out = self.check_in(root)
         self.assertEqual(code, 0, out)
         code, out, err = self.notes(root, f'v{nxt}')
@@ -1077,6 +1082,98 @@ class Fixtures(unittest.TestCase):
         code, out = self.examples(root)
         self.assertEqual(code, 0, out)
         self.assertIn('examples/semver-2.0.0-review.md: --artifact examples/artifacts/semver-2.0.0.md\n', out)
+
+    # -- SKILL.md has the form of a skill and points at PROMPT.md -----------
+
+    def skill(self, root=ROOT):
+        done = subprocess.run([sys.executable, os.path.join(root, 'tools', 'check_skill.py')],
+                              cwd=self.tmp.name, capture_output=True, text=True)
+        return done.returncode, [l for l in (done.stdout + done.stderr).splitlines() if l]
+
+    def test_skill_file_passes(self):
+        self.assertEqual(self.skill(), (0, ['SKILL.md has the form of a skill and points at PROMPT.md']))
+
+    def test_skill_each_defect_is_the_one_failure(self):
+        root = self.copy_of_repo()
+        skill, prompt = (read(os.path.join(root, name)) for name in ('SKILL.md', 'PROMPT.md'))
+        description = re.search(r'^description: .*\n', skill, re.M).group(0)
+        version = re.search(r'\*\*Version: ([\d.]+)\*\*', prompt).group(1)
+        link = '(PROMPT.md#machine-readable-specification)'
+        not_plain, not_text = 'is not one "key: value" line', 'does not read as text'
+        no_end = 'does not link to the last section of PROMPT.md, [Machine-Readable Specification]'
+        for old, new, failure in (
+                ('---\n', '', 'does not open with frontmatter'),
+                ('description: Run', 'description: Run: ', not_plain),
+                ('license: MIT\n', 'license: MIT #1\n', not_plain),
+                ('license: MIT\n', 'license: MIT:\n', not_plain),
+                ('license: MIT\n', 'license: MIT \n', not_plain),
+                ('license: MIT\n', 'license: "MIT"\n', not_plain),
+                ('license: MIT\n', 'license: MIT\n\n', not_plain),
+                (description, 'description: null\n', not_text),
+                (description, 'description: No\n', not_text),
+                (description, 'description: 2026-12-27\n', not_text),
+                ('license: MIT\n', 'license: MIT\nlicense: MIT\n', "gives 'license' twice"),
+                ('license: MIT\n', 'license: MIT\ndisable-model-invocation: true\n',
+                 "'disable-model-invocation' is not one of"),
+                ('name: diffract\n', 'name: diffract-review\n', "is named 'diffract-review'"),
+                ('name: diffract\n', '', "has no 'name'"),
+                (description, '', "has no 'description'"),
+                (description, f'description: {"long " * 205}end\n', 'over 1024'),
+                (link, '(PROMPT.md)', no_end),
+                (link, '(PROMPT.md#rules)', no_end),
+                ('[Machine-Readable Specification]', '[Rules]', no_end),
+                ('scripts/check_review.py', 'scripts/check.py',
+                 'does not name scripts/check_review.py'),
+                ('# Diffract\n', '# Diffract\n\nscripts/check_reviews.py\n',
+                 'names scripts/check_reviews.py, which does not exist'),
+                ('# Diffract\n', f'# Diffract {version}\n', f'states the version, {version}')):
+            self.assertIn(old, skill)
+            self.put(root, 'SKILL.md', skill.replace(old, new))
+            code, lines = self.skill(root)
+            self.assertEqual((code, len(lines)), (1, 1), f'{new!r}\n{lines}')
+            self.assertIn(failure, lines[0])
+        # A link nobody can follow points nowhere: it goes to another file, or
+        # stands in a comment, a code fence or a code span.
+        dead = (1, ['FAIL: SKILL.md does not link to PROMPT.md'])
+        unlinked = skill.replace('(PROMPT.md', '(README.md')
+        for hidden in ('', f'<!--\n[x]{link}\n-->\n', f'```\n[x]{link}\n```\n',
+                       f'`[x]{link}`\n', f'``[x]{link}``\n'):
+            self.put(root, 'SKILL.md', unlinked + hidden)
+            self.assertEqual(self.skill(root), dead, hidden)
+        # The drift that would go unseen: PROMPT.md gains a section, and the
+        # agent is still told to stop at the one before it.
+        self.put(root, 'SKILL.md', skill)
+        self.put(root, 'PROMPT.md', prompt + '\n## One More Section\n')
+        code, lines = self.skill(root)
+        self.assertEqual((code, len(lines)), (1, 1), lines)
+        self.assertIn('[One More Section](PROMPT.md#one-more-section)', lines[0])
+
+    def test_skill_what_it_must_not_refuse(self):
+        root = self.copy_of_repo()
+        skill, prompt = (read(os.path.join(root, name)) for name in ('SKILL.md', 'PROMPT.md'))
+        for more in ('compatibility: Python 3 for the scripts\n', 'allowed-tools: Read Write\n'):
+            self.put(root, 'SKILL.md', skill.replace('license: MIT\n', 'license: MIT\n' + more))
+            self.assertEqual(self.skill(root)[0], 0, more)
+        version = re.search(r'\*\*Version: ([\d.]+)\*\*', prompt).group(1)
+        self.put(root, 'SKILL.md', skill.replace('[PROMPT.md](', '[`PROMPT.md`](')
+                 + f'\n[`a`](PROMPT.md#rules), [`b`](PROMPT.md), `examples/`, 1{version}, {version}.1\n')
+        self.assertEqual(self.skill(root), (0, ['SKILL.md has the form of a skill and points at PROMPT.md']))
+        self.put(root, 'SKILL.md', skill)
+        self.put(root, 'PROMPT.md', prompt + '\n```\n## Not A Section\n```\n')
+        self.assertEqual(self.skill(root)[0], 0)
+        # A title with code in it keeps its label and its anchor.
+        self.put(root, 'SKILL.md', skill + '\n[The `spec` Block](PROMPT.md#the-spec-block)\n')
+        self.put(root, 'PROMPT.md', prompt + '\n## The `spec` Block\n')
+        self.assertEqual(self.skill(root)[0], 0)
+
+    def test_skill_a_missing_file_fails_by_name(self):
+        root = self.copy_of_repo()
+        for name in ('PROMPT.md', 'SKILL.md'):
+            os.remove(os.path.join(root, name))
+            code, lines = self.skill(root)
+            self.assertEqual(code, 1, lines)
+            self.assertIn(f'FAIL: cannot read {name}: No such file or directory', lines)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

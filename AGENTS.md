@@ -13,6 +13,8 @@ the README — they describe the instrument; PROMPT.md *is* the instrument.
   autonomous agents too — being an agent does not exempt you from them.
 - Repo-level configuration, if present, lives in `diffract.yaml`
   (see [examples/diffract.yaml](examples/diffract.yaml)).
+- [SKILL.md](SKILL.md) is this same pointer for clients that load the
+  repository as an agent skill.
 
 ## Working on this repo
 
@@ -27,9 +29,11 @@ of truth — never restate a definition here or anywhere else.
    into one release; never edit PROMPT.md casually.
 3. **A PR that touches PROMPT.md's templates re-diffs `examples/` in the
    same PR** — checklist in [CONTRIBUTING.md](CONTRIBUTING.md).
-4. **The version string lives in two places** — the README badge and the
-   PROMPT.md header. Change both or neither; a release once shipped with
-   them disagreeing.
+4. **The version string is set in three places** — the README badge, the
+   PROMPT.md header and the newest numbered CHANGELOG entry — and repeated
+   three times in `examples/web-service.md`. Change them together; a release
+   once shipped with the first two disagreeing. `check.py` compares the first
+   three and not the example. SKILL.md carries none.
 5. **CHANGELOG.md is narrative** — prose explaining why, not bullet-only
    lists. Match the existing entries.
 6. **In any review output, `## FINDINGS INDEX` is authoritative** — every
@@ -38,3 +42,11 @@ of truth — never restate a definition here or anywhere else.
 7. **Attribute honestly.** No component of Diffract is original; new ideas
    enter with their sources named in README's References table. Overclaiming
    is this repo's cardinal sin — its research docs publish its failures.
+8. **SKILL.md defines nothing of the protocol, with one exception.** In a
+   chat it makes the agent wait at PLAN until the person answers, where
+   PROMPT.md lets a run go on when no answer comes. For the rest it says when
+   to load Diffract, tells the agent to read PROMPT.md, and advises on running
+   it in an agent: what to tell the person first, who should read, and how to
+   run the scripts. Any other rule or definition of the review goes in
+   PROMPT.md. `tools/check_skill.py` holds the pointer; a restated rule is
+   caught by reading.

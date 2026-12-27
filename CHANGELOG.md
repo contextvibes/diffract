@@ -14,9 +14,39 @@ never cut as a release; v0.2.0 is the first tagged version.
 A pushed `vX.Y.Z` tag publishes the GitHub Release from that version's entry
 here, by `scripts/release_notes.py` in `.github/workflows/release.yml`.
 
-## [Unreleased]
+## [0.5.0] — 2026-12-27
 
-Work toward 0.5.0, not yet a release. The version string is unchanged.
+**Diffract can be installed as an agent skill.** `PROMPT.md` could already be
+used by pointing a coding agent at it. Now a person clones the repository
+into a skills folder once and asks for Diffract by name. The new root
+`SKILL.md` tells the agent to read `PROMPT.md` in full and follow it. It adds
+advice that an installed copy needs and a pasted one does not: say first which
+files the review covers and whether it will change them, give the work to a
+separate agent when this session wrote the artifact, and run the two scripts on
+the finished review. It defines nothing of the protocol, because a second copy
+drifts: 0.2.3 shipped because two files defined `survived` differently. The one
+exception is stricter than `PROMPT.md`: in a chat the agent waits at PLAN until
+the person answers, where `PROMPT.md` lets a run go on when no answer comes.
+`tools/check_skill.py` fails CI when the pointer is dead, when `PROMPT.md`
+gains a section after the one `SKILL.md` says to read to, or when the
+frontmatter is more than plain one-line fields. `PROMPT.md` stays complete on
+its own, and pasting it works as before.
+
+**This release claims nothing about calibration.** 1.0 stays reserved for
+validated calibration, and that has not happened: every reviewer pairing in
+RQ5 failed the criteria, and no independent analyst has graded a run. Nothing
+here measures whether a review run through the skill is better than one run by
+pasting.
+
+**A review that passed 0.4.0's checker can fail this one.** Among the forms that
+passed then and fail now, by name, are an Evidence citation that names the wrong
+folder, a `Lenses run` value written in free form, one that leaves out a lens
+without naming it, a Confidence in the index that is empty or not in the list, a
+finding ID whose prefix is not its lens's, and the misshapen table rows
+described below. They were found by running both checkers on altered copies of
+good reviews, so there may be more.
+
+Also in this release, all merged since 0.4.0:
 
 **The checker reads its rules from PROMPT.md.** Every rule
 `scripts/check_review.py` applied that PROMPT.md did not state is now
@@ -65,11 +95,12 @@ checked without a CI edit (#58). It is repository tooling, outside
 `scripts/` and its MANIFEST: it asks nothing of a review that PROMPT.md
 does not.
 
-**One claim retired.** Mechanism 5, cognitive anchoring, no longer
+**Two claims retired.** Mechanism 5, cognitive anchoring, no longer
 claims to detect that a reviewer read the artifact: a generic anchor can
 be written without opening it. Three of the thirteen mechanisms are
 checked from outside, not four. A nearest-miss quote is piloted in
-calibration only (#24).
+calibration only (#24). And README and mechanism 7 no longer say that the
+one who finds does not decide. One reviewer does both, in two steps.
 
 **Calibration says who graded it.** Every study states at its head that
 it is author-graded (#26). Claim equivalence is defined, with blind
@@ -158,9 +189,6 @@ regular expressions to compare it with the block, and a review is still
 parsed the same way, so #43's hand-parsing finding is narrowed, not
 closed.
 
-PROMPT.md changed, so every measured reviewer tier is stale until
-re-measured against this text.
-
 **A tag publishes its Release.** Pushing a `vX.Y.Z` tag on `main` now
 creates the GitHub Release, with that version's entry here as its notes,
 by `scripts/release_notes.py` in `.github/workflows/release.yml`. The
@@ -168,6 +196,98 @@ notes are this hand-written narrative, not a list generated from commits.
 The script refuses a tag that disagrees with the README badge, the
 PROMPT.md header or the newest entry; `check.py` holds the entries to the
 order and form the script reads.
+
+### Frozen reviews
+
+`examples/semver-2.0.0-review.md` and
+`calibration/semver-2.0.0-seeded-review.md` stay at `Instrument | Diffract
+0.3.0`. They are hash-pinned evidence of what 0.3.0 produced, and editing them
+to match a newer template would destroy that. `examples/web-service.md` has no
+hash and exists to show the current format, so it moves to 0.5.0.
+
+### Staleness
+
+`PROMPT.md` changed, so every measured reviewer tier is stale until it is
+re-measured against this text. The version line alone would have done it:
+`docs/calibration.md` counts the version of `PROMPT.md` as part of what a tier
+was measured on. Both published sets were stale already, RQ3 at `bd780e4` and
+RQ5 at 0.2.1.
+
+### Deferred
+
+The research blockers stay open, and none is a reason to hold this release,
+because it claims nothing about calibration. Their issues speak of a run of
+0.5.0. There has been none; this is the version that such a run would use:
+
+- **#22** the equivalence rule is written; no independent analyst has
+  clustered a run under it (RQ3, RQ5)
+- **#23** the ledger is defined; the RQ3 and RQ5 runs cannot be re-scored
+  while their raw outputs are not in the repository (RQ5)
+- **#26** Diffract's research is author-graded
+
+Known gaps in the checks: **#64** (a row that GitHub shows and no script
+reads), **#65** (a table that GitHub does not show as one and every script
+reads), **#66** (a Scorecard metric written twice, or one the template does not
+have), **#60** (the vocabulary gate skips `.github/`) and **#67**
+(`score_seeds.py` drops a row without a line number). Two more turned up while
+the skill was tried and have no issue yet. A quote whose cited path holds a
+space is not read, so a correct review fails. And the scripts read files in the
+system's encoding, so where that is not UTF-8 they fail correct quotes;
+`SKILL.md` runs them with `-X utf8` for that reason.
+
+**#43** stays open for two parts. A machine-readable copy of the Findings
+Index was planned for this release and is not in it. The per-lens self-check
+is still mandatory while the calibration test, the one that measures something,
+is optional. Either one changes `PROMPT.md`, so the release that carries it
+makes the tiers stale once more.
+
+### Validation
+
+**No blind cycle has read this `PROMPT.md`.** 0.3.0 and 0.4.0 each had blind
+cycles on the candidate before the tag. The two pull requests that changed the
+text since then (#53, #56) record checks and mutation tests, not a review of
+the text. So less stands behind this version than behind those two.
+
+What was tried is the skill, on 2026-12-27, on macOS. `PROMPT.md` had the same
+text then and another version number. The reviews and transcripts are not in
+this repository, so these results cannot be checked from it:
+
+- **The folder.** It passes the format's reference validator (`skills-ref`
+  0.1.0). Claude Code 2.1.354, not signed in, lists the skill and its
+  `/diffract` command from a clone. GitHub CLI 2.108.0 installs it from a
+  clone with `gh skill install --from-local`. The two scripts run from a
+  clone, from a ZIP and from that copy.
+- **The description.** An agent that had not seen it wrote 20 messages, ten
+  that should start the skill and ten near misses. Claude Sonnet 5.6, Haiku
+  5.5 and Opus 5.6 chose as intended every time, in seven runs, from a list
+  with other review skills and from one without. That is a choice from a list,
+  not a client starting the skill.
+- **Reviews.** The same three models ran thirty-two reviews of invented pages
+  and code, all of them on earlier wordings of `SKILL.md`. They were started
+  from one Claude Code session, had its instructions too, and were told where
+  the folder was. Every reviewer read all of `PROMPT.md` before it wrote, and
+  every report handed over passes `check_review.py`. Fourteen failed it at the
+  first try, over a path, a missing part, the order of the lenses or a quote,
+  and were put right. A folder without `PROMPT.md` made the agent stop and say
+  so.
+
+What went wrong:
+
+- `gh skill install` straight from GitHub finds no skill at the root of a
+  repository.
+- On earlier wordings, Haiku 5.5 four times reviewed a page it had just
+  written without stopping at PLAN and without a separate agent, and twice it
+  changed the page, after "fix what you find". It took the run for one that
+  nobody could answer. The step then said that in a chat somebody can. With that
+  wording six runs out of six stopped, and offered a separate agent where they
+  should. The wait now also holds against `PROMPT.md`, as described above, and
+  that wording has not been tried. `SKILL.md` guides an agent; it cannot hold
+  one.
+- One run reported a third cycle that its transcript does not show. The checker
+  says that it does not check cycles.
+
+Not tried: a review started by name in a signed-in client, every other client
+README names, and Windows.
 
 ## [0.4.0] — 2026-08-30
 

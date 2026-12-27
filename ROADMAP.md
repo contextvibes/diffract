@@ -16,8 +16,9 @@ on top, are mapped once, in [`docs/lenses.md`](docs/lenses.md#automation-tools-f
 
 ### v0.2 — Prompt-Only + Calibration
 - Antigravity skill driver — **never shipped.** No `.agents/` directory has
-  existed in any commit. Diffract is driven by pointing an agent at
-  `PROMPT.md`; per-tool adapters are tracked under v0.3.
+  existed in any commit. The root `SKILL.md` takes its place, for clients
+  that read skills from a folder (v0.5, below); per-tool adapters are
+  tracked under v0.3.
 - Deterministic tool scripts (per-lens tool wrappers) — **dropped.** Lens
   tools are invoked directly rather than through wrappers; the lens-to-tool
   mapping lives in `docs/lenses.md` ("Automation: Tools First"). Diffract
@@ -103,6 +104,17 @@ on top, are mapped once, in [`docs/lenses.md`](docs/lenses.md#automation-tools-f
       `PROMPT.md` change if adopted (moved here from #29)
 - [ ] IDE extension: highlight findings inline with lens icons
 - [ ] Auto-generate PLAN from project context (language, CI config)
+
+### v0.5 — Installable as an Agent Skill
+- [x] Root `SKILL.md` (shipped in 0.5.0) that points at `PROMPT.md` and
+      defines nothing of the protocol but a stricter wait at PLAN, its form
+      and its pointer held by `tools/check_skill.py`
+- [ ] `gh skill install` straight from GitHub. GitHub CLI 2.108.0 does not
+      find a skill at the root of a repository; a copy under `skills/` would
+      be a second PROMPT.md to keep in step, so any such copy has to be
+      generated from a release, not kept by hand
+- [ ] A whole review started by name from an installed copy, in Claude Code
+      and in one other client
 
 ### v1.0 — Calibration Validated
 - [ ] Framework applied to 3+ independent codebases (currently: 2)

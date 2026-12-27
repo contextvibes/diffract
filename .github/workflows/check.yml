@@ -23,6 +23,11 @@ jobs:
       - name: Published reviews
         run: python3 tools/check_examples.py
 
+      # SKILL.md is what an agent loads when Diffract is installed as a skill:
+      # it has to be readable, and its pointer to PROMPT.md has to be live.
+      - name: Skill file
+        run: python3 tools/check_skill.py
+
       # Regression fixtures: each mutates a published review to reproduce a
       # defect an issue found, and fails if a script lets it through again.
       - name: Script regression fixtures

@@ -220,6 +220,16 @@ caught it:
       any file missing from either side. (The scripts carried no version
       marker, so a blind reviewer handed `scripts/` could not name the
       implementation it reviewed or tell whether its copy was complete.)
+- [ ] **SKILL.md defines nothing of the protocol but the wait at PLAN, and
+      README's install commands work.** `tools/check_skill.py` holds its
+      form, its link to PROMPT.md and the scripts it names. Whether a
+      sentence in it restates a rule, or departs from one, is read by eye;
+      the wait in a chat (AGENTS.md, house rule 8) is the only place where
+      it may depart. Each install command is run into an empty
+      folder twice: from the branch before the merge, and from GitHub after
+      it, before the tag. (Until 0.2.1 README told readers to register a
+      skill folder that no commit had ever contained, and ROADMAP listed it
+      as delivered.)
 - [ ] **Version-string equality is checked mechanically, not by eye** —
       `grep` the README badge against the PROMPT.md header before
       tagging. (The duplication is forced — the badge and the standalone

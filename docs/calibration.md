@@ -72,9 +72,10 @@ in both directions, each time in the direction of its own predictions
 Clustering is done **blind**: pool all rows from all runs of both reviewers,
 strip them of reviewer and run labels, cluster, then unblind. A reviewer that
 clusters its own runs is attesting to itself, and an analyst who can see the
-labels can cluster toward what they expect, as the analysis above did. For 0.5.0, the clustering is done by
-an **independent analyst** — someone who did not write the instrument version
-under test and is not a reviewer in the test.
+labels can cluster toward what they expect, as the analysis above did. From
+0.5.0 on, the clustering is done by an **independent analyst** — someone who
+did not write the instrument version under test and is not a reviewer in the
+test. No such run exists yet.
 
 Results from before 0.5.0 — RQ3's and RQ5's clusters, stability counts,
 tiers and pairing results — were produced under no written rule. They are

@@ -32,7 +32,8 @@ network. That is how the published reviews in `examples/` were produced, and it
 is the only condition under which a score from this fixture means anything.
 
 A run that had repository access is not a calibration run. Report it as void
-rather than as a low score.
+rather than as a low score. A run through the installed skill is one of these:
+the skill folder is this whole repository, answer key included.
 
 ## What may be seeded
 
