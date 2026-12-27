@@ -57,9 +57,15 @@ def findings(path):
             wrong.append(check_review.wrong_width('index', cells, 8))
             continue
         m = re.search(r':(\d+)(?:[-–](\d+))?', c[3])
-        if m:
-            out.append((c[0], c[1], int(m.group(1)), int(m.group(2) or m.group(1)),
-                        c[4], c[5], c[6]))
+        if not m:
+            # Named for the same reason. PROMPT.md lets a finding cite
+            # `file § heading`, but a seed is a line, so such a row cannot be
+            # matched to one and the score would not be the review's (#67).
+            wrong.append(f'index row {c[0][:40]!r} has no :<line> in its Line(s) '
+                         f'cell, so no seed can be matched to it: {c[3][:40]!r}')
+            continue
+        out.append((c[0], c[1], int(m.group(1)), int(m.group(2) or m.group(1)),
+                    c[4], c[5], c[6]))
     if wrong:
         sys.exit('\n'.join(wrong))
     return out
