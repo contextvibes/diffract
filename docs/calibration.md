@@ -287,9 +287,9 @@ reports when calibration data exists.
 4. **Single-digit `m` has wild variance.** Read such an estimate as an
    order-of-magnitude signal, not a measurement.
 
-Capture–recapture and the seeded-error variant on the
-[ROADMAP](../ROADMAP.md) attack the same gap — RQ3's finding that the
-self-check cannot detect its own misses — from opposite sides: estimation
+Capture–recapture and the planted defects in
+[`calibration/`](../calibration/README.md) attack the same gap — RQ3's finding that
+the self-check cannot detect its own misses — from opposite sides: estimation
 says *how many* defects remain, ground truth says *which one* was missed.
 Neither substitutes for the other.
 
