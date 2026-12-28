@@ -45,6 +45,17 @@ other. With `--no-artifact` the two cannot be told apart: any quote under a line
 that ends like a citation, `it ran at 10:30` included, counts as one that cannot
 be verified, and the review is refused.
 
+**The seed score counts every place a finding cites.** `score_seeds.py` kept only
+the first line or range of a `Line(s)` cell, so a finding that names the seeded
+line second did not count, and the score could be too low. It now matches each
+place in cells such as `spec.md:12-14, 40` and `spec.md:12; spec.md:84` (#78).
+
+A row that it can read only in part is now named, and the review is not scored:
+`spec.md:84 and 90`, a backward range, or a heading beside a line, which no seed
+can be matched to. 0.5.2 scored such a row on its first number. A number at the
+end of a heading, as in `spec.md § Step 3:12`, no longer counts as a line.
+`check_review.py` still does not read this column.
+
 ## [0.5.2] — 2026-12-27
 
 **A review that passed 0.5.1's scripts may fail these.** This release closes

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Match a review's findings against a calibration fixture's seeds.
 
-Reports, for each seed, every finding whose cited line range covers the seeded
-line. That is the whole of what can be decided mechanically.
+Reports, for each seed, every finding that cites a line or range covering the
+seeded line. That is the whole of what can be decided mechanically.
 
 Whether a candidate is a HIT is a judgment call and is left to a person: a
 finding that lands on a seeded line for an unrelated reason is not a hit, and
@@ -59,16 +59,18 @@ def findings(path):
             # saw, so the seed count could undercount silently (issue #43, D1).
             wrong.append(check_review.wrong_width('index', cells, 8))
             continue
-        m = re.search(r':(\d+)(?:[-–](\d+))?', c[3])
-        if not m:
+        places = check_review.read_places(c[3])
+        if not places or any(len(place) == 2 for place in places):
             # Named for the same reason. PROMPT.md lets a finding cite
-            # `file § heading`, but a seed is a line, so such a row cannot be
-            # matched to one and the score would not be the review's (#67).
-            wrong.append(f'index row {c[0][:40]!r} has no :<line> in its Line(s) '
-                         f'cell, so no seed can be matched to it: {c[3][:40]!r}')
+            # `file § heading`, but a seed is a line, so such a place cannot be
+            # matched to one and the score would not be the review's (#67). Nor
+            # would it be if part of the cell could not be read (#78).
+            why = ('has no :<line> in its Line(s) cell, so no seed can be matched to it'
+                   if not re.search(r':\d', c[3]) else
+                   'has more than lines and ranges in its Line(s) cell, so a seed could be missed')
+            wrong.append(f'index row {c[0][:40]!r} {why}: {c[3][:40]!r}')
             continue
-        out.append((c[0], c[1], int(m.group(1)), int(m.group(2) or m.group(1)),
-                    c[4], c[5], c[6]))
+        out.append((c[0], c[1], [place[1:] for place in places], c[4], c[5], c[6]))
     if wrong:
         sys.exit('\n'.join(wrong))
     return out
@@ -84,13 +86,14 @@ def main():
     print(f'{len(ss)} seeds | {len(ff)} findings in the review\n')
     covered = 0
     for sid, line, lens in ss:
-        hits = [f for f in ff if f[2] <= line <= f[3]]
+        hits = [f for f in ff if any(s <= line <= e for s, e in f[2])]
         covered += bool(hits)
         print(f'{sid}  line {line}  predicted {lens}')
         if not hits:
             print('    no finding cites this line')
-        for fid, flens, s, e, sev, verdict, claim in hits:
-            print(f'    CANDIDATE {fid} ({flens}, {sev}, {verdict}) cites {s}-{e}')
+        for fid, flens, ranges, sev, verdict, claim in hits:
+            cited = ', '.join(f'{s}-{e}' for s, e in ranges)
+            print(f'    CANDIDATE {fid} ({flens}, {sev}, {verdict}) cites {cited}')
             print(f'      {claim[:110]}')
         print()
     print(f'seeds with at least one finding on the line: {covered}/{len(ss)}')
