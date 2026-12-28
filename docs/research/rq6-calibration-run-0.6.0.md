@@ -36,8 +36,9 @@ true claims it missed and the false claims it kept making.
 3. **Nine of the ten in every run. The tenth depends on what counts.** The author
    and one blind model count it as found in all nine runs, another blind model only
    in the three Opus runs. By this repository's stricter rule, which wants the
-   changed line itself, the author's matches give it to four runs. In every reading
-   the test was too easy.
+   changed line itself, the author's matches give it to four runs. The test was too
+   easy: only this one defect could tell the reviewers apart, and whether it does
+   depends on how it is counted.
 4. **No difference seen, and not settled.** With and without the question, Sonnet
    has 41 stable claims, and nearly all are the same. Because almost every planted
    defect was found in every run, this run could not have shown a loss there.
@@ -71,7 +72,7 @@ through the governors, to fix nothing and to write the index block by hand
 ([`build_prompt.py`](../../calibration/runs/2026-12-28-tool-library/analysis/build_prompt.py)).
 The runs used Claude Code with the system prompt "You are a careful reviewer." and
 effort "high" ([`reviews.py`](../../calibration/runs/2026-12-28-tool-library/analysis/reviews.py)).
-The analysts and the judge ran at medium effort.
+The analysts, the judge and the blind matchers ran at medium effort.
 
 **The grouping.** All 369 findings were shuffled and stripped of names. Each
 analyst grouped them separately under the
@@ -153,7 +154,16 @@ them S3 too. Each is counted once.
 **The same matching, done blind.** The table above rests on the author's matches. Two
 models did the matching again, separately: OpenAI GPT-6.2 Sol and xAI Grok 4.7. Each
 got the document, the ten changes and all 369 claims, without names, without counts
-and without the author's matches.
+and without the author's matches. Each change came with its reason from the answer
+key; the reason for S4 names the worked examples and the extension rule. Three
+sentences of the instruction matter here:
+
+- "A claim reports a defect when what it says is wrong is the same thing that the
+  change made wrong."
+- "A claim that names only a side effect, without naming the thing that the change
+  made wrong, does not report it either."
+- "The cited lines are checked separately: do not match or reject a claim only because
+  of the lines it cites."
 
 | Planted defects found per run | Author | GPT-6.2 Sol | Grok 4.7 |
 |---|---|---|---|
@@ -171,7 +181,9 @@ the three Opus findings, which set the table against the examples and the extens
 rule. It rejects all eleven Sonnet findings, which say that an example uses 3 days
 where the period is 4. GPT accepts those, and also six claims about the extension
 rule. So whether Sonnet found S4 depends on whether it is enough to report the
-contradiction from its other side. The models were not asked for reasons.
+contradiction from its other side. The instruction can be read both ways on that: the
+second sentence speaks against such a claim, the third and the reason for S4 speak for
+it. The models were not asked for reasons.
 
 Grok accepts no match that the author did not, and GPT accepts all of the author's.
 
@@ -199,8 +211,9 @@ is stable without it occurs in at least one run with it.
   written by the Claude model that helped set up the run. They show that the judge
   checks claims against the text. They do not test the harder call that decides this
   result: true to the text, but is it a defect?
-- **One matcher was also the judge.** Grok ruled on the claims before it matched them.
-  The two requests were separate, and it did not see its earlier rulings.
+- **Both matchers had an earlier role.** GPT-6.2 Sol was the first analyst, and the
+  author's matches rest on its groups. Grok 4.7 was the judge. The requests were
+  separate, and neither saw its earlier answers.
 - **Contradictions between reviewers were not searched for.** The rule also fails a
   pair when one stably denies what the other stably claims. No step looked for that.
 - **One document.** These results hold for these configurations on this text.
@@ -215,8 +228,9 @@ is stable without it occurs in at least one run with it.
 - The blind matching was not in the plan. It was added after the author had decided,
   and after a first version of this report was written. Its instruction and its
   comparison were fixed before it ran.
-- Gemini 4 Neon was to be the second matcher. It reached the output limit set for it
-  and gave no answer. Grok 4.7 took its place, with the same instruction.
+- Gemini 4 Neon was to be the second matcher. It spent its whole output limit
+  of 20,000 tokens on reasoning and gave no answer. Grok 4.7 took its place, with the
+  same instruction and a limit of 33,000, of which it used 25,612.
 - One Sonnet review reached an output limit set for the run and continued in a
   second message. The two parts are joined at the cut and otherwise unchanged.
 - Claude Code adds some context of its own to each run, such as the date, the

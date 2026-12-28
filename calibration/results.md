@@ -72,5 +72,7 @@ Fixture sha256 `b9c5421ad02216a1978a0f7d6fe10d02c4a9cd32836c9099b575d0165665c0c0
 Nine blind reviews under 0.6.0, by Claude Opus 5.6 and Claude Sonnet 5.6. By the rule
 in [`README.md`](README.md) and the author's matches, four runs found ten of the ten
 planted defects and five found nine. Two models that did the matching blind agree on
-nine defects in every run and differ on the tenth. The fixture is too easy to tell reviewers apart.
+nine defects in every run and differ on the tenth. The fixture is too easy: only that
+one defect could tell the reviewers apart, and whether it does depends on how it is
+counted.
 Method, results and limits are in [RQ6](../docs/research/rq6-calibration-run-0.6.0.md).
