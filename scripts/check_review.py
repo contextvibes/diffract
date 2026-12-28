@@ -1161,8 +1161,28 @@ def requires_quotes(review, failures):
 
 
 QUOTE_BLOCK = r'((?:^\s+> ?.*$\n?)+)'
-LINE_CITE = r'^- (' + ID_SHAPE + r') — (\S+?):(\d+)(?:[-–](\d+))?\s*$\n' + QUOTE_BLOCK
-HEAD_CITE = r'^- (' + ID_SHAPE + r') — (\S+?) § (.+?)\s*$\n' + QUOTE_BLOCK
+CITE = re.compile(r'^- (' + ID_SHAPE + r') — (\S.*?)\s*$\n' + QUOTE_BLOCK, re.M)
+
+
+def read_place(text):
+    """(path, start, end) or (path, heading) of one cited place, or None.
+
+    The two forms are `path:line`, or `path:line-line`, and `path § Heading`.
+    The path may hold spaces (issue #79). The heading form is tried first:
+    `spec.md § Step 3:12` is a heading, not line 12 of `spec.md § Step 3`.
+    """
+    m = re.fullmatch(r'(\S.*?) § (.+)', text)
+    if m:
+        return m.groups()
+    m = re.fullmatch(r'(\S.*?):(\d+)(?:[-–](\d+))?', text)
+    return m and (m[1], int(m[2]), int(m[3] or m[2]))
+
+
+def citations(review):
+    """(finding ID, place, quote lines) of every quote block, in order."""
+    return [(fid, place, dedent_quote(block))
+            for fid, text, block in CITE.findall(review)
+            for place in [read_place(text)] if place]
 
 
 def dedent_quote(block):
@@ -1239,56 +1259,53 @@ def check_evidence(review, rows, artifacts, require, failures):
     non-code citation rule could not pass this checker at all.
     """
     ids = {r[0] for r in rows}
-    seen = set()
+    seen, unread = set(), {}
     verified = 0
     blocks = 0
 
-    for fid, path, start, end, block in re.findall(LINE_CITE, review, re.M):
+    for fid, (path, *where), quote in citations(review):
+        name, lines = resolve_citation(path, artifacts)
+        if name is None and ' ' in path:
+            # As likely a sentence that ends like a citation, `see § Goals`.
+            # It counts as one only if the finding turns out to have no quote.
+            unread.setdefault(fid, lines)
+            continue
         blocks += 1
         seen.add(fid)
         if fid not in ids:
             failures.append(f'{fid}: Evidence for a finding with no index row')
-        name, lines = resolve_citation(path, artifacts)
         if name is None:
             failures.append(f'{fid}: {lines}')
             continue
-        a, b = int(start), int(end or start)
-        if not 1 <= a <= b <= len(lines):
-            failures.append(f'{fid}: line range {a}-{b} outside {name} (1-{len(lines)})')
-            continue
-        quote = dedent_quote(block)
-        window = lines[a - 1:b]
-        if quote != window and squash(quote) != squash(window):
-            failures.append(
-                f'{fid}: quote does not appear at {name}:{a}-{b}\n'
-                f'       quoted: {quote[0][:64]!r}\n'
-                f'       actual: {(window[0][:64] if window else "")!r}')
-            continue
-        verified += 1
-
-    for fid, path, heading, block in re.findall(HEAD_CITE, review, re.M):
-        blocks += 1
-        seen.add(fid)
-        if fid not in ids:
-            failures.append(f'{fid}: Evidence for a finding with no index row')
-        name, lines = resolve_citation(path, artifacts)
-        if name is None:
-            failures.append(f'{fid}: {lines}')
-            continue
-        section = heading_body(lines, heading)
-        if section is None:
-            failures.append(f'{fid}: {name} has no heading {heading!r}')
-            continue
-        if not quoted_in_place(squash(dedent_quote(block)), squash(section)):
-            failures.append(
-                f'{fid}: quote does not appear under {name} § {heading}\n'
-                f'       quoted: {dedent_quote(block)[0][:64]!r}')
-            continue
+        if len(where) == 2:
+            a, b = where
+            if not 1 <= a <= b <= len(lines):
+                failures.append(f'{fid}: line range {a}-{b} outside {name} (1-{len(lines)})')
+                continue
+            window = lines[a - 1:b]
+            if quote != window and squash(quote) != squash(window):
+                failures.append(
+                    f'{fid}: quote does not appear at {name}:{a}-{b}\n'
+                    f'       quoted: {quote[0][:64]!r}\n'
+                    f'       actual: {(window[0][:64] if window else "")!r}')
+                continue
+        else:
+            heading = where[0]
+            section = heading_body(lines, heading)
+            if section is None:
+                failures.append(f'{fid}: {name} has no heading {heading!r}')
+                continue
+            if not quoted_in_place(squash(quote), squash(section)):
+                failures.append(
+                    f'{fid}: quote does not appear under {name} § {heading}\n'
+                    f'       quoted: {quote[0][:64]!r}')
+                continue
         verified += 1
 
     if require:
         for fid in sorted(ids - seen):
-            failures.append(f'{fid}: Integrity requires a quote block, none found')
+            failures.append(f'{fid}: ' + unread.get(
+                fid, 'Integrity requires a quote block, none found'))
     return verified, blocks
 
 
@@ -1374,8 +1391,7 @@ def main():
         # reviewer's word, so it is refused rather than passed unverified.
         # Neither can an unrequested quote: one that misquotes the artifact is
         # still a fabrication, and every quote present is verified or fails.
-        blocks = (len(re.findall(LINE_CITE, review, re.M))
-                  + len(re.findall(HEAD_CITE, review, re.M)))
+        blocks = len(citations(review))
         if require:
             failures.append('--no-artifact: the Integrity governor requires a '
                             'verbatim quote per finding, and quotes cannot be '

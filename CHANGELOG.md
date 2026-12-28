@@ -29,9 +29,19 @@ on the item's own line, as in `` 1. ```bash ``, and one with no closing line,
 which ends where the item does. Each made a sound review fail the same way.
 
 One shape that passed 0.5.2 can fail now: a fence under a list item whose
-content stands further left than the item's text. GitHub ends the item and the
-fence at that line, and takes the closing line for a new fence. Indent the
-content with the item.
+content or closing line stands further left than the item's text. GitHub ends
+the item and the fence at that line, and takes the closing line for a new fence.
+Indent both with the item.
+
+**A quote from a path with a space is read.** `check_review.py` read a cited path
+only up to its first space, so a quote from `my docs/spec.md` was not seen at
+all, and the review failed with `Integrity requires a quote block, none found`.
+It is now read and checked in both citation forms, `path:line` and
+`path § Heading` (#79). A path with a space that names no supplied artifact is
+named as that if the finding has no other quote. If it has one, or if Integrity
+requires none, the line is passed over, because a sentence such as
+`it contradicts spec.md § Goals` ends like a citation too. With `--no-artifact`
+such a line counts as a quote that cannot be verified, and the review is refused.
 
 ## [0.5.2] — 2026-12-27
 

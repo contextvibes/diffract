@@ -98,8 +98,7 @@ python3 -X utf8 <this folder>/scripts/check_review.py REVIEW.md --artifact COPY
 - For each `FAIL` line of `check_review.py`, go back to the artifact. Where the
   review is wrong, correct it and run both scripts again. Never change a finding
   or a quote only to make a script pass. Show the person each line that remains,
-  with your reason. One such line is a known fault: a cited path that holds a
-  space is not read, and its quote is reported as missing.
+  with your reason.
 - If you cannot run scripts, tell the person that the review has not been
   checked, and give them the two commands.
 

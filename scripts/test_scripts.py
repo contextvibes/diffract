@@ -164,6 +164,67 @@ class Fixtures(unittest.TestCase):
                               cwd=root, capture_output=True, text=True)
         return done.returncode, [l for l in done.stdout.splitlines() if 'MANIFEST' in l]
 
+    def test_79_a_quote_from_a_path_with_a_space_is_read(self):
+        folder = os.path.join(self.tmp.name, 'my docs')
+        os.makedirs(folder)
+        artifact = os.path.join(folder, 'the spec.md')
+        with open(artifact, 'w') as handle:
+            handle.write(read(SEEDED_ARTIFACT))
+        old = 'calibration/artifacts/semver-2.0.0-seeded.md:'
+        source, line = read(SEEDED), f'- SUB-3 — {old}325\n'
+        quote = source.split(line)[1].split('\n')[0]
+        self.assertIn(quote.strip(' >'), read(artifact))
+        cited = source.replace(old, 'my docs/the spec.md:')
+        first = cited.replace('my docs/the spec.md:', 'the spec.md:', 1)
+        heading = 'Does SemVer have a size limit on the version string?'
+        by_heading = cited.replace('- SUB-3 — my docs/the spec.md:325\n',
+                                   f'- SUB-3 — my docs/the spec.md § {heading}\n')
+        self.assertNotIn(by_heading, (cited, source))
+        for text in (cited, first, by_heading):
+            code, out = self.check(self.write('spaced.md', text), artifact)
+            self.assertEqual(code, 0, out)
+            self.assertIn('| verified verbatim 24', out)
+        for text, message in (
+                (cited.replace(quote, quote + ' indeed', 1), 'SUB-3: quote does not appear at '),
+                (by_heading.replace(quote, quote + ' indeed', 1), 'SUB-3: quote does not appear under '),
+                (cited.replace('SUB-3 — my docs/', 'SUB-3 — our docs/'),
+                 'SUB-3: cites our docs/the spec.md, not among the supplied artifacts')):
+            code, out = self.check(self.write('spaced.md', text), artifact)
+            self.assertEqual(code, 1, out)
+            self.assertEqual(out.count('FAIL: '), 1, out)
+            self.assertIn('FAIL: ' + message, out)
+
+    def test_79_a_sentence_with_a_quote_under_it_is_no_citation(self):
+        text = read(SEEDED)
+        line = '- SUB-3 — it contradicts semver-2.0.0-seeded.md § Summary\n  > as the reviewer sees it\n\n'
+        at = text.index('\n## FINDINGS INDEX') + 1
+        code, out = self.check(self.write('sentence.md', text[:at] + line + text[at:]), SEEDED_ARTIFACT)
+        self.assertEqual(code, 0, out)
+        self.assertIn('| quote blocks 24 ', out)
+
+    def test_79_a_quote_from_a_path_with_a_space_needs_its_artifact(self):
+        text = read(WEB) + '\n- SUB-1 — my docs/spec.md:3\n  > quoted\n'
+        code, out = run('check_review.py', self.write('quoted.md', text), '--no-artifact')
+        self.assertEqual(code, 1, out)
+        self.assertIn('1 Evidence quote block(s) present', out)
+
+    def test_79_a_heading_that_ends_like_a_line_is_a_heading(self):
+        sys.path.insert(0, SCRIPTS)
+        try:
+            import check_review
+        finally:
+            sys.path.pop(0)
+        for text, place in (
+                ('spec.md § Step 3:12', ('spec.md', 'Step 3:12')),
+                ('my docs/spec.md § Step 3:12', ('my docs/spec.md', 'Step 3:12')),
+                ('spec.md § A § B', ('spec.md', 'A § B')),
+                ('my docs/spec.md:12', ('my docs/spec.md', 12, 12)),
+                ('my docs/spec.md:12-14', ('my docs/spec.md', 12, 14)),
+                ('C:\\a b\\c.py:7–9', ('C:\\a b\\c.py', 7, 9)),
+                ('spec.md', None), ('spec.md:', None), (':12', None), ('§ Goals', None)):
+            with self.subTest(text):
+                self.assertEqual(check_review.read_place(text), place)
+
     def test_46_an_edited_script_fails_the_manifest(self):
         root = self.copy_of_repo()
         self.assertEqual(self.manifest_failures(root), (0, []))
