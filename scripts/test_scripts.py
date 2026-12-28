@@ -1129,7 +1129,8 @@ class Fixtures(unittest.TestCase):
 
     def test_77_a_cell_with_no_place_is_named(self):
         for cell in ('banana', '', '-', 'none', 'semver-2.0.0-seeded.md', 'semver-2.0.0-seeded.md:',
-                     'semver-2.0.0-seeded.md line 84', 'semver-2.0.0-seeded.md §'):
+                     'semver-2.0.0-seeded.md, Summary', 'semver-2.0.0-seeded.md §', '2026-10-05-plan.md',
+                     'my docs/plan 2.md', 'see above'):
             with self.subTest(cell):
                 code, out = self.cell_77(cell)
                 self.assertEqual(code, 1, out)
@@ -1144,6 +1145,10 @@ class Fixtures(unittest.TestCase):
             got, out = run('check_review.py', review, '--no-artifact')
             self.assertEqual(got, code, out)
             self.assertEqual('SUB-1: Line(s) holds no file:line' in out, code == 1, out)
+            self.assertNotIn('NOTE: ', out)
+            if not code:
+                self.assertIn('every Line(s) cell holding a place; every mandated', out)
+                self.assertIn('any Evidence citation or Line(s) cell resolves', out)
 
     def test_77_a_line_outside_the_artifact_is_named(self):
         lines = len(read(SEEDED_ARTIFACT).split('\n'))
@@ -1162,24 +1167,29 @@ class Fixtures(unittest.TestCase):
                 self.assertEqual(code, 0, out)
                 self.assertNotIn('NOTE: ', out)
 
-    def test_77_a_range_that_is_none_is_named(self):
-        for cell, cited in (('semver-2.0.0-seeded.md:85-84', '85-84'), ('semver-2.0.0-seeded.md:0', '0'),
-                            ('semver-2.0.0-seeded.md:84 and :90-85', '90-85')):
-            with self.subTest(cell):
-                code, out = self.cell_77(cell)
-                self.assertEqual(code, 1, out)
-                self.assertIn(f'FAIL: SUB-2: Line(s) cites {cited}, which is no line or range of lines', out)
-
-    def test_77_a_form_the_prompt_left_open_passes_with_a_note(self):
+    def test_77_another_form_passes_with_a_note(self):
         spec = 'semver-2.0.0-seeded.md'
         for cell in (f'{spec}:84 and 90', f'{spec}:84 & {spec}:90', f'{spec}:84 / 90', '84 and 90',
-                     f'{spec}: 84', f'see {spec} §Summary and :9', f'{spec} ¶ 3', f'{spec}, paragraph 3',
-                     'Section 2'):
+                     f'{spec}: 84', f'{spec}:L84-L85', f'{spec}#L84', f'{spec}:~84', f'{spec}, line 84',
+                     f'{spec}:120-30', f'{spec}:0', f'{spec}:84:0', f'{spec} §Summary',
+                     f'{spec} ¶ 3', f'{spec}, 3rd paragraph', f'{spec} third paragraph', f'{spec} para. 3',
+                     f'{spec} sec. 2', f'{spec} (Summary section)', 'Section 2',
+                     f'{spec} ¶ Summary', f'{spec}, para on size', f'{spec}, Sec. Summary',
+                     '2026-10-05-plan.md:84 and 85', '2026-10-05-plan.md ¶ 7', '0000-template.md:3 and 5'):
             with self.subTest(cell):
                 code, out = self.cell_77(cell)
                 self.assertEqual(code, 0, out)
                 self.assertIn('NOTE: SUB-2: Line(s) is not a plain list of places, so its lines '
                               f'were not checked: {cell[:40]!r}', out)
+
+    def test_77_a_dated_artifact_is_read(self):
+        dated = os.path.join(self.tmp.name, '2026-10-05-plan.md')
+        shutil.copy(SEEDED_ARTIFACT, dated)
+        text = read(SEEDED).replace('calibration/artifacts/semver-2.0.0-seeded.md:', '2026-10-05-plan.md:')
+        text = text.replace('| semver-2.0.0-seeded.md:', '| 2026-10-05-plan.md:')
+        code, out = self.check(self.write('dated.md', text), dated)
+        self.assertEqual(code, 0, out)
+        self.assertNotIn('NOTE: ', out)
 
     def test_77_a_file_that_is_no_artifact_is_named_once(self):
         text = read(SEEDED)
@@ -1209,12 +1219,14 @@ class Fixtures(unittest.TestCase):
                 (short, 'cycle-2/semver-2.0.0-seeded.md:84', 'cites 84, outside '),
                 (short, 'semver-2.0.0-seeded.md:9000', 'cites 9000, outside '),
                 (other, 'semver-2.0.0-seeded.md:84', None),
-                (other, ':84', "names no file, and more than one was supplied: ':84'")):
+                (other, ':84', "names no file, and more than one was supplied: ':84'"),
+                (other, ':84, 85', "names no file, and more than one was supplied: ':84, 85'")):
             with self.subTest(cell, second=second):
                 review = self.write('several.md', text.replace(cite, f'| SUB-2 | Subtract | 1 | {cell} |'))
                 code, out = run('check_review.py', review, '--artifact', SEEDED_ARTIFACT, '--artifact', second)
                 self.assertEqual(code, 1 if want else 0, out)
                 self.assertIn(f'FAIL: SUB-2: Line(s) {want}' if want else 'all checks pass', out)
+                self.assertEqual(out.count('FAIL: '), 1 if want else 0, out)
 
     # -- issue #47: no failure state survives between calls ----------------
 

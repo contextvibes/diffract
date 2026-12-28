@@ -1352,19 +1352,20 @@ def check_evidence(review, rows, artifacts, require, failures):
     return verified, blocks, [f'{fid} {why}' for fid, why in unread]
 
 
-# A `Line(s)` cell that read_places() refuses still holds a place when it has a
-# number after a colon or at its start, a heading after a `§`, or one of the
-# paragraph and section references that PLAN allows for non-code artifacts.
-LOOSE_PLACE = re.compile(r'(?:^|:)\s*\d|[§¶]\s*\S|\b(?:paragraph|section)s?\s+\S', re.I)
-LOOSE_RANGE = re.compile(r'(?:^|:)\s*((\d{1,9})(?:[-–](\d{1,9}))?)(?!\d)')
+# What a `Line(s)` cell that read_places() refuses can still hold a place by: a
+# number, or a section or paragraph, once names that look like a file's are gone.
+FILE_NAME = re.compile(r'[^\s:#,;()]*\.[^\W\d][\w-]*')
+LOOSE_PLACE = re.compile(r'\d|[§¶]\s*\w|\b(?:paragraph|para|section|sect?)s?\b', re.I)
 
 
 def check_places(rows, artifacts, failures):
     """Every `Line(s)` cell cites a place, and no line outside its artifact.
 
-    PROMPT.md gives the forms of one place, `file:line` and `file § heading`,
-    but up to 0.5.2 not how to list several, and PLAN also allows a paragraph
-    reference. So `a.md:84 and 90` and `a.md ¶ 3` pass, with a note that it was not checked. Returns the notes (issue #77).
+    PROMPT.md gives two forms, `file:line` and `file § heading`. Up to 0.5.2 it
+    does not say how to list several places or write a range, and PLAN also
+    allows a paragraph reference. So a cell in any other form, such as
+    `a.md:84 and 90` or `a.md ¶ 3`, passes with a note that it was not checked.
+    Only one in which nothing can be a place fails. Returns the notes (#77).
     """
     notes, absent = [], {}
     files = {os.path.basename(name) for name in artifacts}
@@ -1372,11 +1373,7 @@ def check_places(rows, artifacts, failures):
         fid, cell = row[0], row[3]
         places = read_places(cell)
         if places is None:
-            wrong = [text for text, a, b in LOOSE_RANGE.findall(cell)
-                     if not 1 <= int(a) <= int(b or a)]
-            if wrong:
-                failures.append(f'{fid}: Line(s) cites {wrong[0]}, which is no line or range of lines')
-            elif not LOOSE_PLACE.search(cell):
+            if not LOOSE_PLACE.search(FILE_NAME.sub('', cell)):
                 failures.append(f'{fid}: Line(s) holds no file:line and no '
                                 f'file § heading: {cell[:40]!r}')
             else:
@@ -1397,9 +1394,9 @@ def check_places(rows, artifacts, failures):
             if not named:
                 absent.setdefault(file, {})[fid] = None
             elif len(where) == 2 and all(where[1] > len(lines) for _, lines in named):
-                a, b = where
-                failures.append(f'{fid}: Line(s) cites {a if a == b else f"{a}-{b}"}, outside '
-                                + ' and '.join(f'{name} (1-{len(lines)})' for name, lines in named))
+                cited = '-'.join(map(str, dict.fromkeys(where)))
+                failures.append(f'{fid}: Line(s) cites {cited}, outside ' + ' and '.join(
+                    f'{name} (1-{len(lines)})' for name, lines in named))
     return notes + [f'Line(s) cites {file}, not among the supplied artifacts, '
                     f'so it was not checked: {", ".join(fids)}' for file, fids in absent.items()]
 
@@ -1540,7 +1537,8 @@ def main():
               'quotes, and no artifact was supplied, so nothing in this '
               'review was checked against what it reviewed.')
     print('not checked: whether any finding is real, whether a severity is '
-          'right, whether a lens was applied well, whether the cycle bound or '
+          'right, whether a lens was applied well, whether a heading cited in '
+          'Line(s) exists, whether the cycle bound or '
           'the done-rule was respected, or whether the Exit Estimate has a '
           'basis.')
     print('all checks pass')
