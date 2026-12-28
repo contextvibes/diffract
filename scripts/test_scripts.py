@@ -904,6 +904,11 @@ class Fixtures(unittest.TestCase):
             (['1. ```sh', '   x', '   ```', 'y'], '0001'), (['- - ~~~', '    ~~~', 'y'], '001'),
             (['-     ~~~', 'y'], '11'), (['- p', '', '  ~~~', '', '  x', 'y'], '110001'),
             (['- p', '  - ~~~', '    x', '  q', 'y'], '10011'),
+            # An item with no text yet ends at a blank line.
+            (['-', '', '  ~~~', '# x', '  ~~~', 'y'], '110001'), (['-', '     ~~~', '     x', 'y'], '1001'),
+            (['-', '  ~~~', '', '  x', 'y'], '10001'),
+            # Back in the outer item once the inner one has ended.
+            (['10. p', '    - q', '', '    r', '', '       ~~~', '       x', '    s', '       ~~~', 'y'], '1111100001'),
             # So does a marker four columns in, though it looks like a new item.
             (['  1. p', '    - q', '      ~~~', '     x', '      ~~~', 'y'], '110001'),
             (['> p', '2. q', '', '    ~~~', '   x', '    ~~~', 'y'], '1110001'))

@@ -28,6 +28,11 @@ Two other fences under a list are now read as GitHub reads them: one that opens
 on the item's own line, as in `` 1. ```bash ``, and one with no closing line,
 which ends where the item does. Each made a sound review fail the same way.
 
+One shape that passed 0.5.2 can fail now: a fence under a list item whose
+content stands further left than the item's text. GitHub ends the item and the
+fence at that line, and takes the closing line for a new fence. Indent the
+content with the item.
+
 ## [0.5.2] — 2026-12-27
 
 **A review that passed 0.5.1's scripts may fail these.** This release closes

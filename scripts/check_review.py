@@ -369,7 +369,8 @@ def outside_fences(lines):
     fence may open on the item's own line, and it ends where the item does.
     """
     fence, base, items, live = None, 0, [], []
-    prose = quoted = False  # whether the line above is in a paragraph, in a quote
+    # Whether the line above is in a paragraph, in a quote, an item with no text.
+    prose = quoted = empty = False
     for line in lines:
         wide = line.expandtabs(4).rstrip()
         text = wide.lstrip(' ')
@@ -383,9 +384,12 @@ def outside_fences(lines):
                 fence = None
             continue
         if not text:
-            prose = False
+            # A blank line ends an item that has no text yet.
+            items = items[:-1] if empty else items
+            prose = empty = False
             live.append(True)
             continue
+        empty = False
         around = [start for start in items if start <= indent]
         base = around[-1] if around else 0
         opens = indent - base < 4 and BLOCK_START.match(text)
@@ -406,6 +410,7 @@ def outside_fences(lines):
             starts = item_starts(text, indent, base)
             items = items + starts
             rest = wide[starts[-1]:] if starts else text
+            empty = not rest
             inner = re.sub(r'^(?: {0,3}> ?)+', '', rest)
             quoted = inner != rest
             prose = bool(re.match(r' {0,3}\S', inner)) and not BLOCK_START.match(inner.strip())
