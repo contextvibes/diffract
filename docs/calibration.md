@@ -5,7 +5,9 @@
 > graded by the party that authored the instrument under test. The
 > judgment-dependent results (which claims are the same claim, stability,
 > tiers, condition-1 witnesses, which vetting outcomes resolved true) have
-> not been checked by anyone independent of that party (issue #26).
+> not been checked by anyone independent of that party (issue #26). The
+> exception, in part, is [RQ6](research/rq6-calibration-run-0.6.0.md): models
+> from other vendors grouped and judged its claims.
 
 Calibration is how Diffract validates itself. The framework's Goal is that
 the same artifact + same lenses + different reviewer = the same defects,

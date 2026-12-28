@@ -1,9 +1,10 @@
 # Research: Calibration Run on 0.6.0 (RQ6)
 
 > **Partly author-graded.** Models from three other vendors grouped and judged
-> the claims, blind. The run was set up with the help of a Claude model, and the
-> author of the instrument decided which planted defects were found. Both
-> reviewers are Claude models. Issue #26 stays open.
+> the claims, blind. The run was set up with the help of a Claude model. That
+> model also proposed which findings match which planted defect, and the author of
+> the instrument accepted its proposal. Both reviewers are Claude models. Issue
+> #26 stays open.
 
 ## Research Questions
 
@@ -13,22 +14,30 @@
    #23)?
 3. How many planted defects does each run find?
 4. Does the per-lens question "If I deliberately introduced a bug in this lens's
-   domain, would my process have caught it?" change what a review finds (the last
-   open part of issue #43)?
+   domain, would my process have caught it?" change what a review finds (part of
+   issue #43)?
+
+Three terms, all from [calibration](../calibration.md). A claim is **stable** when
+it occurs in at least two of a reviewer's three runs. The **pair** is the two
+reviewers under test, Opus and Sonnet. The **ledger** lists, for each of them, the
+true claims it missed and the false claims it kept making.
 
 ## Answers
 
 1. **Nearly.** The analysts put the same findings together in 1,127 of the 1,203
-   pairs that either of them made (94%). Their counts of stable claims differ by
-   at most one.
-2. **Not calibrated, by the strict rule.** The judge called three claims false that
-   Opus or Sonnet kept making, and one is enough to fail the pair. It called the
-   other 43 of the 46 stable claims of that pair true.
-3. **All of them.** Each of the nine runs found all ten. The test was too easy to
-   tell reviewers apart.
-4. **No difference seen, and not settled.** The three runs without the question
-   found as much as the three with it. Because every run found every planted
-   defect, this run could not have shown a loss there.
+   pairs of findings that either of them put together (94%). Their counts of stable
+   claims differ by at most one per reviewer, and by two for the claims that both
+   reviewers share. They had two sentences of explanation on top of the written rule.
+2. **Not calibrated.** The rule fails a pair on any stable claim that is judged
+   false, and the judge called three of them false. It called the other 43 of the
+   pair's 46 stable claims true. All three rulings turn on whether something is a
+   defect, not on what the text says.
+3. **All ten in every run, if a finding may cite another line of the same
+   contradiction.** By this repository's stricter rule, which wants the changed line
+   itself, five of the nine runs miss one. Either way the test was too easy.
+4. **No difference seen, and not settled.** With and without the question, Sonnet
+   has 41 stable claims, and nearly all are the same. Because almost every planted
+   defect was found in every run, this run could not have shown a loss there.
 
 ## Method
 
@@ -49,21 +58,35 @@ words inside single lines. It proposed twelve; ten were kept: three easy, four
 medium, three hard, by its own rating. The same model confirmed that each is a real
 defect. The [answer key](../../calibration/runs/2026-12-28-tool-library/seeds.md)
 was encrypted at once and opened only after the reviews, the grouping and the
-rulings were frozen by checksum.
+rulings were frozen by checksum. Those checksums were kept outside this
+repository, so a reader has to take that order on trust.
 
 **The reviews.** Each reviewer got one message: the prompt and the document with
 numbered lines. It had no tools, no repository and no network. It was not told that
-defects had been planted.
+defects had been planted. The message also told it to apply every lens, to vet
+through the governors, to fix nothing and to write the index block by hand
+([`build_prompt.py`](../../calibration/runs/2026-12-28-tool-library/analysis/build_prompt.py)).
+The runs used Claude Code with the system prompt "You are a careful reviewer." and
+effort "high" ([`reviews.py`](../../calibration/runs/2026-12-28-tool-library/analysis/reviews.py)).
+The analysts and the judge ran at medium effort.
 
 **The grouping.** All 369 findings were shuffled and stripped of names. Each
 analyst grouped them separately under the
-[equivalence rule](../calibration.md#clustering-claims). A claim is stable when it
-occurs in at least two of a reviewer's three runs.
+[equivalence rule](../calibration.md#clustering-claims), with two sentences added
+that are not in the rule: "A contradiction between two places is one claim, whichever
+of the two places is cited. If a claim asserts two defects, group it by the main
+one." The first lets claims share a group although their lines do not overlap.
 
 **The judge.** Grok ruled on every group that was stable in one of the three sets,
 50 in all, by the first analyst's grouping. Seven claims known to be false were
 mixed in. The judge saw no names and no counts. It was told that some claims are right and
-some are wrong, not that some were controls.
+some are wrong, not that some were controls. It saw at most three wordings of each
+claim.
+
+Its definition of "false" decides the outcome: "the claim misreads the text, its
+calculation is wrong, the document does settle the matter, or nothing would go
+wrong." So a claim that describes the text correctly is still false when it is not
+a defect.
 
 ## Results
 
@@ -83,7 +106,8 @@ The last three rows compare Opus with the three Sonnet runs on the full prompt.
 
 ### The judge and the ledger
 
-The judge called all seven controls false. Each quote it gave is in the document.
+The judge called all seven controls false. All 57 quotes it gave, one per ruling,
+are in the document.
 
 | Stable claims | Judged | True | False |
 |---|---|---|---|
@@ -100,29 +124,40 @@ One of the false claims is shared, so the pair has three: that the Coordinator
 reviews their own decisions (Opus), that a ban on extending a reserved item is
 stated twice (Sonnet), and that Class D machines get no test on return (both). In
 each the judge found the text correct as described but not a defect. Another judge
-could rule otherwise.
+could rule otherwise. The reviewers themselves had set the first two aside as
+outside the Compass in every run that raised them; the rule counts such claims too.
+The third they wanted fixed, in every run that raised it, so it fails the pair on
+its own. Both analysts grouped these three claims identically.
 
 ### The planted defects
 
-| | Runs | Findings per run | Planted defects found |
-|---|---|---|---|
-| Opus | 3 | 37, 38, 27 | 10, 10, 10 |
-| Sonnet | 3 | 44, 43, 47 | 10, 10, 10 |
-| Sonnet, shorter prompt | 3 | 50, 44, 39 | 10, 10, 10 |
+| | Runs | Findings per run | Found, any line of the contradiction | Found, changed line cited |
+|---|---|---|---|---|
+| Opus | 3 | 37, 38, 27 | 10, 10, 10 | 10, 10, 10 |
+| Sonnet | 3 | 44, 43, 47 | 10, 10, 10 | 10, 9, 9 |
+| Sonnet, shorter prompt | 3 | 50, 44, 39 | 10, 10, 10 | 9, 9, 9 |
 
-One run on the shorter prompt reported one planted defect as two findings. It is
-counted as found.
+The two columns differ on one defect, S4: the table gives Class B tools 4 days, while
+the worked examples still calculate with 3. Five Sonnet runs report that the examples
+use 3 days where the period is 4, and cite only the examples. The change was made in
+the table. The [scoring rule](../../calibration/README.md#running-one) asks for the
+changed line, and by that rule S4 is stable for Opus and not for Sonnet. The first
+column departs from the rule, because these runs do name the same contradiction.
+
+Six runs split a planted defect over two findings: S4 in five of them, S3 in one.
+Each is counted once.
 
 ### The per-lens question
 
 The Sonnet runs with and without it both have 41 stable claims, and share 36 (first
-analyst) or 37 (second). One claim that is stable with the question occurs in no run
-without it: that the fee schedule repeats amounts set elsewhere. No claim stable
-without it is missing from all runs with it.
+analyst) or 37 (second). The three runs with it raised 134 findings, the three without
+it 133. One claim that is stable with the question occurs in no run
+without it: that the fee schedule repeats amounts set elsewhere. Every claim that
+is stable without it occurs in at least one run with it.
 
 ## Limits
 
-- **Too easy.** With every score at ten out of ten, the planted defects say that
+- **Too easy.** With every run at nine or ten out of ten, the planted defects say that
   these reviewers find contradictions, wrong sums and wrong references in a short
   document. They say nothing about harder defects or about who is better.
 - **A model planted the defects,** and rated and confirmed them itself. Nobody else
@@ -132,6 +167,12 @@ without it is missing from all runs with it.
 - **Shared blind spots.** Two Claude models can miss the same thing, which makes
   their agreement look better than it is.
 - **One judge, one grouping.** The judge ruled on the first analyst's groups only.
+- **Easy controls.** The seven false claims are plain mistakes about facts or sums,
+  written by the Claude model that helped set up the run. They show that the judge
+  checks claims against the text. They do not test the harder call that decides this
+  result: true to the text, but is it a defect?
+- **Contradictions between reviewers were not searched for.** The rule also fails a
+  pair when one stably denies what the other stably claims. No step looked for that.
 - **One document.** These results hold for these configurations on this text.
 - **Not a measure of novelty.** Nothing here compares Diffract with a review made
   without it.
@@ -149,6 +190,23 @@ without it is missing from all runs with it.
 - Two trial reviews of another document came first, by the two analyst models, to
   see whether they could follow the prompt. They are not part of these results. One
   of them led to issue #93.
+
+## Record
+
+The template of [calibration](../calibration.md#recording-results), for what is not above.
+
+| | |
+|---|---|
+| Ground truth | ten planted defects, planted and confirmed by Mistral Large 4 |
+| Same Compass | yes |
+| Governors | declared, not confirmed by a person |
+| Clustered by | GPT-6.2 Sol and Gemini 4 Neon; blind; independent of the author and of both reviewers |
+| Adjudicated by | Grok 4.7; blind; rulings with quotes in `analysis/judge.txt` |
+| Tiers | not assigned |
+| Stable contradictions | not checked |
+| Estimated Majors, missed by both | not estimated |
+| Brier score | not calculated |
+| Result | not calibrated: stable claims judged false |
 
 ## Files
 
