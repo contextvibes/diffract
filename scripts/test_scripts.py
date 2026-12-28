@@ -253,6 +253,57 @@ class Fixtures(unittest.TestCase):
             with self.subTest(text):
                 self.assertEqual(check_review.read_place(text), place)
 
+    def test_93_an_underlined_heading_can_be_cited(self):
+        name = 'Semantic Versioning Specification (SemVer)'
+        text = read(EXAMPLE)
+        cited = 'examples/artifacts/semver-2.0.0.md:104-110'
+        self.assertIn(f'- SUB-1 — {cited}\n', text)
+        for heading, found in ((name, True), ('Semantic Versioning 2.0.0', True), ('FAQ', False)):
+            with self.subTest(heading):
+                review = self.write('review.md', text.replace(
+                    f'- SUB-1 — {cited}\n', f'- SUB-1 — examples/artifacts/semver-2.0.0.md § {heading}\n'))
+                code, out = run('check_review.py', review, '--artifact', EXAMPLE_ARTIFACT)
+                self.assertNotIn('has no heading', out)
+                self.assertEqual('FAIL: SUB-1' not in out, found, out)
+
+    def test_93_what_an_underline_makes_a_heading(self):
+        sys.path.insert(0, SCRIPTS)
+        try:
+            import check_review
+        finally:
+            sys.path.pop(0)
+        for text, heads in (
+                ('A\n===\n\nB\n---\n', [(0, 1, 'A'), (3, 2, 'B')]),
+                ('A\n=\nB\n--\nC\n-\n', [(0, 1, 'A'), (2, 2, 'B'), (4, 2, 'C')]),
+                ('Two\n  lines\n  ---  \r\n', [(0, 2, 'Two lines')]),
+                ('# A\nB\n---\n', [(1, 2, 'B')]),
+                ('A\n\n---\n', []), ('---\n', []), ('A\n    ---\n', []), ('A\n- -\n', []),
+                ('    A\n---\n', []), ('A\n--- x\n', []), ('# A\n---\n', []),
+                ('| a | b |\n|---|---|\n| 1 | 2 |\n---\n', []),
+                ('a | b\n---|---\n1 | 2\n---\n', []),
+                ('- a\n---\n', []), ('- a\n  b\n---\n', []), ('- a\nb\n---\n', []),
+                ('1. a\n\n   b\n---\n', []), ('> a\n---\n', []), ('> a\nb\nc\n---\n', []), ('> a\nb\n    c\n---\n', []),
+                ('- a\n\nB\n---\n', [(2, 2, 'B')]), ('> a\n\nB\n---\n', [(2, 2, 'B')]),
+                ('```\nA\n---\n```\n', []), ('~~~\nA\n===\n', []), ('A\n```\n---\n```\n', []),
+                ('<!-- a\nb\n---\n-->\n', []), ('<div>\nb\n---\n</div>\n', []),
+                ('<!-- a -->\nB\n---\n', [(1, 2, 'B')]), ('<div>\n\nB\n---\n', [(2, 2, 'B')]),
+                ('[a]: /b\n---\n', [])):
+            with self.subTest(text):
+                self.assertEqual(check_review.underlined_headings(text.split('\n')), heads)
+
+    def test_93_a_section_ends_at_a_heading_of_either_form(self):
+        sys.path.insert(0, SCRIPTS)
+        try:
+            import check_review
+        finally:
+            sys.path.pop(0)
+        lines = 'T\n=\na\n\nB\n-\nb\n\n### C\nc\n\n## D\nd\n\nE\n-\ne'.split('\n')
+        for name, first, last in (('T', 0, 17), ('B', 4, 11), ('C', 8, 11), ('D', 11, 14), ('E', 14, 17)):
+            with self.subTest(name):
+                self.assertEqual(check_review.heading_body(lines, name), lines[first:last])
+        # A review's own sections are the ones marked `#`.
+        self.assertEqual(check_review.section('## PLAN\na\n---\nb', 'PLAN'), 'a\n---\nb')
+
     def test_46_an_edited_script_fails_the_manifest(self):
         root = self.copy_of_repo()
         self.assertEqual(self.manifest_failures(root), (0, []))
