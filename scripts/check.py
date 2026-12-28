@@ -27,6 +27,7 @@ a script changes; the check then holds the scripts to it.
 
 import glob
 import hashlib
+import json
 import os
 import re
 import sys
@@ -290,6 +291,25 @@ def prose_vocabulary(prompt):
     form = re.match(r'(X\D*?\d+)', run[0]) if run else None
     vocab['lenses_run_form'] = form.group(1).replace('X', '{run}', 1) if form else ''
 
+    # The index: the template's header row beside the keys of the entry in its
+    # block, and the fields of a place as the prose lists them.
+    template = re.search(r'^````markdown\n## FINDINGS INDEX\n(\|[^\n]*)\n.*?'
+                         r'^```json diffract-index\n(.*?)^```$', prompt, re.S | re.M)
+    vocab['index_fields'] = []
+    if template:
+        columns = [check_review.unescape(c) for c in check_review.split_row(template.group(1))]
+        try:
+            entry = json.loads(template.group(2))['findings'][0]
+        except (ValueError, LookupError, TypeError):
+            entry = {}
+        if len(entry) == len(columns):
+            vocab['index_fields'] = list(zip(entry, columns))
+    place = re.search(r'`lines` has one object per place: (.*?)\. ', prose)
+    vocab['place_fields'] = (list(dict.fromkeys(re.findall(r'`(\w+)`', place.group(1))))
+                             if place else [])
+    number = re.search(r'`format` is always (\d+)\.', prose)
+    vocab['index_format'] = int(number.group(1)) if number else None
+
     # The traces: "carries the step's name: A, B, ..., and — where a
     # Low-Confidence finding exists — C. A name mentioned in passing ..."
     traces = re.search(r"carries the step's name: (.*?)\. A name mentioned", prose)
@@ -330,6 +350,7 @@ def check_spec_agreement(failures):
                  config_ranges={k: tuple(v) for k, v in vocab['config_ranges'].items()},
                  lenses_run_form=vocab['lenses_run_form'].replace(
                      str(len(lens_rows)), '{total}', 1),
+                 index_fields=list(vocab['index_fields'].items()),
                  traces_mandated=[n for n, _ in vocab['traces_mandated']],
                  traces_conditional=[(n, w) for n, _, w in vocab['traces_conditional']])
     prose = prose_vocabulary(prompt)
@@ -350,6 +371,9 @@ def check_spec_agreement(failures):
             ('literals_nothing_found', 'the Output B template'),
             ('scorecard_rows', 'the Scorecard template'),
             ('lenses_run_form', "the Scorecard template's Lenses run value"),
+            ('index_fields', 'the Findings Index template'),
+            ('place_fields', 'the list of what a place in the block holds'),
+            ('index_format', "the block's format number"),
             ('traces_mandated', 'the CHECK trace list'),
             ('traces_conditional', 'the CHECK trace list (conditional)')):
         if prose[key] != block[key]:

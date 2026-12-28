@@ -173,12 +173,11 @@ reference them but never restate them:
   convention readers derived from it.
 
 For non-code artifacts (documentation, designs, processes), use section
-headings or paragraph references instead of `file:line`, and map the Cobra
-levels by the artifact's exposure: a draft or internal note = prototype; a
-document the team treats as normative = production; a document outsiders
-rely on (a public spec, an API doc, this instrument) = library/framework.
-(The Cobra governor is named for the cobra effect — a "fix" that breeds
-the very problem it set out to solve.)
+headings instead of `file:line`, and map the Cobra levels by the artifact's
+exposure: a draft or internal note = prototype; a document the team treats as
+normative = production; a document outsiders rely on (a public spec, an API
+doc, this instrument) = library/framework. (The Cobra governor is named for
+the cobra effect — a "fix" that breeds the very problem it set out to solve.)
 
 **Do not proceed to DO until the user confirms.** If the user adjusts a
 governor, acknowledge and re-present the updated set.
@@ -530,9 +529,10 @@ only in `render_scorecard.py`, where it was a rule the two paths could
 silently disagree about.
 
 Build the [Findings Index](#findings-index) first and count its rows; the
-Scorecard restates that table and cannot disagree with it. Confirm every
-count stated anywhere in the review matches the index row count; a review
-whose Scorecard contradicts its own index is recounted, not verified.
+Scorecard restates that table and cannot disagree with it. Leave a blank line
+under both tables: without one, the next line of text becomes a row. Confirm
+every count stated anywhere in the review matches the index row count; a
+review whose Scorecard contradicts its own index is recounted, not verified.
 
 **If you can run a script, do not count by hand.** `render_scorecard.py`
 reads the finished review and rewrites the derived rows — the count rows and
@@ -622,25 +622,72 @@ says where defects were *found*; this section says where they *came from*.
 End the review with this section, headed exactly `## FINDINGS INDEX`. One row
 per finding **raised** — skips and discards included, not fixes only.
 
-```markdown
+````markdown
 ## FINDINGS INDEX
 | ID | Lens | Cycle | Line(s) | Severity | Verdict | Claim (one sentence) | Confidence |
 |----|------|-------|---------|----------|---------|----------------------|------------|
+
+```json diffract-index
+{
+  "format": 1,
+  "findings": [
+    {"id": "SUB-1", "lens": "Subtract", "cycle": 1, "lines": [{"file": "src/app.py", "from": 12, "to": 14}], "severity": "Minor", "verdict": "Fix", "claim": "The claim, word for word as in the table.", "confidence": "High"}
+  ]
+}
 ```
+````
+
+**Leave a blank line under this table,** as under the Scorecard. Without
+one, the next line of text becomes a row of the table.
+
+An ID is used once in a review, across all cycles.
 
 **`Lens`** holds the lens's name, with or without its icon, or `W5H1`.
 
-**`Line(s)`** holds `file:line` (or `file § heading` for non-code
-artifacts); the file part is mandatory whenever the review covers more
-than one file.
+**`Line(s)`** holds one or more places. A place is `file:line`,
+`file:line-line` or, for non-code artifacts, `file § heading`. After a line,
+the next place follows `, ` or `; `; after a heading, only `; `. A place that
+names no file belongs to the file before it: `src/app.py:12-14, 40`. A review
+of one file may leave the file out altogether: `:12-14`. A file is named as in
+an Evidence citation, and a line is one that the file has, counted from 1.
+
+In this column a file's name holds no comma, no semicolon, no ` § ` and no
+colon before a digit, and does not end in a slash, a backslash or a colon. A
+script could not tell such a name from a list of places. For the same reason,
+write `./` before a name that is only a number or a range, begins with one and
+then a space or a colon, or begins with `§`: `./1 intro.md`,
+`./2026-10 plan.md`. A heading that holds `; ` cannot be cited here; cite its
+lines.
+
+**The block** below the table repeats its rows for a script to read. Every
+review has exactly one, also where no script can be run. Its opening line is
+written as shown, and it stands inside no other fence. `format` is always 1.
+`findings` holds one entry per row, with the eight fields shown and no
+others; it is `[]` when nothing was raised.
+
+- `lens` is the name without its icon; `cycle` is a number. No field but
+  `claim` and `lines` carries bold or backticks.
+- `lines` has one object per place: `file`, `from` and `to`, or `file` and
+  `heading`. `from` and `to` are numbers, equal for a single line. `file` is
+  written in every object, as the table writes it; it is left out only if the
+  table's row names no file.
+- `claim` is the table's sentence, word for word, backticks included. Inside
+  JSON a `"` is written `\"` and a `\` is written `\\`. A `\|` in the table is
+  a plain `|` here.
+
+The table and the block must say the same. When they differ the review fails,
+and neither is right by rule: look at the finding again and correct the one
+that is wrong. Not compared are the order of rows and of places, a lens's
+icon, and in a claim or heading `*`, backticks, a backslash before
+punctuation, HTML codes such as `&lt;`, and repeated spaces.
 
 A literal `|` inside a cell of any table in the review — this index, the
 Scorecard, a lens table — is written `\|`, as Markdown table syntax requires;
 an unescaped one ends the cell, and every column after it shifts.
 
-**`Cycle`** holds the PDCA cycle in which the finding was raised. Together
-with the Scorecard's cycle count, this makes done-rule condition 1
-derivable from the index itself: convergence means the final cycle
+**`Cycle`** holds the PDCA cycle in which the finding was raised, as a whole
+number from 1. Together with the Scorecard's cycle count, this makes done-rule
+condition 1 derivable from the index itself: convergence means the final cycle
 contributed no Major `Fix` rows.
 
 **Confidence** is one of three values: **High** — verified by tool output
@@ -686,8 +733,8 @@ level up.
 
 **This index is authoritative.** Every count stated anywhere else in the
 review — Scorecard, prose summary, per-lens totals — is derived by counting
-rows here. If a stated count disagrees with the table, the table is right and
-the count is wrong: recount before finishing.
+rows of the table, never of the block. If a stated count disagrees with the
+table, the table is right and the count is wrong: recount before finishing.
 
 Two counts are not derivable from this table and are named here so the rule
 stays true, because a check that derives them corrupts a correct review:
@@ -872,15 +919,16 @@ When running as an autonomous agent (not interactive chat):
 
 ## Machine-Readable Specification
 
-The block below restates, in a form a script can read, the closed lists
-this file defines in prose: the lenses with their icons, questions and
-finding-ID abbreviations; W5H1's abbreviation; the verdicts, Severity and
-Confidence values; the tag strings; the `diffract.yaml` keys, permitted
-values, default and range; the literal lines of the two lens-output
-templates; the Scorecard rows in order; the form of the `Lenses run` value,
-with `{run}` the number of lenses run and `{total}` the number of lenses;
-and the mandated traces, with the one trace required only when a finding
-has the Confidence `when_confidence` names.
+The block below restates, in a form a script can read, the closed lists this
+file defines in prose: the lenses with their icons, questions and finding-ID
+abbreviations; W5H1's abbreviation; the verdicts, Severity and Confidence
+values; the tag strings; the `diffract.yaml` keys, permitted values, default
+and range; the literal lines of the two lens-output templates; the Scorecard
+rows in order; the form of the `Lenses run` value, with `{run}` the number of
+lenses run and `{total}` the number of lenses; the index block's format
+number, its fields with the column each repeats, and the fields of a place;
+and the mandated traces, with the one trace required only when a finding has
+the Confidence `when_confidence` names.
 
 It adds no rule. Every value in it is defined in the prose above, where the
 reasons are, except each trace's `purpose`: wording the checker prints when
@@ -959,6 +1007,20 @@ follow the prose.
     "Tags"
   ],
   "lenses_run_form": "{run} of {total}",
+  "index": {
+    "format": 1,
+    "fields": {
+      "id": "ID",
+      "lens": "Lens",
+      "cycle": "Cycle",
+      "lines": "Line(s)",
+      "severity": "Severity",
+      "verdict": "Verdict",
+      "claim": "Claim (one sentence)",
+      "confidence": "Confidence"
+    },
+    "place_fields": ["file", "from", "to", "heading"]
+  },
   "traces": {
     "mandated": [
       {"name": "Cold-Start Calibration", "purpose": "the invariants written down before the lenses"},

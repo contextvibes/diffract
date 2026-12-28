@@ -50,7 +50,8 @@ difference at all. Raw overlap of a single pair measures noise; recurrence
 across runs measures the reviewer. See
 [RQ3](research/rq3-calibration-reproducibility.md) for the full experiment.
 
-**Important:** Calibration tests stop at CHECK. Do not proceed to LEARN (fix).
+**Important:** Calibration tests are review-only. Finish the review, the
+Scorecard and the Findings Index with its block included, but fix nothing.
 Fixing changes the artifact, which invalidates the comparison. Both reviewers
 must see the exact same artifact in the exact same state.
 
@@ -143,9 +144,8 @@ Artifact to review:
 Use this Compass: "[SAME COMPASS AS REVIEWER A]"
 Do not wait for confirmation — proceed directly (async review).
 Apply all 10 lenses + W5H1. Vet through governors. Provide retro.
-
-At the end, rate each finding's calibration confidence (high/medium/low):
-"Would a different reviewer reach the same conclusion?"
+This run is review-only: fix nothing, and end with the Findings Index and its
+block.
 ```
 
 ## Success Criteria

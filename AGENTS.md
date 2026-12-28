@@ -37,7 +37,8 @@ of truth — never restate a definition here or anywhere else.
 5. **CHANGELOG.md is narrative** — prose explaining why, not bullet-only
    lists. Match the existing entries.
 6. **In any review output, `## FINDINGS INDEX` is authoritative** — every
-   count stated elsewhere is derived by counting its rows. The rule and
+   count stated elsewhere is derived by counting the rows of its table. The
+   block below the table repeats them and has to agree. The rule and
    the counting definitions live in PROMPT.md.
 7. **Attribute honestly.** No component of Diffract is original; new ideas
    enter with their sources named in README's References table. Overclaiming

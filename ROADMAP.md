@@ -49,7 +49,9 @@ on top, are mapped once, in [`docs/lenses.md`](docs/lenses.md#automation-tools-f
       cycles after the drift class recurred
 - [ ] CI gate, remaining slice: mechanical README↔PROMPT.md spec diff for
       verdict glosses, the done-rule, and tag strings
-- [ ] Define a machine-readable output format for findings (JSON/SARIF)
+- [ ] Define a machine-readable output format for findings (JSON/SARIF).
+      First part done: a review carries its Findings Index as JSON too, in a
+      form of its own. SARIF, or a file apart from the review, is open
 - [ ] Claude Code adapter (`.claude/CLAUDE.md`) — for setups where
       `CLAUDE.md` shadows `AGENTS.md`
 - [ ] Cursor adapter (`.cursor/rules/diffract.md`)

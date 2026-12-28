@@ -6,8 +6,9 @@ missing or misordered lens sections, nothing-found lenses without cognitive
 anchoring, a missing CHECK table or competing-hypotheses block, missing
 mandated sections, illegal verdict or severity values, Scorecard rows that
 are absent, repeated, not in the template or in disagreement with the
-Findings Index, index rows with an empty `Line(s)` cell, and Evidence quotes
-that do not appear verbatim at the place they cite.
+Findings Index, index rows with an empty `Line(s)` cell or a line outside the artifact,
+an index block that is missing or says something else than the table,
+and Evidence quotes that do not appear verbatim at the place they cite.
 
 This checks form, never judgment. It cannot tell you whether a finding is
 real, whether its severity is right, or whether a lens was applied well.
@@ -29,8 +30,8 @@ the hazard PROMPT.md states for `render_scorecard.py`, one step removed.
 
 `--no-artifact` is for a review whose artifact is not available, such as an
 anonymized example. It skips the checks that need the artifact — artifact
-hashes, the existence of a cited place, and Evidence quote verification — and
-says so in its output. It refuses any review that carries an Evidence quote, or
+hashes, the existence of a cited place, and Evidence quote verification — and says so
+in its output. It refuses any review that carries an Evidence quote, or
 whose Integrity governor requires one per finding: a quote that is present
 is verified or the review fails, and without the artifact it cannot be
 verified (#54).
@@ -40,6 +41,7 @@ Exit code 0 = all checks pass; 1 = at least one failure (each is printed).
 
 import argparse
 import hashlib
+import html
 import json
 import os
 import re
@@ -355,7 +357,13 @@ def item_starts(text, indent, base):
 
 
 def outside_fences(lines):
-    """Per line, whether it sits outside a fenced block.
+    """Per line, whether it sits outside a fenced block."""
+    return read_fences(lines)[0]
+
+
+def read_fences(lines):
+    """(live, fences): per line whether it sits outside a fenced block, and the
+    [first line, closing line or None] of every such block.
 
     A fence is three or more backticks or tildes, and only a line of at least
     as many of the same, and nothing else, closes it. Any line with three
@@ -368,10 +376,10 @@ def outside_fences(lines):
     own, so a `~~~` in code there hid the rest of the review (issue #82). A
     fence may open on the item's own line, and it ends where the item does.
     """
-    fence, base, items, live = None, 0, [], []
+    fence, base, items, live, fences = None, 0, [], [], []
     # Whether the line above is in a paragraph, in a quote, an item with no text.
     prose = quoted = empty = False
-    for line in lines:
+    for at, line in enumerate(lines):
         wide = line.expandtabs(4).rstrip()
         text = wide.lstrip(' ')
         indent = len(wide) - len(text)
@@ -382,6 +390,7 @@ def outside_fences(lines):
             if (indent - base < 4 and text.startswith(fence)
                     and not text.strip(fence[0])):
                 fence = None
+                fences[-1][1] = at
             continue
         if not text:
             # A blank line ends an item that has no text yet.
@@ -417,8 +426,9 @@ def outside_fences(lines):
             mark = FENCE.match(rest)
             if mark:
                 fence, base = mark.group(1), items[-1] if items else 0
+                fences.append([at, None])
         live.append(not fence)
-    return live
+    return live, fences
 
 
 def heading_span(lines, name, level=None, prefix=False):
@@ -493,13 +503,14 @@ def default_prompt():
 SPEC_SHAPE = {
     'lenses': list, 'question_set': dict, 'verdicts': list, 'severities': list,
     'confidences': list, 'tags': list, 'config': dict, 'lens_output': dict,
-    'scorecard_rows': list, 'lenses_run_form': str, 'traces': dict,
+    'scorecard_rows': list, 'lenses_run_form': str, 'index': dict, 'traces': dict,
 }
 SPEC_ITEMS = {
     'lenses': ('name', 'icon', 'prefix', 'question'),
     'question_set': ('name', 'prefix'),
     'config': ('keys', 'values', 'defaults', 'ranges'),
     'lens_output': ('always', 'nothing_found'),
+    'index': ('format', 'fields', 'place_fields'),
     'traces': ('mandated', 'conditional'),
 }
 
@@ -518,10 +529,14 @@ def spec_shape_failures(data):
         if not (isinstance(lens, dict) and all(
                 isinstance(lens.get(k), str) for k in SPEC_ITEMS['lenses'])):
             wrong.append(f'lens entry {lens!r} lacks one of {SPEC_ITEMS["lenses"]}')
-    for key in ('question_set', 'config', 'lens_output', 'traces'):
+    for key in ('question_set', 'config', 'lens_output', 'index', 'traces'):
         for item in SPEC_ITEMS[key]:
             if item not in data[key]:
                 wrong.append(f'{key!r} has no {item!r}')
+    if not (type(data['index'].get('format')) is int
+            and isinstance(data['index'].get('fields'), dict)
+            and isinstance(data['index'].get('place_fields'), list)):
+        wrong.append("'index' needs a number, an object and a list")
     if '{run}' not in data['lenses_run_form'] or '{total}' not in data['lenses_run_form']:
         wrong.append("'lenses_run_form' names neither {run} nor {total}")
     for kind in ('mandated', 'conditional'):
@@ -633,7 +648,8 @@ def normative_vocabulary(prompt_path, failures):
         'literals_always', 'literals_nothing_found', 'traces_mandated',
         'traces_conditional')}
     vocab.update(config_values={}, config_defaults={}, config_ranges={},
-                 id_prefixes={}, lenses_run_form='')
+                 id_prefixes={}, lenses_run_form='', index_format=0,
+                 index_fields={}, place_fields=[])
     if not data:
         return vocab
     for key in ('verdicts', 'severities', 'confidences'):
@@ -654,13 +670,16 @@ def normative_vocabulary(prompt_path, failures):
     vocab['literals_nothing_found'] = list(data['lens_output']['nothing_found'])
     vocab['lenses_run_form'] = data['lenses_run_form'].replace(
         '{total}', str(len(data['lenses'])))
+    vocab['index_format'] = data['index']['format']
+    vocab['index_fields'] = dict(data['index']['fields'])
+    vocab['place_fields'] = list(data['index']['place_fields'])
     vocab['traces_mandated'] = [(t['name'], t['purpose'])
                                 for t in data['traces']['mandated']]
     vocab['traces_conditional'] = [(t['name'], t['purpose'], t['when_confidence'])
                                    for t in data['traces']['conditional']]
 
     for key in ('verdicts', 'severities', 'confidences', 'tags', 'config_keys',
-                'config_values', 'id_prefixes', 'literals_always',
+                'config_values', 'id_prefixes', 'index_fields', 'place_fields', 'literals_always',
                 'literals_nothing_found', 'traces_mandated'):
         if not vocab[key]:
             failures.append(f'{prompt_path}: the spec block lists no {key}')
@@ -989,6 +1008,8 @@ def index_rows(review, vocab, failures):
             failures.append(f'{row[0]}: illegal Confidence {row[7]!r}')
         if row[5] not in vocab['verdicts']:
             failures.append(f'{row[0]}: illegal verdict {row[5]!r}')
+        if not re.fullmatch(r'0*[1-9][0-9]{0,8}', row[2]):
+            failures.append(f'{row[0]}: Cycle is {row[2][:40]!r}, expected a whole number from 1')
         if row[4] not in vocab['severities']:
             failures.append(f'{row[0]}: illegal severity {row[4]!r}')
     return [r for r in rows if len(r) == 8]
@@ -1355,16 +1376,23 @@ def check_evidence(review, rows, artifacts, require, failures):
     return verified, blocks, [f'{fid} {why}' for fid, why in unread]
 
 
-def check_places(rows, artifacts, failures):
-    """The notes on `Line(s)` cells (issue #77). Only an empty cell fails.
+def check_places(rows, artifacts, exact, failures):
+    """The notes on `Line(s)` cells (issue #77).
 
     PROMPT.md gives two forms, `file:line` and `file § heading`. Up to 0.5.2 it
-    does not say how to list several places, write a range or end a heading, and
-    PLAN allows a section or paragraph reference in no set form. So whatever a
-    cell seems to say, a sound one may mean something else. What looks wrong is
-    named in a note, for a reader to judge.
+    did not say how to list several places, write a range or end a heading, and
+    PLAN allowed a section or paragraph reference in no set form. So whatever a
+    cell seems to say, a sound one may mean something else: only an empty cell
+    fails, and what looks wrong is named in a note, for a reader to judge.
+
+    `exact` is for a review made under 0.6.0 or later, whose PROMPT.md defines
+    the column. A cell in another form fails there, and so does a line that the
+    file does not have. A line with no file beside a second supplied file is
+    still a note: a review of one file may write it, and cite the other as a
+    source.
     """
     notes, absent = [], {}
+    doubts = failures if exact else notes
     several = len({os.path.basename(name) for name in artifacts}) > 1
     for row in rows:
         fid, cell = row[0], row[3]
@@ -1372,14 +1400,14 @@ def check_places(rows, artifacts, failures):
         if not cell.strip():
             failures.append(f'{fid}: Line(s) is empty, expected file:line or file § heading')
         elif places is None:
-            notes.append(f'{fid}: Line(s) is not read as file:line or file § heading, '
-                         f'so it was not checked: {cell[:40]!r}')
+            doubts.append(f'{fid}: Line(s) is not read as file:line or file § heading, '
+                          f'so it was not checked: {cell[:40]!r}')
         if not places or not artifacts:
             continue
         if several and places[0][0] is None:
             notes.append(f'{fid}: Line(s) is read with no file, and more than one was '
                          f'supplied: {cell[:40]!r}')
-        for file, *where in places:
+        for file, *where in dict.fromkeys(places):
             # A short path can name the copy of each cycle, and a line with no
             # file can be in any artifact.
             named = (named_artifacts(file, artifacts) if file else
@@ -1389,10 +1417,245 @@ def check_places(rows, artifacts, failures):
             elif len(where) == 2 and all(where[1] > len(lines) for _, lines in named):
                 cited = '-'.join(map(str, dict.fromkeys(where)))
                 ends = ' and '.join(f'{name} (1-{len(lines)})' for name, lines in named)
-                notes.append(f'{fid}: Line(s) is read as line {cited}, past the end of '
-                             f'{ends}: {cell[:40]!r}')
+                doubts.append(f'{fid}: Line(s) is read as line {cited}, past the end of '
+                              f'{ends}: {cell[:40]!r}')
     return notes + [f'Line(s) cites {file[:80]!r}, not among the supplied artifacts, '
                     f'so it was not checked: {", ".join(fids)}' for file, fids in absent.items()]
+
+
+INDEX_BLOCK = '```json diffract-index'
+
+
+def asks_for_block(review):
+    """Whether the instrument the review declares asks for the index block."""
+    version = instrument_version(review)
+    return version is not None and version >= (0, 6)
+
+
+def find_index_block(review):
+    """(blocks, fault) for the index block, wherever it stands in the review.
+
+    `blocks` holds the (first, closing) line of each block below the Findings
+    Index heading; closing is None for one never closed. `fault` says what
+    stands there instead, or None.
+    """
+    lines = review.split('\n')
+    span = heading_span(lines, 'FINDINGS INDEX', level=2, prefix=True)
+    if span is None:
+        return [], None
+    fences = read_fences(lines)[1]
+    exact = [f for f in fences if lines[f[0]].rstrip() == INDEX_BLOCK]
+    here = [f for f in fences if span[0] < f[0] < span[1]]
+    found = [f for f in exact if f in here]
+    if found:
+        return (found if len(exact) == 1 else exact), None
+    for first, last in here:
+        if any(line.strip() == INDEX_BLOCK for line in lines[first + 1:last]):
+            return [], 'there is one inside another fence, which GitHub shows as text'
+    for first, last in here:
+        opener, inner = lines[first].strip(), '\n'.join(lines[first + 1:last])
+        if re.search('json|diffract', opener, re.I) or inner.lstrip().startswith('{'):
+            return [], (f'a fence opens with {opener[:40]!r}, and its first line '
+                        f'must be {INDEX_BLOCK}')
+    return [], 'there is one under another heading' if exact else None
+
+
+def same_text(text):
+    """A claim or heading without what the table and the block may differ in.
+
+    PROMPT.md names those marks. Both sides get the same steps in the same
+    order, the table's after its `\\|` is read as `|`.
+    """
+    text = html.unescape(text)
+    text = re.sub(r'\\([!-/:-@\[-`{-~])', r'\1', text)
+    return re.sub(r'\s+', ' ', re.sub(r'[*`]', '', text)).strip()
+
+
+def same_place(place):
+    """A place of either side, its file without marks and its heading compared
+    as text: (file or None, from, to) or (file or None, heading)."""
+    file, *where = place
+    file = re.sub(r'[*`]', '', file).strip() if file else None
+    return (file, *([same_text(where[0])] if len(where) == 1 else where))
+
+
+def block_place(place, fields):
+    """The (file, from, to) or (file, heading) of a place in the block, or None."""
+    def line(key):
+        return type(place[key]) is int and place[key] > 0
+    if not isinstance(place, dict) or set(place) - set(fields):
+        return None
+    if not all(isinstance(place[k], str) and place[k].strip()
+               for k in ('file', 'heading') if k in place):
+        return None
+    where = set(place) - {'file'}
+    if where == {'heading'}:
+        return place.get('file'), place['heading']
+    if where == {'from', 'to'} and line('from') and line('to') and place['from'] <= place['to']:
+        return place.get('file'), place['from'], place['to']
+    return None
+
+
+def show_places(places):
+    return ', '.join(
+        f'{file or ""} § {where[0]}'.strip() if len(where) == 1 else
+        f'{file or ""}:{where[0]}' + (f'-{where[1]}' if where[1] != where[0] else '')
+        for file, *where in places)
+
+
+def near(one, other):
+    """Two texts cut to a window around their first difference."""
+    at = next((i for i, (a, b) in enumerate(zip(one, other)) if a != b),
+              min(len(one), len(other)))
+    start = max(0, at - 15)
+    return ['…' * (start > 0) + text[start:at + 25] + '…' * (len(text) > at + 25)
+            for text in (one, other)]
+
+
+class RepeatedKey(Exception):
+    pass
+
+
+def once(pairs):
+    """json.loads keeps the last of two equal keys without a word; this names it."""
+    out = {}
+    for key, value in pairs:
+        if key in out:
+            raise RepeatedKey(key)
+        out[key] = value
+    return out
+
+
+def block_entries(review, block, vocab, failures):
+    """The block's entries by ID, each with its values ready to compare; None
+    for an entry that is itself at fault. Or None if the block cannot be read."""
+    lines, (first, last) = review.split('\n'), block
+    if last is None:
+        failures.append('the index block is never closed')
+        return None
+    span = heading_span(lines, 'FINDINGS INDEX', level=2, prefix=True)
+    table = row_cells(index_table(review).split('\n'))
+    if any(cells for at, cells in enumerate(table, span[0] + 1) if at > last):
+        failures.append('the index block is above the table, expected below it')
+        return None
+    try:
+        data = json.loads('\n'.join(lines[first + 1:last]), object_pairs_hook=once)
+    except RepeatedKey as e:
+        failures.append(f'index block: the key {str(e)!r} is written twice in one entry')
+        return None
+    except json.JSONDecodeError as e:
+        failures.append(f'index block is not valid JSON: {e.msg}, at line '
+                        f'{first + 1 + e.lineno} of the review')
+        return None
+    except (ValueError, RecursionError) as e:
+        failures.append(f'index block is not valid JSON: {str(e)[:80]}')
+        return None
+    if not (isinstance(data, dict) and set(data) == {'format', 'findings'}
+            and isinstance(data['findings'], list)):
+        failures.append("index block: expected an object with 'format' and 'findings' "
+                        'and nothing else')
+        return None
+    if type(data['format']) is not int or data['format'] != vocab['index_format']:
+        failures.append(f'index block: format {str(data["format"])[:20]} is not one this '
+                        f'script knows ({vocab["index_format"]})')
+        return None
+
+    fields, entries = list(vocab['index_fields']), {}
+    for n, entry in enumerate(data['findings'], 1):
+        if not isinstance(entry, dict):
+            failures.append(f'index block: entry {n} is not an object')
+            continue
+        fid = entry.get('id')
+        name = fid if isinstance(fid, str) and re.fullmatch(ID_SHAPE, fid) else f'entry {n}'
+        wrong = [f'the index block has an unknown field {k[:40]!r}' for k in entry if k not in fields]
+        wrong += [f'the index block has no {k!r}' for k in fields if k not in entry]
+        read = {}
+        for key in fields:
+            if key not in entry:
+                continue
+            value = entry[key]
+            if key == 'cycle':
+                if type(value) is not int or value < 1:
+                    wrong.append(f'cycle in the index block is {repr(value)[:40]}, '
+                                 'expected a whole number from 1')
+            elif key == 'lines':
+                places = [block_place(p, vocab['place_fields']) for p in value] \
+                    if isinstance(value, list) else []
+                if not places or None in places:
+                    shown = json.dumps(value)[:60]
+                    wrong.append(f'lines in the index block is {shown}, expected a list of '
+                                 "places, each with 'from' and 'to', or 'heading'")
+                    continue
+                value = sorted(map(same_place, places), key=str)
+            elif not isinstance(value, str):
+                wrong.append(f'{key} in the index block is not text')
+                continue
+            read[key] = (lens_name(value) if key == 'lens' else
+                         same_text(value) if key == 'claim' else value)
+        failures.extend(f'{name}: {w}' for w in wrong)
+        if name in entries:
+            failures.append(f'{name}: in the index block twice')
+        entries.setdefault(name, None if wrong else read)
+    return entries
+
+
+def table_entries(review, vocab):
+    """The index rows by ID, as block_entries() gives the block's."""
+    rows, _, _, heads, _ = table_parts(index_table(review))
+    entries = {}
+    for cells in rows:
+        if is_header(cells, heads) or len(cells) != 8 or unescape(cells[0]) == 'ID':
+            continue
+        # Read from the raw cell: unescape() would leave the backslash of `\*`.
+        raw = [cell.replace('\\|', '|') for cell in cells]
+        read = dict(zip(vocab['index_fields'], map(plain, raw)))
+        read['lens'] = lens_name(raw[1])
+        read['cycle'] = int(read['cycle']) if re.fullmatch('[0-9]{1,9}', read['cycle']) else None
+        places = read_places(re.sub(r'\\?[*`]', '', raw[3]))
+        read['lines'] = places and sorted(map(same_place, places), key=str)
+        read['claim'] = same_text(raw[6])
+        entries.setdefault(read['id'], read)
+    return entries
+
+
+def check_index_block(review, rows, vocab, failures):
+    """The block below the Findings Index says what the table says (issue #43).
+
+    Returns whether the review has a block. One made under a version before
+    0.6.0 needs none, but a block it has is held to the same rules.
+    """
+    blocks, fault = find_index_block(review)
+    if not blocks:
+        if asks_for_block(review):
+            failures.append(f'the Findings Index has no {INDEX_BLOCK} block: '
+                            + (fault or 'write one below the table'))
+        return False
+    if len(blocks) > 1:
+        failures.append(f'the review has {len(blocks)} {INDEX_BLOCK} blocks, expected one')
+        return True
+    entries = block_entries(review, blocks[0], vocab, failures)
+    if entries is None:
+        return True
+    table = table_entries(review, vocab)
+    failures.extend(f'{fid}: in the index table, not in the index block'
+                    for fid in table if fid not in entries)
+    for fid, entry in entries.items():
+        if fid not in table:
+            failures.append(f'{fid}: in the index block, not in the index table')
+            continue
+        for key, said in (entry or {}).items():
+            told = table[fid][key]
+            # None is a cell that already failed for what it holds, or in an
+            # older review one that got a note.
+            if told is None or told == said:
+                continue
+            if key == 'lines':
+                told, said = show_places(told), show_places(said)
+            elif key == 'claim':
+                told, said = near(told, said)
+            failures.append(f'{fid}: the index table and the index block disagree on '
+                            f'{key}: table {told!r}, block {said!r}')
+    return True
 
 
 def implementation():
@@ -1467,7 +1730,14 @@ def main():
     vocab = normative_vocabulary(args.prompt, failures)
     check_lenses(review, lenses, declared_scope(review, vocab), vocab, failures)
     rows = index_rows(review, vocab, failures)
-    notes = check_places(rows, artifacts, failures)
+    has_block = check_index_block(review, rows, vocab, failures)
+    exact = asks_for_block(review)
+    if has_block or exact:
+        # Older versions of PROMPT.md did not say that an ID is used once (#84).
+        ids = [row[0] for row in rows]
+        failures.extend(f'{fid}: in the index table twice'
+                        for fid in dict.fromkeys(ids) if ids.count(fid) > 1)
+    notes = check_places(rows, artifacts, exact, failures)
     check_index_completeness(review, rows, lenses, failures)
     check_scorecard(review, rows, args.prompt, vocab, failures)
     ran = check_structure(review, rows, vocab, failures) or []
@@ -1511,6 +1781,8 @@ def main():
     traces = '; '.join(ran)
     evidence = ('' if args.no_artifact else
                 'every Evidence quote verbatim at its citation; ')
+    block = ('no ID used twice; the index block below the table saying the same '
+             'as the table; ' if has_block else '')
     lines = ('no Line(s) cell empty; ' if args.no_artifact else
              'no Line(s) cell empty, and each line read from one inside an '
              'artifact it can mean, except where a NOTE names the cell; ')
@@ -1520,8 +1792,8 @@ def main():
           'with the declared scope; cognitive anchoring on nothing-found '
           'lenses; every finding in a lens table carried into the Findings '
           'Index and every index row raised by a lens; the CHECK table; index '
-          'IDs, lenses, verdicts, severities and Confidence legal; '
-          f'{lines}every '
+          'IDs, lenses, cycles, verdicts, severities and Confidence legal; '
+          f'{lines}{block}every '
           'mandated Scorecard row present once and no other; '
           'every derived count equal to the index; '
           f'{evidence}and these mandated sections: {traces}.')
@@ -1530,6 +1802,9 @@ def main():
               'Evidence citation or Line(s) cell resolves — the review carries no Evidence '
               'quotes, and no artifact was supplied, so nothing in this '
               'review was checked against what it reviewed.')
+    if not has_block:
+        print('skipped: the index block and whether an ID is used twice — the '
+              'review has no block, and its version of Diffract asked for none.')
     print('not checked: whether any finding is real, whether a severity is '
           'right, whether a lens was applied well, whether a heading cited in '
           'Line(s) exists, whether the cycle bound or '
