@@ -81,10 +81,15 @@ row passed with any text there. These rows fail now (#77):
 Any other cell that cannot be read as `file:line` or `file § heading` passes with
 a `NOTE:` that names the row and says it was not checked. That goes for
 `spec.md:84 and 90`, `spec.md:L84`, `spec.md ¶ 3` and a backward range, and also
-for `banana`. `PROMPT.md` never said how to list several places, and it allows a
-paragraph reference in no set form, so a script cannot tell a sound cell from a
-meaningless one. A file that is none of the supplied artifacts gets a `NOTE:`
-too. Whether a cited heading exists is not checked.
+for `banana`. `PROMPT.md` never said how to list several places in this column,
+and it allows a paragraph reference in no set form, so a script cannot tell a
+sound cell from a meaningless one. A file that is none of the supplied artifacts
+gets a `NOTE:` too.
+
+Nor did it say where a heading ends. So a cell with a `§` never fails: exactly one
+`file § heading` passes, and any other gets the `NOTE:`. A wrong line number that
+stands inside a heading, as in `spec.md § Summary, line 9000`, passes without one.
+Whether a cited heading exists is not checked.
 
 ## [0.5.2] — 2026-12-27
 

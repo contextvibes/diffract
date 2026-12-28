@@ -971,6 +971,9 @@ def index_rows(review, vocab, failures):
             failures.append(repeated_header('index', cells))
             continue
         rows.append([unescape(c) for c in cells])
+        # `*` alone is a mark that is shown, not an empty cell.
+        if len(cells) == 8 and not rows[-1][3]:
+            rows[-1][3] = cells[3]
     for row in rows:
         if len(row) != 8:
             failures.append(wrong_width('index', row, 8))
@@ -1358,21 +1361,25 @@ def check_places(rows, artifacts, failures):
     PROMPT.md gives two forms, `file:line` and `file § heading`. Up to 0.5.2 it
     does not say how to list several places or write a range, and PLAN also
     allows a paragraph reference in no set form. Nothing here can tell a sound
-    cell in a form of its own from a meaningless one, so each cell that
-    read_places() refuses passes with a note that it was not checked. Only an
-    empty one fails. Returns the notes (#77).
+    cell in a form of its own from a meaningless one, nor where a heading ends.
+    So a cell with a `§` is read only as one `file § heading`, and each cell that
+    is not read passes with a note that it was not checked. Only an empty one
+    fails for its form. Returns the notes (#77).
     """
     notes, absent = [], {}
     files = {os.path.basename(name) for name in artifacts}
     for row in rows:
         fid, cell = row[0], row[3]
         places = read_places(cell)
+        if '§' in cell and not (places and len(places) == 1 and len(places[0]) == 2
+                                and places[0][0]):
+            places = None
         if places is None:
             if not cell.strip():
                 failures.append(f'{fid}: Line(s) is empty, expected file:line or file § heading')
             else:
-                notes.append(f'{fid}: Line(s) is not a plain list of places, '
-                             f'so its lines were not checked: {cell[:40]!r}')
+                notes.append(f'{fid}: Line(s) could not be read as places, '
+                             f'so it was not checked: {cell[:40]!r}')
             continue
         if not artifacts:
             continue

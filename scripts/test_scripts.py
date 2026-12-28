@@ -13,6 +13,7 @@ Run from anywhere:  python3 scripts/test_scripts.py
 Exit code 0 = every fixture behaves as expected. Standard library only.
 """
 
+import itertools
 import os
 import re
 import shutil
@@ -1128,7 +1129,7 @@ class Fixtures(unittest.TestCase):
                                                 for x in ('--artifact', a)])
 
     def test_77_an_empty_cell_is_named(self):
-        for cell in ('', '  ', '``', '****'):
+        for cell in ('', '  '):
             with self.subTest(cell):
                 code, out = self.cell_77(cell)
                 self.assertEqual(code, 1, out)
@@ -1167,7 +1168,8 @@ class Fixtures(unittest.TestCase):
                 self.assertEqual(out.count('FAIL: '), 1, out)
                 self.assertIn(f'FAIL: SUB-2: Line(s) cites {cited}, outside ', out)
                 self.assertIn(f'{spec} (1-{lines})', out)
-        for cell in (f'{spec}:1-{lines}', f'{spec}:84, 90; {spec} § Summary', '84', f'`{spec}:84`'):
+        for cell in (f'{spec}:1-{lines}', f'{spec}:84, 90; {spec}:7', '84', f'`{spec}:84`',
+                     f'{spec} § Summary', f'{spec} § Summary, line 9000'):
             with self.subTest(cell):
                 code, out = self.cell_77(cell)
                 self.assertEqual(code, 0, out)
@@ -1186,12 +1188,55 @@ class Fixtures(unittest.TestCase):
                      # an older PROMPT.md gives no way to tell them apart.
                      f'{spec} §"Summary"', f'{spec} §4.b', f'{spec} ¶ 4.b', f'{spec} §🛡️ Shield',
                      f'{spec}, item 3.b', f'{spec}-84', f'{spec}, last line', f'{spec}:Foo()',
-                     f'{spec}, Summary', f'{spec}:', spec, 'see above', 'banana', '-'):
+                     f'{spec}, Summary', f'{spec}:', spec, 'see above', 'banana', '-', '*', '``',
+                     f'{spec} § Roadmap; 2026', f'{spec} § 1201; 1202', '§ Summary',
+                     f'{spec}:84; {spec} § Summary'):
             with self.subTest(cell):
                 code, out = self.cell_77(cell)
                 self.assertEqual(code, 0, out)
-                self.assertIn('NOTE: SUB-2: Line(s) is not a plain list of places, so its lines '
-                              f'were not checked: {cell[:40]!r}', out)
+                self.assertIn('NOTE: SUB-2: Line(s) could not be read as places, so it was '
+                              f'not checked: {cell[:40]!r}', out)
+
+    def test_77_a_cell_with_a_heading_never_fails(self):
+        # Every row of up to four parts with a `§` in it, whatever it says.
+        sys.path.insert(0, SCRIPTS)
+        try:
+            import check_review
+        finally:
+            sys.path.pop(0)
+        parts = ('§', ' § ', 'a.md', 'b.md', 'docs/a.md', 'c.md', 'Goals', '9000', ':9000', ' 7-3', '; ', ', ',
+                 ' (', ')', ' ')
+        cells = {''.join(p) for n in range(1, 5) for p in itertools.product(parts, repeat=n)}
+        cells = sorted(cell.strip() for cell in cells if '§' in cell)
+        self.assertGreater(len(cells), 20000)
+        one = {'a.md': (['docs', 'a.md'], ['x'] * 5), 'cycle-2/a.md': (['Goals§a.md'], ['x'] * 5)}
+        for artifacts in (one, {**one, 'b.md': (['b.md'], ['x'] * 5)}):
+            rows, failures = [[str(n), 'Subtract', '1', cell] for n, cell in enumerate(cells)], []
+            notes = check_review.check_places(rows, artifacts, failures)
+            self.assertEqual(failures, [])
+            # A cell that no note names is one ` § ` heading of a supplied file.
+            noted = set()
+            for note in notes:
+                noted.update([note.split(':')[0]] if ': Line(s) could' in note
+                             else note.rsplit(': ', 1)[1].split(', '))
+            passed = [cell for n, cell in enumerate(cells) if str(n) not in noted]
+            self.assertGreater(len(passed), 100)
+            for cell in passed:
+                self.assertRegex(cell, r'^(docs/)?[ab]\.md § *[^ ]')
+
+    def test_77_headings_through_the_whole_script(self):
+        spec, other = 'semver-2.0.0-seeded.md', self.write('other.md', 'one line')
+        text = read(SEEDED).replace('| semver-2.0.0-seeded.md:', '| artifacts/semver-2.0.0-seeded.md:')
+        cite = self.CITE_77.replace('semver', 'artifacts/semver')
+        self.assertIn(cite, text)
+        for cell, note in ((f'§ Summary ({spec})', 1), (f'§ Summary of {spec}', 1), (f'§ Summary, {spec}', 1),
+                           ('§ Summary', 1), ('docs/§1.md:9000', 1), (f'{spec} § Roadmap; 2026', 1), (f'{spec} § Goals; {spec}:9000', 1),
+                           (f'{spec} § Summary', 0), ('other.md § Summary', 0)):
+            with self.subTest(cell):
+                review = self.write('heading.md', text.replace(cite, f'| SUB-2 | Subtract | 1 | {cell} |'))
+                code, out = run('check_review.py', review, '--artifact', SEEDED_ARTIFACT, '--artifact', other)
+                self.assertEqual(code, 0, out)
+                self.assertEqual(out.count('NOTE: '), note, out)
 
     def test_77_a_dated_artifact_is_read(self):
         dated = os.path.join(self.tmp.name, '2026-10-05-plan.md')
@@ -1212,6 +1257,13 @@ class Fixtures(unittest.TestCase):
         self.assertEqual(out.count('NOTE: '), 1, out)
         self.assertIn('NOTE: Line(s) cites elsewhere.md, not among the supplied artifacts, '
                       'so it was not checked: SUB-2, NAM-1', out)
+
+    def test_77_a_line_after_an_absent_file_is_still_read(self):
+        code, out = self.cell_77('elsewhere.md:1; semver-2.0.0-seeded.md:9000')
+        self.assertEqual(code, 1, out)
+        self.assertIn('FAIL: SUB-2: Line(s) cites 9000, outside ', out)
+        # A run that fails still shows its notes.
+        self.assertIn('NOTE: Line(s) cites elsewhere.md, not among the supplied artifacts', out)
 
     def test_77_with_more_than_one_artifact(self):
         short = os.path.join(self.tmp.name, 'cycle-2', 'semver-2.0.0-seeded.md')
@@ -1234,10 +1286,14 @@ class Fixtures(unittest.TestCase):
                 (other, ':84, 85', "names no file, and more than one was supplied: ':84, 85'")):
             with self.subTest(cell, second=second):
                 review = self.write('several.md', text.replace(cite, f'| SUB-2 | Subtract | 1 | {cell} |'))
-                code, out = run('check_review.py', review, '--artifact', SEEDED_ARTIFACT, '--artifact', second)
-                self.assertEqual(code, 1 if want else 0, out)
-                self.assertIn(f'FAIL: SUB-2: Line(s) {want}' if want else 'all checks pass', out)
-                self.assertEqual(out.count('FAIL: '), 1 if want else 0, out)
+                # The longer copy may stand first or last.
+                for first, last in ((SEEDED_ARTIFACT, second), (second, SEEDED_ARTIFACT)):
+                    code, out = run('check_review.py', review, '--artifact', first, '--artifact', last)
+                    self.assertEqual(code, 1 if want else 0, out)
+                    self.assertIn(f'FAIL: SUB-2: Line(s) {want}' if want else 'all checks pass', out)
+                    self.assertEqual(out.count('FAIL: '), 1 if want else 0, out)
+                    if cell == 'semver-2.0.0-seeded.md:9000':
+                        self.assertRegex(out, r'outside .*seeded\.md \(1-\d+\) and .*seeded\.md \(1-\d+\)')
 
     # -- issue #47: no failure state survives between calls ----------------
 
