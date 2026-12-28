@@ -24,7 +24,8 @@ The first calibration run on 0.6.0 is published as
 
 - `check_review.py` finds a cited heading that is underlined with `===` or `---`.
   It knew only headings marked `#`, so a review that cited such a heading as
-  `path § Heading` failed with "has no heading" (#93).
+  `path § Heading` failed with "has no heading" (#93). A cited section now also ends
+  at such a heading: a quote from below it needs its own heading, or its lines.
 
 ## [0.6.0] — 2026-12-28
 
