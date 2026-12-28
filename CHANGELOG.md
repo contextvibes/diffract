@@ -20,6 +20,14 @@ The first calibration run on 0.6.0 is published as
 [RQ6](docs/research/rq6-calibration-run-0.6.0.md), with its raw reviews in
 `calibration/runs/`. That changes nothing in `PROMPT.md` or the scripts.
 
+### Changed
+
+- Two sentences on contradictions and on claims with two defects are now in the rule
+  for when two claims are the same, in `docs/calibration.md` (#22).
+- `docs/calibration.md` says who may grade a calibration run: a person who did not
+  write the instrument and is no reviewer in the test, or a model from a vendor that
+  has no reviewer in it. The grader works blind (#26).
+
 ### Fixed
 
 - `check_review.py` finds a cited heading that is underlined with `===` or `---`.
