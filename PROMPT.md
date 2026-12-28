@@ -1,6 +1,6 @@
 # Diffract — Review Prompt
 
-> **Version: 0.6.0** · [Changelog](CHANGELOG.md)
+> **Version: 0.7.0** · [Changelog](CHANGELOG.md)
 >
 > This file carries every instruction needed to execute a full Diffract
 > review. The evidence behind its rules lives in the repository — see the

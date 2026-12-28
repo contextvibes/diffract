@@ -14,34 +14,59 @@ never cut as a release; v0.2.0 is the first tagged version.
 A pushed `vX.Y.Z` tag publishes the GitHub Release from that version's entry
 here, by `scripts/release_notes.py` in `.github/workflows/release.yml`.
 
-## [Unreleased]
+## [0.7.0] — 2026-12-28
 
-The first calibration run on 0.6.0 is published as
-[RQ6](docs/research/rq6-calibration-run-0.6.0.md), with its raw reviews in
-`calibration/runs/`. That changes nothing in `PROMPT.md` or the scripts.
+**A review no longer answers, for every lens, "If I deliberately introduced a bug in
+this lens's domain, would my process have caught it?"** No benefit of the question has
+been shown, and a full review had to answer it eleven times. In RQ3 it passed four
+reviews that missed a known error. In RQ6 three reviews without it found nearly the
+same as three with it. That was one model on one short document, in a test that was
+too easy to rule out a small loss (#43).
+
+What a reviewer does differently: leave the question out. The check of form under
+*Scope and Nothing-Found Verification* stays: every lens has its section, and every
+lens without findings has its anchoring line. The block of JSON below the Findings
+Index stays too. This change to `PROMPT.md` fails no review made under an older
+version, and a review that answers the question passes too.
+
+**A review that passed can now fail in two cases, whatever version it names.** Both
+come from headings that are underlined with `===` or `---`, which now count (#93):
+
+- a cited section also ends at such a heading, so a quote from below it needs that
+  heading in its citation, or its lines;
+- where two headings have the same name, the first one counts, and that can now be the
+  underlined one. Cite the lines instead.
+
+**Use the scripts and `PROMPT.md` from the same release.**
 
 ### Changed
 
-- **A review no longer answers, for every lens, "If I deliberately introduced a bug in
-  this lens's domain, would my process have caught it?"** `PROMPT.md` drops the
-  question and what explained it. In RQ3 it passed four reviews that missed a known
-  error, and in RQ6 three reviews without it found nearly the same as three with it.
-  That test was too easy to rule out a small loss. The prompt tested there still had
-  three phrases that referred to the question; those are gone too. The check of form
-  stays, under the same heading, so an older review still passes `check_review.py`.
-  A review that does answer it passes too (#43).
-- Two sentences on contradictions and on claims with two defects are now in the rule
-  for when two claims are the same, in `docs/calibration.md` (#22).
+- `PROMPT.md` drops the per-lens question and what explained it. RQ6 tested that
+  shorter prompt, except for three phrases that still referred to the question and are
+  gone now too (#43).
+- The rule for when two claims are the same, in `docs/calibration.md`, now covers
+  contradictions between two places and claims with two defects (#22).
 - `docs/calibration.md` says who may grade a calibration run: a person who did not
   write the instrument and is no reviewer in the test, or a model from a vendor that
   has no reviewer in it. The grader works blind (#26).
 
+### Added
+
+- The first calibration run on 0.6.0, as
+  [RQ6](docs/research/rq6-calibration-run-0.6.0.md), with its raw reviews in
+  `calibration/runs/`. By the rule in `docs/calibration.md`, Claude Opus 5.6 and Claude
+  Sonnet 5.6 are not a calibrated pair: a blind judge ruled three claims false that
+  they kept making. Every run found at least nine of the ten planted defects, in one
+  short document that proved too easy.
+- `examples/web-service.md` moves to 0.7.0. The two reviews of the Semantic Versioning
+  text stay at 0.3.0: each is pinned to its artifact by hash, and editing one would end
+  its use as evidence.
+
 ### Fixed
 
-- `check_review.py` finds a cited heading that is underlined with `===` or `---`.
-  It knew only headings marked `#`, so a review that cited such a heading as
-  `path § Heading` failed with "has no heading" (#93). A cited section now also ends
-  at such a heading: a quote from below it needs its own heading, or its lines.
+- `check_review.py` finds a cited heading that is underlined with `===` or `---`. It
+  knew only headings marked `#`, so a review that cited such a heading as
+  `path § Heading` failed with "has no heading" (#93).
 
 ## [0.6.0] — 2026-12-28
 
