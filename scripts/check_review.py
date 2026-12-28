@@ -1740,7 +1740,11 @@ def main():
         # enough of the path, and a citation too short to is a failure of
         # that citation rather than of the run (issue #49).
         name = os.path.normpath(path)
-        artifacts[name] = (path_parts(os.path.abspath(path)), data.decode().split('\n'))
+        text = data.decode()
+        if '\n' not in text:
+            # Old Mac files end a line with a bare carriage return.
+            text = text.replace('\r', '\n')
+        artifacts[name] = (path_parts(os.path.abspath(path)), text.split('\n'))
         print(f'artifact {name} sha256 {hashlib.sha256(data).hexdigest()}')
 
     # What this run enforced, and where it got it: a pass is only meaningful

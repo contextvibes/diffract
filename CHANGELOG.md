@@ -46,7 +46,8 @@ when both can be read:
   A cell that names other places, or reads `banana`, gets that note too. PLAN no
   longer offers paragraph references, which no script can read. A finding about
   something that is missing cites where it belongs, or line 1. The newline that
-  ends a file no longer counts as a line of its own;
+  ends a file no longer counts as a line of its own, and a file that ends its
+  lines with bare carriage returns no longer counts as one line;
 - an ID is used once in a review. `check_review.py` passed two findings under one
   ID, and nothing could then tell which of them a quote belonged to (#84). This
   too holds from 0.6.0, or for an older review that has a block;

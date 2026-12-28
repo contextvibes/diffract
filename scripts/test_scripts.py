@@ -1662,6 +1662,28 @@ class Fixtures(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn('NOTE: SUB-1: compare Line(s) with the index block', out)
 
+    def test_a_file_that_ends_its_lines_with_carriage_returns(self):
+        seeded = read(SEEDED_ARTIFACT)
+        folder = tempfile.mkdtemp(dir=self.tmp.name)
+        for ends, name in (('\r', 'mac'), ('\r\n', 'windows')):
+            path = os.path.join(folder, name, 'calibration', 'artifacts', os.path.basename(SEEDED_ARTIFACT))
+            os.makedirs(os.path.dirname(path))
+            with open(path, 'w', newline='') as handle:
+                handle.write(seeded.replace('\n', ends))
+            with self.subTest(name):
+                # Older and new, by line: the cells and the quotes.
+                for review in (SEEDED, self.new_review()):
+                    code, out = self.check(review, path)
+                    self.assertEqual((code, out.count('NOTE: ')), (0, 0), out)
+                last = len(seeded.rstrip('\n').split('\n'))
+                text = read(self.new_review())
+                at = text.index('```json diffract-index')
+                changed = re.sub(r'"to": \d+', f'"to": {last + 1}', text[at:], count=1)
+                self.assertNotEqual(changed, text[at:])
+                code, out = self.check(self.write('past.md', text[:at] + changed), path)
+                self.assertEqual(code, 1, out)
+                self.assertIn(f'(1-{last})', out)
+
     # -- render_scorecard.py --index-block -----------------------------------
 
     def with_block(self, text, *options):
