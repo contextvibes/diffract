@@ -95,8 +95,7 @@ adjudicating the ledger, and deciding which planted defects a review found. A
 grader in any of them is one of these:
 
 - a person who did not write the instrument and is not a reviewer in the test; or
-- a model from a vendor that has no reviewer in the test and whose models did not
-  help to write the instrument.
+- a model from a vendor that has no reviewer in the test.
 
 The grader works **blind**: it sees the claims and the frozen artifact, and for the
 planted defects also what was changed and why that is wrong. It never sees
@@ -109,6 +108,10 @@ there can decide a close call: RQ6 has one.
 A run graded this way is not author-graded (issue #26). Where the author decided
 something as well, the report says so and puts the blind result next to it. The
 studies before RQ6 were not graded this way and keep their notes.
+
+A model's vendor may have had a part in the instrument: Google's models helped to
+develop its first versions, and Claude models help to write it now. That does not bar
+a grader, but the report names it.
 
 Results from before 0.5.0 — RQ3's and RQ5's clusters, stability counts,
 tiers and pairing results — were produced under no written rule. They are

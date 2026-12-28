@@ -207,6 +207,9 @@ is stable without it occurs in at least one run with it.
   only ten of those match a planted defect.
 - **Shared blind spots.** Two Claude models can miss the same thing, which makes
   their agreement look better than it is.
+- **One analyst's vendor had a part in Diffract.** Google's models helped to develop
+  its first versions, and Gemini 4 Neon is Google's. It grouped the claims blind, and
+  the other analyst, from a vendor without such a part, agrees on 94% of the pairs.
 - **One judge, one grouping.** The judge ruled on the first analyst's groups only.
 - **Easy controls.** The seven false claims are plain mistakes about facts or sums,
   written by the Claude model that helped set up the run. They show that the judge

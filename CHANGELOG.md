@@ -26,8 +26,7 @@ The first calibration run on 0.6.0 is published as
   for when two claims are the same, in `docs/calibration.md` (#22).
 - `docs/calibration.md` says who may grade a calibration run: a person who did not
   write the instrument and is no reviewer in the test, or a model from a vendor that
-  had no part in either.
-  The grader works blind (#26).
+  has no reviewer in it. The grader works blind (#26).
 
 ### Fixed
 
