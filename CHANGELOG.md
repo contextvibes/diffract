@@ -25,7 +25,8 @@ The first calibration run on 0.6.0 is published as
 - Two sentences on contradictions and on claims with two defects are now in the rule
   for when two claims are the same, in `docs/calibration.md` (#22).
 - `docs/calibration.md` says who may grade a calibration run: a person who did not
-  write the instrument, or a model from a vendor that has no reviewer in the test.
+  write the instrument and is no reviewer in the test, or a model from a vendor that
+  had no part in either.
   The grader works blind (#26).
 
 ### Fixed

@@ -94,10 +94,12 @@ Three steps of a calibration rest on judgment: clustering the claims,
 adjudicating the ledger, and deciding which planted defects a review found. A
 grader in any of them is one of these:
 
-- a person who did not write the instrument; or
-- a model from a vendor that has no reviewer in the test.
+- a person who did not write the instrument and is not a reviewer in the test; or
+- a model from a vendor that has no reviewer in the test and whose models did not
+  help to write the instrument.
 
-The grader works **blind**: it sees the claims and the frozen artifact, and never
+The grader works **blind**: it sees the claims and the frozen artifact, and for the
+planted defects also what was changed and why that is wrong. It never sees
 who made a claim, how often it occurred, or what anyone else decided. Two graders
 cluster separately, and two decide on the planted defects. Where they differ, the
 report shows both results. The instructions they got are published with their
