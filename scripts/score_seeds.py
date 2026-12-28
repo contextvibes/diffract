@@ -67,7 +67,7 @@ def findings(path):
             # would it be if part of the cell could not be read (#78).
             why = ('has no :<line> in its Line(s) cell, so no seed can be matched to it'
                    if not re.search(r':\d', c[3]) else
-                   'has more than lines and ranges in its Line(s) cell, so a seed could be missed')
+                   'has a Line(s) cell that is not only lines and ranges, so a seed could be missed')
             wrong.append(f'index row {c[0][:40]!r} {why}: {c[3][:40]!r}')
             continue
         out.append((c[0], c[1], [place[1:] for place in places], c[4], c[5], c[6]))

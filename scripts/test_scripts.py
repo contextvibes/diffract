@@ -1058,16 +1058,24 @@ class Fixtures(unittest.TestCase):
                 self.assertEqual(code, 0, out)
                 self.assertEqual(re.sub(r' cites .*', '', out), re.sub(r' cites .*', '', want[1]))
 
+    def test_78_a_candidate_lists_every_place(self):
+        cite = '| SUB-2 | Subtract | 1 | semver-2.0.0-seeded.md:84-85 |'
+        text = read(SEEDED)
+        self.assertIn(cite, text)
+        review = self.write('listed.md', text.replace(cite, cite[:-2] + ', 9 |', 1))
+        self.assertIn('CANDIDATE SUB-2 (Subtract, Minor, Skip:Cobra) cites 84-85, 9-9', self.seeds(review)[1])
+
     def test_78_a_cell_read_only_in_part_is_named(self):
         cite = '| SUB-2 | Subtract | 1 | semver-2.0.0-seeded.md:84-85 |'
         text = read(SEEDED)
         self.assertIn(cite, text)
-        for cell in ('a.md:84 and 90', 'a.md:84 and a.md:90', 'a.md:84; a.md § Goals', 'a.md:90-84'):
+        for cell in ('a.md:84 and 90', 'a.md:84 and a.md:90', 'a.md:12, 84 and b.md:3',
+                     'a.md:84; a.md § Goals', 'a.md:90-84'):
             with self.subTest(cell):
                 review = self.write('part.md', text.replace(cite, f'| SUB-2 | Subtract | 1 | {cell} |', 1))
                 code, out = self.seeds(review)
                 self.assertEqual(code, 1, out)
-                self.assertIn("index row 'SUB-2' has more than lines and ranges in its Line(s) cell, "
+                self.assertIn("index row 'SUB-2' has a Line(s) cell that is not only lines and ranges, "
                               f'so a seed could be missed: {cell!r}', out)
 
     def test_78_what_a_cell_may_hold(self):
@@ -1090,7 +1098,12 @@ class Fixtures(unittest.TestCase):
                 ('a.md:12, my b.md § A § B; 7', [('a.md', 12, 12), ('my b.md', 'A § B'), ('my b.md', 7, 7)]),
                 ('', None), ('banana', None), ('a.md', None), ('a.md:', None), ('a.md:9-3', None),
                 ('a.md:0', None), ('a.md:84 and 90', None), ('a.md:84 and b.md:90', None),
-                ('a.md:84 § Goals', None), ('L84, a.md:90', None), ('a.md:12, banana', None), ('a.md:12:5', None)):
+                ('a.md:84 § Goals', None), ('L84, a.md:90', None), ('a.md:12, banana', None),
+                ('84 and a.md:90', None), ('84-90 to a.md:3', None), ('1 intro.md:12', None),
+                ('./1 intro.md:12', [('./1 intro.md', 12, 12)]), ('2024-01 notes.md:12', None),
+                ('2024-01-02 notes.md:12', [('2024-01-02 notes.md', 12, 12)]),
+                ('a.md § A;B', [('a.md', 'A;B')]), ('a.md :12', None), ('a.md::12', None),
+                (', a.md:12', None), ('a.md:' + '1' * 5000, None), ('a.md:12:5', None)):
             with self.subTest(cell):
                 self.assertEqual(check_review.read_places(cell), places)
         for one in ('a.md:12', 'my docs/a.md:12-14', 'a.md § Step 3:12', 'C:\\a b\\c.py:7–9'):

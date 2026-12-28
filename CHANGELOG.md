@@ -50,11 +50,21 @@ the first line or range of a `Line(s)` cell, so a finding that names the seeded
 line second did not count, and the score could be too low. It now matches each
 place in cells such as `spec.md:12-14, 40` and `spec.md:12; spec.md:84` (#78).
 
-A row that it can read only in part is now named, and the review is not scored:
-`spec.md:84 and 90`, a backward range, or a heading beside a line, which no seed
-can be matched to. 0.5.2 scored such a row on its first number. A number at the
-end of a heading, as in `spec.md § Step 3:12`, no longer counts as a line.
-`check_review.py` still does not read this column.
+A cell with anything else in it is now named, and the review is not scored,
+because a place could be lost unseen. 0.5.2 scored these rows:
+
+- text around the places, as in `spec.md:84 and 90`, and any mark but a comma or
+  a semicolon between them. 0.5.2 used the first number after a colon;
+- a backward range or a line 0. No seed can be matched to the first;
+- a heading beside a line, or one that ends like a line: `spec.md § Step 3:12`
+  is a heading, not line 12, and no seed can be matched to a heading;
+- a file with no line before the next place, as in `a.md, b.md:84`;
+- a file whose name holds `, `, `; ` or a colon and a digit, or begins with a
+  number and a space. Cite `1 intro.md` as `./1 intro.md`.
+
+A line without a colon, such as `84-85`, was refused and is now read. One form
+can still lose a line: in `line 84 and b.md:3`, all before the colon could be a
+file's name. `check_review.py` still does not read this column.
 
 ## [0.5.2] — 2026-12-27
 
