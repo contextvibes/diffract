@@ -1178,12 +1178,13 @@ def read_place(text):
     return m and (m[1], int(m[2]), int(m[3] or m[2]))
 
 
-# A file in a `Line(s)` cell holds no ` § `, no `:<digit>` and no `, ` or `; `,
-# and does not begin with a number and a space. Without that, both
-# `a.md:84 and a.md:90` and `84 and a.md:90` are line 90 of a file with an odd
-# name, and line 84 is lost without a word. A file that is really called
-# `1 intro.md` can be cited as `./1 intro.md`.
-CELL_FILE = r'(?P<file>(?!\d+(?:[-–]\d+)?\s)[^\s§:,;](?:(?! § |:\d|[,;]\s).)*?(?<![\s:]))'
+# A file in a `Line(s)` cell holds no comma, no semicolon, no ` § ` and no
+# `:<digit>`. It does not begin with a number and a space or colon, and does not
+# end in a slash. Without that, `a.md:12,84,b.md:3`, `a.md:84 and a.md:90` and
+# `84 and a.md:90` each give the last line of a file with an odd name, and line
+# 84 is lost without a word. A file that is really called `1 intro.md` can be
+# cited as `./1 intro.md`.
+CELL_FILE = r'(?P<file>(?!\d+(?:[-–]\d+)?[\s:])[^\s§:,;](?:(?! § |:\d)[^,;])*?(?<![\s:/\\]))'
 CELL_LINES = re.compile(r'(?:' + CELL_FILE + r'?:)?(?P<a>\d{1,9})(?:[-–](?P<b>\d{1,9}))?\s*(?:[,;]\s*|$)')
 CELL_HEADING = re.compile(r'(?:' + CELL_FILE + r' )?§ \s*(?P<heading>\S(?:.*?\S)??)\s*(?:;\s+|$)')
 

@@ -1050,7 +1050,8 @@ class Fixtures(unittest.TestCase):
         self.assertIn('seeds with at least one finding on the line: 4/4', want[1])
         spec = r'(\| 1 \| )(semver-2\.0\.0-seeded\.md):([\d-]+) \|'
         for shape in (r'\1\2:1, :\3 |', r'\1\2:1, \3 |', r'\1\2:1; \2:\3 |', r'\1\2:1-2,\3, 3 |',
-                      r'\1`\2:1`, `\2:\3` |', r'\1\2:\3, 1 |', r'\1my docs/\2:1, \3 |'):
+                      r'\1`\2:1`, `\2:\3` |', r'\1\2:1,\3,b.md:3 |', r'\1\2:1;\3;b.md:3 |',
+                      r'\1\2:1, \3,b.md:3 |', r'\1\2:\3, 1 |', r'\1my docs/\2:1, \3 |'):
             with self.subTest(shape):
                 changed, count = re.subn(spec, shape, text)
                 self.assertEqual(count, 24)
@@ -1098,7 +1099,12 @@ class Fixtures(unittest.TestCase):
                 ('a.md:12, my b.md § A § B; 7', [('a.md', 12, 12), ('my b.md', 'A § B'), ('my b.md', 7, 7)]),
                 ('', None), ('banana', None), ('a.md', None), ('a.md:', None), ('a.md:9-3', None),
                 ('a.md:0', None), ('a.md:84 and 90', None), ('a.md:84 and b.md:90', None),
-                ('a.md:84 § Goals', None), ('L84, a.md:90', None), ('a.md:12, banana', None),
+                ('a.md:84 § Goals', None), ('L84, a.md:90', None), ('a.md:12,L84,b.md:3', None), ('a.md:12, 84: b.md:3', None),
+                ('84/:90', None), ('a, b.md:3', None), ('a,b.md:3', None),
+                ('a.md:12,84,b.md:3', [('a.md', 12, 12), ('a.md', 84, 84), ('b.md', 3, 3)]),
+                ('a.md:12-14,40;b.md:4', [('a.md', 12, 14), ('a.md', 40, 40), ('b.md', 4, 4)]),
+                ('12,b.md:3', [(None, 12, 12), ('b.md', 3, 3)]), ('a.md:1-' + '1' * 5000, None),
+                ('a.md §   Goals', [('a.md', 'Goals')]), ('a.md:12, banana', None),
                 ('84 and a.md:90', None), ('84-90 to a.md:3', None), ('1 intro.md:12', None),
                 ('./1 intro.md:12', [('./1 intro.md', 12, 12)]), ('2024-01 notes.md:12', None),
                 ('2024-01-02 notes.md:12', [('2024-01-02 notes.md', 12, 12)]),

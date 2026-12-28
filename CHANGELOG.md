@@ -59,12 +59,15 @@ because a place could be lost unseen. 0.5.2 scored these rows:
 - a heading beside a line, or one that ends like a line: `spec.md § Step 3:12`
   is a heading, not line 12, and no seed can be matched to a heading;
 - a file with no line before the next place, as in `a.md, b.md:84`;
-- a file whose name holds `, `, `; ` or a colon and a digit, or begins with a
-  number and a space. Cite `1 intro.md` as `./1 intro.md`.
+- a file whose name holds a comma, a semicolon or a colon and a digit, or begins
+  with a number and a space. Cite `1 intro.md` as `./1 intro.md`;
+- a slip in the marks: `a.md :84`, `a.md::84`, `a.md:84,,90` or `,a.md:84`, and a
+  line number of ten digits or more.
 
-A line without a colon, such as `84-85`, was refused and is now read. One form
-can still lose a line: in `line 84 and b.md:3`, all before the colon could be a
-file's name. `check_review.py` still does not read this column.
+A line without a colon, such as `84-85`, was refused and is now read. A number
+that could be part of the next file's name can still be lost, as in
+`line 84 and b.md:3`, `(84) b.md:3` or `84/b.md:3`. `check_review.py` still does
+not read this column.
 
 ## [0.5.2] — 2026-12-27
 
