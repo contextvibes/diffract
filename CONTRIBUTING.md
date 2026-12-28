@@ -63,9 +63,7 @@ confirm:
 - [ ] Every Low-Confidence finding carries a competing-hypotheses block
       before its verdict (rival explanations + the evidence that
       discriminates), per PROMPT.md's CHECK
-- [ ] CHECK includes Scope and Nothing-Found Verification, with a
-      seeded-bug example for every lens in scope that differs from any
-      DO-time anchoring; LEARN includes
+- [ ] CHECK includes Scope and Nothing-Found Verification; LEARN includes
       fix application + verification, Scorecard (with "Reviewer",
       "Artifact", "Instrument", "Governors", "Entry checks",
       "Major findings raised", "Lenses run",

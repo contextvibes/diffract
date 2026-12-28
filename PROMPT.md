@@ -403,10 +403,10 @@ checked by anyone but the reviewer who claims to have run it.
 
 #### Scope and Nothing-Found Verification
 
-**First, check the form.** Confirm a section is present for every lens in
+**Check the form.** Confirm a section is present for every lens in
 the run's declared scope (all ten, unless narrowed under Rule 6) **and for
-W5H1** — a lens you never ran reports nothing, and every check below is
-scoped to lenses that reported. W5H1 is mandatory and carries the same
+W5H1** — a lens you never ran reports nothing, and the check of anchoring
+below reads only sections that exist. W5H1 is mandatory and carries the same
 anchoring duty as a lens, so it is verified like one: it is not a lens, but
 it is not exempt either. Before this was stated, a run could skip W5H1
 entirely and pass every self-check the instrument mandates. (Count
@@ -414,35 +414,12 @@ consistency against the Findings Index is checked in LEARN, where the
 index exists.) Then, for every lens that reported no findings,
 confirm its section actually contains an *"A finding would look like:"* line.
 A lens missing that line did not produce Output B — mark it failed and re-run
-the lens. Do not verify a lens whose anchoring is absent: there is nothing to
-verify, and attesting that you would have caught a bug is exactly the claim
-the anchoring exists to support. In RQ5
+the lens. In RQ5
 (`docs/research/rq5-reviewer-tiering.md`, measured against the v0.2.1
 instrument) one reviewer omitted anchoring on
 every nothing-found lens in all three of its runs and this step passed all
 three; a run by a different reviewer silently reviewed nine of the ten
 lenses, and nothing detected that either.
-
-Then ask for **every lens in the run's scope, and for W5H1**, whether or not
-it reported findings: *"If I deliberately introduced a bug in this lens's domain, would
-my process have caught it?"* A lens that found one defect has not thereby
-proved it would find a different one. State a concrete example for each
-lens — a single example does not test ten domains, and the example must
-name a defect *different* from that lens's DO-time anchoring: restating the
-anchoring sentence satisfies the form and tests nothing. If the answer is
-no for any lens, the process failed, not the code: re-run that lens. One
-sentence per lens is the intended cost. This step has not been measured to
-catch defects (see the RQ3 result below); it is retained because writing
-the example forces a second pass over the lens, not because a ✓ is
-evidence.
-
-This is a self-check, not a seeded test — it can only surface a gap you are
-already able to see. In RQ3
-(`docs/research/rq3-calibration-reproducibility.md`, measured against the
-v0.2.0 instrument), four reviews passed
-this step while missing a
-verified factual error, and two affirmed the error in the course of passing.
-Treat a ✓ as a prompt to look at that lens again, not as evidence it is clean.
 
 **Stockholm & Hammer Audit:** Ask yourself: *"Did I let any issues pass
 because I empathized with the author's explanation (Stockholm)? Did I

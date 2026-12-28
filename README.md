@@ -455,7 +455,7 @@ No single component of Diffract is original. The value is in the combination.
 | Clean Architecture | Robert C. Martin |
 | CRM / Challenge-Response | Aviation industry |
 | Dual-reading / Calibration | Radiology |
-| Blind seeding (adapted as a reviewer self-check, not implemented as seeding) | UXO clearance, Radiology, Legal e-discovery |
+| Blind seeding (a reviewer self-check until 0.7.0; defects are planted only in `calibration/`) | UXO clearance, Radiology, Legal e-discovery |
 | "First, do no harm" | Hippocratic tradition |
 | Advice that a session does not review its own artifact (`SKILL.md`) | Aviation, Required Inspection Items ([mechanism 7](docs/anti-dishonesty.md#7-finderdecider-separation)) |
 | Agent skill format | Anthropic; an open standard at [agentskills.io](https://agentskills.io) |

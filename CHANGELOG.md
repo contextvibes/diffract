@@ -22,6 +22,14 @@ The first calibration run on 0.6.0 is published as
 
 ### Changed
 
+- **A review no longer answers, for every lens, "If I deliberately introduced a bug in
+  this lens's domain, would my process have caught it?"** `PROMPT.md` drops the
+  question and what explained it. In RQ3 it passed four reviews that missed a known
+  error, and in RQ6 three reviews without it found nearly the same as three with it.
+  That test was too easy to rule out a small loss. The prompt tested there still had
+  three phrases that referred to the question; those are gone too. The check of form
+  stays, under the same heading, so an older review still passes `check_review.py`.
+  A review that does answer it passes too (#43).
 - Two sentences on contradictions and on claims with two defects are now in the rule
   for when two claims are the same, in `docs/calibration.md` (#22).
 - `docs/calibration.md` says who may grade a calibration run: a person who did not
