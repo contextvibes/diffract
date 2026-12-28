@@ -6,7 +6,7 @@ missing or misordered lens sections, nothing-found lenses without cognitive
 anchoring, a missing CHECK table or competing-hypotheses block, missing
 mandated sections, illegal verdict or severity values, Scorecard rows that
 are absent, repeated, not in the template or in disagreement with the
-Findings Index, index rows that cite no place or a line outside the artifact,
+Findings Index, index rows with an empty `Line(s)` cell or a line outside the artifact,
 and Evidence quotes that do not appear verbatim at the place they cite.
 
 This checks form, never judgment. It cannot tell you whether a finding is
@@ -1352,20 +1352,15 @@ def check_evidence(review, rows, artifacts, require, failures):
     return verified, blocks, [f'{fid} {why}' for fid, why in unread]
 
 
-# What a `Line(s)` cell that read_places() refuses can still hold a place by: a
-# number, or a section or paragraph, once names that look like a file's are gone.
-FILE_NAME = re.compile(r'[^\s:#,;()]*\.[^\W\d][\w-]*')
-LOOSE_PLACE = re.compile(r'\d|[§¶]\s*\w|\b(?:paragraph|para|section|sect?)s?\b', re.I)
-
-
 def check_places(rows, artifacts, failures):
-    """Every `Line(s)` cell cites a place, and no line outside its artifact.
+    """No `Line(s)` cell is empty, and none cites a line outside its artifact.
 
     PROMPT.md gives two forms, `file:line` and `file § heading`. Up to 0.5.2 it
     does not say how to list several places or write a range, and PLAN also
-    allows a paragraph reference. So a cell in any other form, such as
-    `a.md:84 and 90` or `a.md ¶ 3`, passes with a note that it was not checked.
-    Only one in which nothing can be a place fails. Returns the notes (#77).
+    allows a paragraph reference in no set form. Nothing here can tell a sound
+    cell in a form of its own from a meaningless one, so each cell that
+    read_places() refuses passes with a note that it was not checked. Only an
+    empty one fails. Returns the notes (#77).
     """
     notes, absent = [], {}
     files = {os.path.basename(name) for name in artifacts}
@@ -1373,9 +1368,8 @@ def check_places(rows, artifacts, failures):
         fid, cell = row[0], row[3]
         places = read_places(cell)
         if places is None:
-            if not LOOSE_PLACE.search(FILE_NAME.sub('', cell)):
-                failures.append(f'{fid}: Line(s) holds no file:line and no '
-                                f'file § heading: {cell[:40]!r}')
+            if not cell.strip():
+                failures.append(f'{fid}: Line(s) is empty, expected file:line or file § heading')
             else:
                 notes.append(f'{fid}: Line(s) is not a plain list of places, '
                              f'so its lines were not checked: {cell[:40]!r}')
@@ -1517,9 +1511,9 @@ def main():
     traces = '; '.join(ran)
     evidence = ('' if args.no_artifact else
                 'every Evidence quote verbatim at its citation; ')
-    lines = ('every Line(s) cell holding a place; ' if args.no_artifact else
-             'every Line(s) cell holding a place, and no line in it outside '
-             'its artifact but where a NOTE says so; ')
+    lines = ('no Line(s) cell empty; ' if args.no_artifact else
+             'no Line(s) cell empty, and no line read from one outside its '
+             'artifact, except what a NOTE names as not checked; ')
     print('checked: the Scorecard and the Findings Index each a table with '
           'its header and rule rows, and no row found outside it; '
           'lens sections present, in normative order, and agreeing '

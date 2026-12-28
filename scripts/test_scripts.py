@@ -1127,28 +1127,34 @@ class Fixtures(unittest.TestCase):
         return run('check_review.py', review, *[x for a in artifacts or (SEEDED_ARTIFACT,)
                                                 for x in ('--artifact', a)])
 
-    def test_77_a_cell_with_no_place_is_named(self):
-        for cell in ('banana', '', '-', 'none', 'semver-2.0.0-seeded.md', 'semver-2.0.0-seeded.md:',
-                     'semver-2.0.0-seeded.md, Summary', 'semver-2.0.0-seeded.md §', '2026-10-05-plan.md',
-                     'my docs/plan 2.md', 'see above'):
+    def test_77_an_empty_cell_is_named(self):
+        for cell in ('', '  ', '``', '****'):
             with self.subTest(cell):
                 code, out = self.cell_77(cell)
                 self.assertEqual(code, 1, out)
-                self.assertEqual(out.count('FAIL: '), 1, out)
-                self.assertIn(f'FAIL: SUB-2: Line(s) holds no file:line and no file § heading: {cell!r}', out)
+                self.assertEqual(re.findall('FAIL: .*', out), [
+                    'FAIL: SUB-2: Line(s) is empty, expected file:line or file § heading'])
 
-    def test_77_a_cell_with_no_place_is_named_without_the_artifact(self):
+    def test_77_the_output_says_what_was_read(self):
+        code, out = run('check_review.py', SEEDED, '--artifact', SEEDED_ARTIFACT)
+        self.assertEqual(code, 0, out)
+        self.assertIn('no Line(s) cell empty, and no line read from one outside its artifact, '
+                      'except what a NOTE names as not checked; every mandated', out)
+        self.assertIn('whether a heading cited in Line(s) exists', out.split('not checked: ')[1])
+
+    def test_77_without_the_artifact(self):
         text, cite = read(WEB), 'Subtract | 1 | accesslog.go:17 |'
         self.assertIn(cite, text)
-        for cell, code in (('banana', 1), ('accesslog.go:9000', 0)):
-            review = self.write('web.md', text.replace(cite, f'Subtract | 1 | {cell} |'))
-            got, out = run('check_review.py', review, '--no-artifact')
-            self.assertEqual(got, code, out)
-            self.assertEqual('SUB-1: Line(s) holds no file:line' in out, code == 1, out)
-            self.assertNotIn('NOTE: ', out)
-            if not code:
-                self.assertIn('every Line(s) cell holding a place; every mandated', out)
-                self.assertIn('any Evidence citation or Line(s) cell resolves', out)
+        for cell, code, note in (('', 1, 0), ('banana', 0, 1), ('accesslog.go:9000', 0, 0)):
+            with self.subTest(cell):
+                review = self.write('web.md', text.replace(cite, f'Subtract | 1 | {cell} |'))
+                got, out = run('check_review.py', review, '--no-artifact')
+                self.assertEqual(got, code, out)
+                self.assertEqual('SUB-1: Line(s) is empty' in out, code == 1, out)
+                self.assertEqual(out.count('NOTE: '), note, out)
+                if not code:
+                    self.assertIn('no Line(s) cell empty; every mandated', out)
+                    self.assertIn('any Evidence citation or Line(s) cell resolves', out)
 
     def test_77_a_line_outside_the_artifact_is_named(self):
         lines = len(read(SEEDED_ARTIFACT).split('\n'))
@@ -1175,7 +1181,12 @@ class Fixtures(unittest.TestCase):
                      f'{spec} ¶ 3', f'{spec}, 3rd paragraph', f'{spec} third paragraph', f'{spec} para. 3',
                      f'{spec} sec. 2', f'{spec} (Summary section)', 'Section 2',
                      f'{spec} ¶ Summary', f'{spec}, para on size', f'{spec}, Sec. Summary',
-                     '2026-10-05-plan.md:84 and 85', '2026-10-05-plan.md ¶ 7', '0000-template.md:3 and 5'):
+                     '2026-10-05-plan.md:84 and 85', '2026-10-05-plan.md ¶ 7', '0000-template.md:3 and 5',
+                     # Forms no pattern foresaw, and cells that say nothing:
+                     # an older PROMPT.md gives no way to tell them apart.
+                     f'{spec} §"Summary"', f'{spec} §4.b', f'{spec} ¶ 4.b', f'{spec} §🛡️ Shield',
+                     f'{spec}, item 3.b', f'{spec}-84', f'{spec}, last line', f'{spec}:Foo()',
+                     f'{spec}, Summary', f'{spec}:', spec, 'see above', 'banana', '-'):
             with self.subTest(cell):
                 code, out = self.cell_77(cell)
                 self.assertEqual(code, 0, out)

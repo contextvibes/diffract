@@ -73,18 +73,18 @@ that could be part of the next file's name can still be lost, as in
 **The `Line(s)` column is checked.** `check_review.py` never read it, so an index
 row passed with any text there. These rows fail now (#77):
 
-- a cell in which nothing can be a place: empty, `banana`, a file alone, or a
-  heading with no `§`, as in `spec.md, Goals`. `PROMPT.md` asks for `file:line`
-  or `file § heading`;
+- an empty cell;
 - a line beyond the end of the artifact, when that is given. If the path fits
   the copy of more than one cycle, the line has to be in one of them;
 - a place with no file, when files with different names are given.
 
-A cell in any other form passes with a `NOTE:` that it was not checked:
-`spec.md:84 and 90`, `spec.md:L84`, `spec.md ¶ 3`, a backward range. `PROMPT.md`
-never said how to list several places, and it allows a paragraph reference, so a
-sound review may hold them. A file that is none of the supplied artifacts gets a
-`NOTE:` too. Whether a cited heading exists is not checked.
+Any other cell that cannot be read as `file:line` or `file § heading` passes with
+a `NOTE:` that names the row and says it was not checked. That goes for
+`spec.md:84 and 90`, `spec.md:L84`, `spec.md ¶ 3` and a backward range, and also
+for `banana`. `PROMPT.md` never said how to list several places, and it allows a
+paragraph reference in no set form, so a script cannot tell a sound cell from a
+meaningless one. A file that is none of the supplied artifacts gets a `NOTE:`
+too. Whether a cited heading exists is not checked.
 
 ## [0.5.2] — 2026-12-27
 
