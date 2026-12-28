@@ -23,18 +23,25 @@ more than its version line this time, so a reviewer has something new to do, and
 a result measured with an older version says nothing about this one.
 
 What a reviewer does differently: repeat the rows of the index in the block, by
-hand or with `render_scorecard.py --index-block`; cite only lines that exist; use
-an ID once; write the cycle as a number; and leave a blank line under the
-Findings Index and the Scorecard.
+hand or with `render_scorecard.py --index-block`; write several places in a
+`Line(s)` cell in the set forms, with no paragraph references; cite only lines
+that exist, also for something that is missing; use an ID once; write the cycle
+as a number; and leave a blank line under the Findings Index and the Scorecard.
 
 **A review that passed 0.5.2's scripts may fail these, whatever its version.**
 These shapes passed and fail now:
 
 - a `Cycle` cell that is not a whole number from 1, or an empty `Line(s)` cell;
 - a block in an older review that is wrong. It did not have to be there;
-- a fence under a list item whose content stands further left than the item's
-  text;
-- a wrong quote from a path with a space in it, which used to go unread.
+- a fence under a list item whose content or closing line stands further left than
+  the item's text;
+- a quote from a path with a space in it that is wrong, or whose finding is not in
+  the index. Such quotes used to go unread;
+- with `--no-artifact`, any quote from a path with a space, or under a line that
+  only ends like a citation, such as `it ran at 10:30`. A sound review can fail for
+  this; give it its files with `--artifact`;
+- a quote of a whole file as its line 1, if that file ends its lines with bare
+  carriage returns.
 
 `score_seeds.py` also refuses cells that it scored before; they are listed below.
 Sound reviews that failed and pass now are those that quote from a path with a
@@ -73,9 +80,10 @@ when both can be read:
   both sides name the same places, a `NOTE:` shows them, for a person to judge.
   A cell that names other places, or reads `banana`, gets that note too. PLAN no
   longer offers paragraph references, which no script can read. A finding about
-  something that is missing cites where it belongs, or line 1. The newline that
-  ends a file no longer counts as a line of its own, and a file that ends its
-  lines with bare carriage returns no longer counts as one line;
+  something that is missing cites where it belongs, or line 1. In this column the
+  newline that ends a file is not a line of its own; an Evidence citation of that
+  empty last line still passes, as before. A file that ends its lines with bare
+  carriage returns no longer counts as one line, in either;
 - an ID is used once in a review. `check_review.py` passed two findings under one
   ID, and nothing could then tell which of them a quote belonged to (#84). This
   too holds from 0.6.0, or for an older review that has a block;
@@ -126,10 +134,10 @@ the first line or range of a `Line(s)` cell, so a finding that names the seeded
 line second did not count, and the score could be too low. It now matches each
 place in cells such as `spec.md:12-14, 40` and `spec.md:12; spec.md:84` (#78).
 
-A cell with anything else in it is now named, and the review is not scored,
+A cell that is not read as such places is now named, and the review is not scored,
 because a place could be lost unseen. 0.5.2 scored these rows:
 
-- text around the places, as in `spec.md:84 and 90`, and any mark but a comma or
+- text after or between the places, as in `spec.md:84 and 90`, and any mark but a comma or
   a semicolon between them. 0.5.2 used the first number after a colon;
 - a backward range or a line 0. No seed can be matched to the first;
 - a heading beside a line, or one that ends like a line: `spec.md § Step 3:12`
@@ -178,9 +186,10 @@ to be in only one of them. And a cell can be read as something else that fits:
   ran on altered copies of two published reviews. The lists at the top of this
   entry come from that run.
 - **Generated reviews.** 120,000 one-row indexes were written with their block,
-  half of them with odd file names and headings. No sound one failed, and no
-  place that was changed in the block passed without a note or a failure. Those
-  with ordinary names got no note; of those with odd names about six in ten did.
+  half of them with odd file names and headings. No sound one failed. Of the
+  sound ones, those with ordinary names got no note, and about six in ten of those
+  with odd names did. Then one place in each block was changed, and none of these
+  passed without a note or a failure.
 - **The block by hand.** On an earlier wording, two models wrote twelve blocks,
   196 rows, from a finished table and the text of `PROMPT.md` alone. All twelve
   agree with their tables.
