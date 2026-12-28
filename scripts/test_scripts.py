@@ -201,6 +201,22 @@ class Fixtures(unittest.TestCase):
         code, out = self.check(self.write('sentence.md', text[:at] + line + text[at:]), SEEDED_ARTIFACT)
         self.assertEqual(code, 0, out)
         self.assertIn('| quote blocks 24 ', out)
+        self.assertIn('NOTE: not read as an Evidence quote: SUB-3 cites it contradicts ', out)
+
+    def test_79_a_path_with_a_space_that_names_two_artifacts_fails(self):
+        given = []
+        for cycle in ('cycle-1', 'cycle-2'):
+            os.makedirs(os.path.join(self.tmp.name, cycle, 'my docs'))
+            given += ['--artifact', os.path.join(self.tmp.name, cycle, 'my docs', 'spec.md')]
+            with open(given[-1], 'w') as handle:
+                handle.write(read(SEEDED_ARTIFACT))
+        text = read(SEEDED).replace('calibration/artifacts/semver-2.0.0-seeded.md:', 'cycle-1/my docs/spec.md:')
+        extra = '- SUB-1 — my docs/spec.md:7\n  > not in the artifact\n\n'
+        at = text.index('\n## FINDINGS INDEX') + 1
+        self.assertEqual(run('check_review.py', self.write('two.md', text), *given)[0], 0)
+        code, out = run('check_review.py', self.write('two.md', text[:at] + extra + text[at:]), *given)
+        self.assertEqual(code, 1, out)
+        self.assertIn('FAIL: SUB-1: cites my docs/spec.md, which names more than one supplied artifact', out)
 
     def test_79_a_quote_from_a_path_with_a_space_needs_its_artifact(self):
         text = read(WEB) + '\n- SUB-1 — my docs/spec.md:3\n  > quoted\n'

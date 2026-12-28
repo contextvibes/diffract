@@ -1224,6 +1224,13 @@ def path_parts(path):
     return (['/'] if os.path.isabs(norm) else []) + parts
 
 
+def named_artifacts(path, artifacts):
+    """(display name, lines) of every supplied artifact a cited path names."""
+    want = path_parts(path)
+    return [(name, lines) for name, (parts, lines) in artifacts.items()
+            if want and parts[len(parts) - len(want):] == want]
+
+
 def resolve_citation(path, artifacts):
     """(display name, lines) of the one supplied artifact a citation names.
 
@@ -1238,9 +1245,7 @@ def resolve_citation(path, artifacts):
 
     Returns (None, reason) when no artifact, or more than one, matches.
     """
-    want = path_parts(path)
-    hits = [(name, lines) for name, (parts, lines) in artifacts.items()
-            if want and parts[len(parts) - len(want):] == want]
+    hits = named_artifacts(path, artifacts)
     if len(hits) == 1:
         return hits[0]
     if not hits:
@@ -1259,16 +1264,16 @@ def check_evidence(review, rows, artifacts, require, failures):
     non-code citation rule could not pass this checker at all.
     """
     ids = {r[0] for r in rows}
-    seen, unread = set(), {}
+    seen, unread = set(), []
     verified = 0
     blocks = 0
 
     for fid, (path, *where), quote in citations(review):
         name, lines = resolve_citation(path, artifacts)
-        if name is None and ' ' in path:
+        if re.search(r'\s', path) and not named_artifacts(path, artifacts):
             # As likely a sentence that ends like a citation, `see § Goals`.
             # It counts as one only if the finding turns out to have no quote.
-            unread.setdefault(fid, lines)
+            unread.append((fid, lines))
             continue
         blocks += 1
         seen.add(fid)
@@ -1304,9 +1309,9 @@ def check_evidence(review, rows, artifacts, require, failures):
 
     if require:
         for fid in sorted(ids - seen):
-            failures.append(f'{fid}: ' + unread.get(
+            failures.append(f'{fid}: ' + dict(reversed(unread)).get(
                 fid, 'Integrity requires a quote block, none found'))
-    return verified, blocks
+    return verified, blocks, [f'{fid} {why}' for fid, why in unread]
 
 
 def implementation():
@@ -1403,9 +1408,11 @@ def main():
         print(f'index rows {len(rows)} | quote blocks {blocks} '
               f'(required: {"yes" if require else "no"}) | NOT verified: no artifact')
     else:
-        verified, blocks = check_evidence(review, rows, artifacts, require, failures)
+        verified, blocks, unread = check_evidence(review, rows, artifacts, require, failures)
         print(f'index rows {len(rows)} | quote blocks {blocks} '
               f'(required: {"yes" if require else "no"}) | verified verbatim {verified}')
+        for line in unread:
+            print(f'NOTE: not read as an Evidence quote: {line}')
     print()
     if failures:
         for failure in failures:

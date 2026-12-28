@@ -37,11 +37,13 @@ Indent both with the item.
 only up to its first space, so a quote from `my docs/spec.md` was not seen at
 all, and the review failed with `Integrity requires a quote block, none found`.
 It is now read and checked in both citation forms, `path:line` and
-`path § Heading` (#79). A path with a space that names no supplied artifact is
-named as that if the finding has no other quote. If it has one, or if Integrity
-requires none, the line is passed over, because a sentence such as
-`it contradicts spec.md § Goals` ends like a citation too. With `--no-artifact`
-such a line counts as a quote that cannot be verified, and the review is refused.
+`path § Heading` (#79). A sentence such as `it contradicts spec.md § Goals` ends
+like a citation too, so a path with a space counts only if it names a supplied
+artifact. If it names none, the output says that the line was not read as a
+quote, and the review fails if Integrity requires a quote and the finding has no
+other. With `--no-artifact` the two cannot be told apart: any quote under a line
+that ends like a citation, `it ran at 10:30` included, counts as one that cannot
+be verified, and the review is refused.
 
 ## [0.5.2] — 2026-12-27
 
