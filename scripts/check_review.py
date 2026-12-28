@@ -1389,14 +1389,14 @@ def check_places(rows, artifacts, cited, failures):
 
     `cited` holds the places of the index block by finding ID, for a review made
     under 0.6.0 or later: check_index_block() has compared them with the cell.
-    They need no guess, so there a line past the end of its file fails. A line
+    They need no guess, so there a line past the end of its file fails. A place
     with no file beside a second supplied file is a note in both: a review of
     one file may write it, and cite the other as a source.
     """
     notes, absent = [], {}
     several = len({os.path.basename(name) for name in artifacts}) > 1
-    # The newline that ends a file starts no line of its own.
-    ends_at = {name: len(lines) - (lines[-1] == '') for name, (_, lines) in artifacts.items()}
+    # The newline that ends a file starts no line of its own. An empty file has one.
+    ends_at = {name: len(lines) - (len(lines) > 1 and lines[-1] == '') for name, (_, lines) in artifacts.items()}
     for row in rows:
         fid, cell = row[0], row[3]
         known = cited.get(fid)
@@ -1409,7 +1409,7 @@ def check_places(rows, artifacts, cited, failures):
                          f'so it was not checked: {said}')
         if not places or not artifacts:
             continue
-        if several and places[0][0] is None:
+        if several and any(file is None for file, *_ in places):
             notes.append(f'{fid}: Line(s) is read with no file, and more than one was '
                          f'supplied: {said}')
         for file, *where in dict.fromkeys(places):
@@ -1476,45 +1476,21 @@ def same_text(text):
     return re.sub(r'\s+', ' ', re.sub(r'[*`]', '', text)).strip()
 
 
-def same_place(place):
-    """A place as same_text() leaves it: (file or None, from, to) or
-    (file or None, heading)."""
-    file, *where = place
-    return (same_text(file) if file else None,
-            *([same_text(where[0])] if len(where) == 1 else where))
-
-
 def same_places(cell, places):
-    """Whether a raw `Line(s)` cell says the places of the block: True, False, or
-    None where it cannot be read.
+    """Whether a raw `Line(s)` cell surely says the places of the block.
 
-    A file name or heading may hold what separates two places, so a cell that
-    reads otherwise is held against the block's own places, each spelled as
-    PROMPT.md prescribes: that needs no guess at where a name ends.
+    A file name or heading can hold what separates two places, so a cell may
+    mean something else than it reads as. File names are compared as written,
+    headings as text. A heading that could itself hold a place is never sure:
+    `a § b.md:3` can be line 3 of a file called `a § b.md`.
     """
-    read = read_places(plain(cell))
-    if read and sorted(map(same_place, read), key=str) == sorted(map(same_place, places), key=str):
-        return True
-    left = []
-    for file, *where in places:
-        full, bare = show_places([(file, *where)]), show_places([(None, *where)])
-        # What may follow: the end, `; `, or after a line `, `. Spelled with it,
-        # because a backslash before punctuation is not compared.
-        ends = [';'] if len(where) == 1 else [';', ',']
-        left.append((file, *([[same_text(form + end) + ' ' * bool(end) for form in forms for end in with_end]
-                              for with_end in ([''], ends)]
-                             for forms in ([full], [bare, bare.lstrip(':')]))))
-    text, at, last = same_text(cell), 0, None
-    while left:
-        final = len(left) == 1
-        fits = [(at + len(form), n) for n, (file, full, bare) in enumerate(left) if file or not last
-                for form in full[not final] + (bare[not final] if last in (None, file) else [])
-                if (text[at:] == form if final else text.startswith(form, at))]
-        if not fits:
-            return False if read else None
-        at, n = max(fits)
-        last = left.pop(n)[0] or last
-    return True
+    def key(places):
+        return sorted(((file, *([same_text(where[0])] if len(where) == 1 else where))
+                       for file, *where in places), key=str)
+    read = read_places(cell.replace('`', ''))
+    return (read is not None and key(read) == key(places)
+            and not any(len(where) == 1 and re.search(r'[;§]|:\d|,\s*\d', where[0])
+                        for _, *where in places))
 
 
 def block_place(place, fields):
@@ -1526,19 +1502,20 @@ def block_place(place, fields):
     if not all(isinstance(place[k], str) and place[k].strip()
                for k in ('file', 'heading') if k in place):
         return None
+    file = place['file'].replace('`', '') if 'file' in place else None
     where = set(place) - {'file'}
     if where == {'heading'}:
-        return place.get('file'), place['heading']
+        return file, place['heading']
     if where == {'from', 'to'} and line('from') and line('to') and place['from'] <= place['to']:
-        return place.get('file'), place['from'], place['to']
+        return file, place['from'], place['to']
     return None
 
 
 def show_places(places):
-    return ', '.join(
+    """Each place in quotes of its own, so that `'a.md § A; b.md:4'` is one."""
+    return ', '.join(repr(
         f'{file or ""} § {where[0]}'.strip() if len(where) == 1 else
-        f'{file or ""}:{where[0]}' + (f'-{where[1]}' if where[1] != where[0] else '')
-        for file, *where in places)
+        f'{file or ""}:' + '-'.join(map(str, dict.fromkeys(where)))) for file, *where in places)
 
 
 def near(one, other):
@@ -1691,15 +1668,13 @@ def check_index_block(review, vocab, failures, notes):
             if told is None or told == said:
                 continue
             if key == 'lines':
-                same = same_places(told, said) if told.strip() else True
-                if same is None:
-                    notes.append(f'{fid}: Line(s) is not read as file:line or file § heading, '
-                                 f'so it was not compared with the index block: {told[:40]!r}, '
-                                 f'block {show_places(said)[:80]!r}')
-                if same is not False:
-                    continue
-                told, said = told[:120], show_places(said)[:120]
-            elif key == 'claim':
+                # An empty cell fails in check_places().
+                if told.strip() and not same_places(told, said):
+                    notes.append(f'{fid}: compare Line(s) with the index block, a script cannot '
+                                 f'tell that they name the same places: table {told[:400]!r}, block '
+                                 f'{show_places(said)[:400]}')
+                continue
+            if key == 'claim':
                 told, said = near(told, said)
             failures.append(f'{fid}: the index table and the index block disagree on '
                             f'{key}: table {told!r}, block {said!r}')
@@ -1833,11 +1808,12 @@ def main():
                 'every Evidence quote verbatim at its citation; ')
     block = ('no ID used twice; the index block below the table saying the same '
              'as the table'
-             ', except the places of a row whose Line(s) cell a NOTE says is not '
-             'read; ' if has_block else '')
+             ', except a Line(s) cell that a NOTE asks to compare; '
+             if has_block else '')
     lines = ('no Line(s) cell empty; ' if args.no_artifact else
-             'no Line(s) cell empty, and each line read from one inside an '
-             'artifact it can mean, except where a NOTE names the cell; ')
+             'no Line(s) cell empty, and each line read from '
+             + ('the index block' if exact and has_block else 'one')
+             + ' inside an artifact it can mean, except where a NOTE names the row; ')
     print('checked: the Scorecard and the Findings Index each a table with '
           'its header and rule rows, and no row found outside it; '
           'lens sections present, in normative order, and agreeing '

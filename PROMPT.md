@@ -648,8 +648,9 @@ An ID is used once in a review, across all cycles.
 `file:line-line` or, for non-code artifacts, `file § heading`. After a line,
 the next place follows `, ` or `; `; after a heading, only `; `. A place that
 names no file belongs to the file before it: `src/app.py:12-14, 40`. A review
-of one file may leave the file out altogether: `:12-14`. A file is named as in
-an Evidence citation, and a line is one that the file has, counted from 1.
+of one file may leave the file out altogether: `:12-14`; a review of several
+names it. A file is named as in an Evidence citation, and a line is one that
+the file has, counted from 1.
 
 Write a name or heading as it is, also when it holds a comma, a semicolon or
 ` § `. The block then says which place is meant.
@@ -661,21 +662,23 @@ written as shown, and it stands inside no other fence. `format` is always 1.
 others; it is `[]` when nothing was raised.
 
 - `lens` is the name without its icon; `cycle` is a whole number. In the block,
-  only `claim` and `lines` may hold bold or backticks.
+  only `claim` and `heading` may hold bold or backticks.
 - `lines` has one object per place: `file`, `from` and `to`, or `file` and
-  `heading`. `from` and `to` are whole numbers, equal for a single line. `file`
-  is spelled as in the table and written in every object, also where the table
-  leaves it out: `a.md:1, 3` gives two objects with `"file": "a.md"`. It may be
-  left out only when the table's row names no file at all.
+  `heading`. `from` and `to` are whole numbers, equal for a single line.
+  `heading` is the text after the `§`. `file` is written in every object, also
+  where the table leaves it out: `a.md:1, 3` gives two objects with
+  `"file": "a.md"`. When the table's row names no file at all, leave it out.
 - `claim` is the table's sentence, word for word, backticks included.
 - In every field, a `\|` in the table is a plain `|` here. Inside JSON a `"`
   is written `\"` and a `\` is written `\\`.
 
-The table and the block must say the same. When they differ the review fails,
-and neither is right by rule: look at the finding again and correct the one
-that is wrong. Not compared are the order of rows and of places, a lens's
-icon, and in a claim, heading or file name `*`, backticks, a backslash before
-punctuation, HTML codes such as `&lt;`, and repeated spaces.
+The table and the block must say the same. When they differ, neither is right
+by rule: look at the finding again and correct the one that is wrong. A
+difference fails the review, except in `Line(s)`: a name can hold what separates
+two places, so there a script only asks you to compare. Not compared are the
+order of rows and of places, a lens's icon, and in a claim or heading `*`,
+backticks, a backslash before punctuation, HTML codes such as `&lt;`, and
+repeated spaces.
 
 A literal `|` inside a cell of any table in the review — this index, the
 Scorecard, a lens table — is written `\|`, as Markdown table syntax requires;

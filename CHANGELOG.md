@@ -20,8 +20,9 @@ here, by `scripts/release_notes.py` in `.github/workflows/release.yml`.
 `json diffract-index`, that repeats its rows as JSON, so a tool can read the
 findings without parsing Markdown (#43). A reviewer with no scripts writes it by
 hand, and `PROMPT.md` says how. `check_review.py` fails a review in which the two
-differ, and names the row and the field. Neither side is right by rule, because
-a script cannot know which one the reviewer meant.
+differ, and names the row and the field; only a difference in `Line(s)` is a note.
+Neither side is right by rule, because a script cannot know which one the reviewer
+meant.
 
 The block is asked for from 0.6.0. An older review passes without one, so the two
 frozen 0.3.0 reviews stay as they are: they are evidence of what that version
@@ -33,11 +34,12 @@ when both can be read:
 
 - `PROMPT.md` now says how a `Line(s)` cell lists several places, and that a cited
   line exists. The block names each place in fields of its own, so from 0.6.0 a
-  line past the end of its file fails. A cell that says other places than the
-  block fails too. One that cannot be read gets a `NOTE:`, because a file name or
-  heading can hold anything: so `banana` passes with a note where the block names
-  a real place. PLAN no longer offers paragraph references, which no script can
-  read. The newline that ends a file no longer counts as a line of its own;
+  line past the end of its file fails. The cell is only compared: a file name or
+  heading can hold what separates two places, so where a script cannot tell that
+  both sides name the same places, a `NOTE:` shows them, for a person to judge.
+  A cell that names other places, or reads `banana`, gets that note too. PLAN no
+  longer offers paragraph references, which no script can read. The newline that
+  ends a file no longer counts as a line of its own;
 - an ID is used once in a review. `check_review.py` passed two findings under one
   ID, and nothing could then tell which of them a quote belonged to (#84). This
   too holds from 0.6.0, or for an older review that has a block;
