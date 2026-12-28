@@ -1178,6 +1178,44 @@ def read_place(text):
     return m and (m[1], int(m[2]), int(m[3] or m[2]))
 
 
+# A file in a `Line(s)` cell holds no comma, no semicolon, no ` § ` and no
+# `:<digit>`. It does not begin with a number and a space or colon, and does not
+# end in a slash. Without that, `a.md:12,84,b.md:3`, `a.md:84 and a.md:90` and
+# `84 and a.md:90` each give the last line of a file with an odd name, and line
+# 84 is lost without a word. A file that is really called `1 intro.md` can be
+# cited as `./1 intro.md`.
+CELL_FILE = r'(?P<file>(?!\d+(?:[-–]\d+)?[\s:])[^\s§:,;](?:(?! § |:\d)[^,;])*?(?<![\s:/\\]))'
+CELL_LINES = re.compile(r'(?:' + CELL_FILE + r'?:)?(?P<a>\d{1,9})(?:[-–](?P<b>\d{1,9}))?\s*(?:[,;]\s*|$)')
+CELL_HEADING = re.compile(r'(?:' + CELL_FILE + r' )?§ \s*(?P<heading>\S(?:.*?\S)??)\s*(?:;\s+|$)')
+
+
+def read_places(cell):
+    """Every place in a `Line(s)` cell, as read_place() gives them, or None.
+
+    `a.md:12-14, 40; b.md:4` is three places and `a.md § Goals; § Scope` two. A
+    place with no file has the file before it, and None if there is none. A
+    comma does not end a heading. None means that some part of the cell is not
+    a place: a caller names such a cell, because reading the rest of it would
+    drop that part silently (issue #78).
+    """
+    out, at, file, cell = [], 0, None, cell.strip()
+    while at < len(cell):
+        m = CELL_LINES.match(cell, at)
+        if m:
+            where = int(m['a']), int(m['b'] or m['a'])
+            if not 1 <= where[0] <= where[1]:
+                return None
+        else:
+            m = CELL_HEADING.match(cell, at)
+            if not m:
+                return None
+            where = (m['heading'],)
+        file = m['file'] or file
+        out.append((file, *where))
+        at = m.end()
+    return out or None
+
+
 def citations(review):
     """(finding ID, place, quote lines) of every quote block, in order."""
     return [(fid, place, dedent_quote(block))

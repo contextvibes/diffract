@@ -45,6 +45,30 @@ other. With `--no-artifact` the two cannot be told apart: any quote under a line
 that ends like a citation, `it ran at 10:30` included, counts as one that cannot
 be verified, and the review is refused.
 
+**The seed score counts every place a finding cites.** `score_seeds.py` kept only
+the first line or range of a `Line(s)` cell, so a finding that names the seeded
+line second did not count, and the score could be too low. It now matches each
+place in cells such as `spec.md:12-14, 40` and `spec.md:12; spec.md:84` (#78).
+
+A cell with anything else in it is now named, and the review is not scored,
+because a place could be lost unseen. 0.5.2 scored these rows:
+
+- text around the places, as in `spec.md:84 and 90`, and any mark but a comma or
+  a semicolon between them. 0.5.2 used the first number after a colon;
+- a backward range or a line 0. No seed can be matched to the first;
+- a heading beside a line, or one that ends like a line: `spec.md § Step 3:12`
+  is a heading, not line 12, and no seed can be matched to a heading;
+- a file with no line before the next place, as in `a.md, b.md:84`;
+- a file whose name holds a comma, a semicolon or a colon and a digit, or begins
+  with a number and a space. Cite `1 intro.md` as `./1 intro.md`;
+- a slip in the marks: `a.md :84`, `a.md::84`, `a.md:84,,90` or `,a.md:84`, and a
+  line number of ten digits or more.
+
+A line without a colon, such as `84-85`, was refused and is now read. A number
+that could be part of the next file's name can still be lost, as in
+`line 84 and b.md:3`, `(84) b.md:3` or `84/b.md:3`. `check_review.py` still does
+not read this column.
+
 ## [0.5.2] — 2026-12-27
 
 **A review that passed 0.5.1's scripts may fail these.** This release closes
