@@ -850,26 +850,77 @@ class Fixtures(unittest.TestCase):
             self.assertEqual(run('render_scorecard.py', review)[0], 0)
             self.assertIn('| 24 findings in the review', self.seeds(review)[1])
 
-    def test_65_a_fence_ends_at_its_own_kind(self):
+    def fences(self, *cases):
+        """Each case: lines, and per line 1 if it stands outside a fence, else 0."""
         sys.path.insert(0, SCRIPTS)
         try:
             import check_review
         finally:
             sys.path.pop(0)
-        for lines, live in (
-                (['```', 'x', '```', 'y'], '0001'), (['~~~', 'x', '~~~', 'y'], '0001'),
-                (['````md', '```', 'x', '```', '````', 'y'], '000001'),
-                (['~~~', '```', '~~~', 'y'], '0001'), (['```', '~~~', '```', 'y'], '0001'),
-                (['```', '```js', 'x', '`````', 'y'], '00001'), (['```a``` b', 'y'], '11'),
-                (['  ```', 'x', '  ```', 'y'], '0001'), (['~~~ a`b', 'x', '~~~~', 'y'], '0001'),
-                # Four columns in is code, unless a list item is open above it.
-                (['p', '', '    ~~~', '', 'y'], '11111'), (['```', '    ```', 'x', '```', 'y'], '00001'),
-                (['- p', '', '    ```', '    x', '    ```', 'y'], '110001'),
-                (['1. p', '   - q', '     ~~~', 'x', '     ~~~', 'y'], '110001'),
-                (['- p', '', 'q', '', '\t```', 'y'], '111111'),
-                (['* * *', '', '    ~~~', '', 'y'], '11111')):
+        for lines, live in cases:
             with self.subTest(lines):
                 self.assertEqual(''.join(str(int(n)) for n in check_review.outside_fences(lines)), live)
+
+    def test_65_a_fence_ends_at_its_own_kind(self):
+        self.fences(
+            (['```', 'x', '```', 'y'], '0001'), (['~~~', 'x', '~~~', 'y'], '0001'),
+            (['````md', '```', 'x', '```', '````', 'y'], '000001'),
+            (['~~~', '```', '~~~', 'y'], '0001'), (['```', '~~~', '```', 'y'], '0001'),
+            (['```', '```js', 'x', '`````', 'y'], '00001'), (['```a``` b', 'y'], '11'),
+            (['  ```', 'x', '  ```', 'y'], '0001'), (['~~~ a`b', 'x', '~~~~', 'y'], '0001'),
+            # Four columns in is code, unless a list item is open above it.
+            (['p', '', '    ~~~', '', 'y'], '11111'), (['```', '    ```', 'x', '```', 'y'], '00001'),
+            (['- p', '', '    ```', '    x', '    ```', 'y'], '110001'),
+            (['1. p', '   - q', '     ~~~', '     x', '     ~~~', 'y'], '110001'),
+            (['- p', '', 'q', '', '\t```', 'y'], '111111'),
+            (['* * *', '', '    ~~~', '', 'y'], '11111'))
+
+    def test_82_code_under_a_list_item_is_no_fence(self):
+        # Each marker stands where GitHub shows it as code or as text: four
+        # columns past its item's own text, or inside a paragraph.
+        self.fences(
+            (['- p', '', '      ~~~', '      x', '', 'y'], '111111'),
+            (['1. p', '', '       ```', '', 'y'], '11111'),
+            (['- p', '  - q', '', '        ~~~', '', 'y'], '111111'),
+            (['- p', '      ~~~', 'y'], '111'),
+            # The deeper item has ended, so its text no longer sets the column.
+            (['- p', '  - q', '', '  r', '', '      ~~~', 'y'], '1111111'),
+            # Five spaces after a mark: the item's text begins one space in.
+            (['-      p', '', '       ~~~', 'y'], '1111'),
+            # In a paragraph a 2 opens no item, so the marker belongs to none.
+            (['p', '2. q', '', '    ~~~', 'y'], '11111'))
+
+    def test_82_a_fence_of_a_list_item_is_one(self):
+        self.fences(
+            (['- p', '', '  ~~~', '  x', '  ~~~', 'y'], '110001'),
+            (['- p', '', '     ~~~', '  x', '     ~~~', 'y'], '110001'),
+            (['10. p', '    ```', '    x', '    ```', '    y'], '10001'),
+            (['- 1. p', '', '      ~~~', '     x', '      ~~~', 'y'], '110001'),
+            (['- p', '  - q', '', '    ~~~', '    x', '    ~~~', 'y'], '1110001'),
+            # A line further left goes on with the item's paragraph, quoted or not.
+            (['1. p', 'q', '    ~~~', '   x', '    ~~~', 'y'], '110001'),
+            (['- p', '  > q', 'r', '', '    ~~~', '  x', '    ~~~', 'y'], '11110001'),
+            # It may open on the item's own line, and it ends with the item.
+            (['1. ```sh', '   x', '   ```', 'y'], '0001'), (['- - ~~~', '    ~~~', 'y'], '001'),
+            (['-     ~~~', 'y'], '11'), (['- p', '', '  ~~~', '', '  x', 'y'], '110001'),
+            (['- p', '  - ~~~', '    x', '  q', 'y'], '10011'),
+            # An item with no text yet ends at a blank line.
+            (['-', '', '  ~~~', '# x', '  ~~~', 'y'], '110001'), (['-', '     ~~~', '     x', 'y'], '1001'),
+            (['-', '  ~~~', '', '  x', 'y'], '10001'),
+            # Back in the outer item once the inner one has ended.
+            (['10. p', '    - q', '', '    r', '', '       ~~~', '       x', '    s', '       ~~~', 'y'], '1111100001'),
+            # So does a marker four columns in, though it looks like a new item.
+            (['  1. p', '    - q', '      ~~~', '     x', '      ~~~', 'y'], '110001'),
+            (['> p', '2. q', '', '    ~~~', '   x', '    ~~~', 'y'], '1110001'))
+
+    def test_82_a_sound_review_with_a_list_passes(self):
+        text = read(SEEDED)
+        first = text.index('\n## ') + 1
+        for lines in ('- An item:\n\n      ~~~\n      code\n', '- An item:\n\n  ~~~\n  code\n  ~~~\n',
+                      '- An item:\n\n  ~~~\n  code\n', '1. ```sh\n   code\n   ```\n'):
+            with self.subTest(lines):
+                review = self.write('listed.md', f'{text[:first]}{lines}\n{text[first:]}')
+                self.assertEqual(self.check(review, SEEDED_ARTIFACT)[0], 0)
 
     def test_65_a_row_of_dashes_in_the_header_place_is_named(self):
         for heading, where, _ in self.TABLES:
