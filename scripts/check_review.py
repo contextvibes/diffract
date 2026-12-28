@@ -6,8 +6,8 @@ missing or misordered lens sections, nothing-found lenses without cognitive
 anchoring, a missing CHECK table or competing-hypotheses block, missing
 mandated sections, illegal verdict or severity values, Scorecard rows that
 are absent, repeated, not in the template or in disagreement with the
-Findings Index, index rows with an empty `Line(s)` cell or, from 0.6.0, one that
-holds anything but places in the artifact,
+Findings Index, index rows with an empty `Line(s)` cell or, from 0.6.0, a line
+outside the artifact,
 an index block that is missing or says something else than the table,
 and Evidence quotes that do not appear verbatim at the place they cite.
 
@@ -53,6 +53,7 @@ import sys
 # and then failed by index_rows against the grammar PROMPT.md defines, rather
 # than passed over as if it were not a finding at all.
 ID_SHAPE = r'[A-Z0-9]{2,4}-\d+'
+CYCLE_SHAPE = r'0*[1-9][0-9]{0,8}'
 
 # The traces a review must carry, and the vocabulary every check below
 # applies, are read from PROMPT.md's machine-readable specification block
@@ -1009,7 +1010,7 @@ def index_rows(review, vocab, failures):
             failures.append(f'{row[0]}: illegal Confidence {row[7]!r}')
         if row[5] not in vocab['verdicts']:
             failures.append(f'{row[0]}: illegal verdict {row[5]!r}')
-        if not re.fullmatch(r'0*[1-9][0-9]{0,8}', row[2]):
+        if not re.fullmatch(CYCLE_SHAPE, row[2]):
             failures.append(f'{row[0]}: Cycle is {row[2][:40]!r}, expected a whole number from 1')
         if row[4] not in vocab['severities']:
             failures.append(f'{row[0]}: illegal severity {row[4]!r}')
@@ -1209,7 +1210,7 @@ def read_place(text):
 # `84 and a.md:90` each give the last line of a file with an odd name, and line
 # 84 is lost without a word. A file that is really called `1 intro.md` can be
 # cited as `./1 intro.md`.
-CELL_FILE = r'(?P<file>(?!\d+(?:[-–]\d+)?[\s:])[^\s§:,;](?:(?! § |:\d)[^,;\0])*?(?<![\s:/\\]))'
+CELL_FILE = r'(?P<file>(?!\d+(?:[-–]\d+)?[\s:])[^\s§:,;](?:(?! § |:\d)[^,;])*?(?<![\s:/\\]))'
 CELL_LINES = re.compile(r'(?:' + CELL_FILE + r'?:)?(?P<a>\d{1,9})(?:[-–](?P<b>\d{1,9}))?\s*(?:[,;]\s*|$)')
 CELL_HEADING = re.compile(r'(?:' + CELL_FILE + r' )?§ \s*(?P<heading>\S(?:.*?\S)??)\s*(?:;\s+|$)')
 
@@ -1223,10 +1224,7 @@ def read_places(cell):
     a place: a caller names such a cell, because reading the rest of it would
     drop that part silently (issue #78).
     """
-    # The `;` of an HTML code such as `&amp;` ends no heading.
-    cell = re.sub(r'&#?\w+;', lambda m: m[0] if html.unescape(m[0]) == m[0]
-                  else m[0][:-1] + '\0', cell.strip())
-    out, at, file = [], 0, None
+    out, at, file, cell = [], 0, None, cell.strip()
     while at < len(cell):
         m = CELL_LINES.match(cell, at)
         if m:
@@ -1237,7 +1235,7 @@ def read_places(cell):
             m = CELL_HEADING.match(cell, at)
             if not m:
                 return None
-            where = (m['heading'].replace('\0', ';'),)
+            where = (m['heading'],)
         file = m['file'] or file
         out.append((file, *where))
         at = m.end()
@@ -1380,7 +1378,7 @@ def check_evidence(review, rows, artifacts, require, failures):
     return verified, blocks, [f'{fid} {why}' for fid, why in unread]
 
 
-def check_places(rows, artifacts, exact, failures):
+def check_places(rows, artifacts, cited, failures):
     """The notes on `Line(s)` cells (issue #77).
 
     PROMPT.md gives two forms, `file:line` and `file § heading`. Up to 0.5.2 it
@@ -1389,30 +1387,31 @@ def check_places(rows, artifacts, exact, failures):
     cell seems to say, a sound one may mean something else: only an empty cell
     fails, and what looks wrong is named in a note, for a reader to judge.
 
-    `exact` is for a review made under 0.6.0 or later, whose PROMPT.md defines
-    the column. A cell in another form fails there, and so does a line that the
-    file does not have. A line with no file beside a second supplied file is
-    still a note: a review of one file may write it, and cite the other as a
-    source.
+    `cited` holds the places of the index block by finding ID, for a review made
+    under 0.6.0 or later: check_index_block() has compared them with the cell.
+    They need no guess, so there a line past the end of its file fails. A line
+    with no file beside a second supplied file is a note in both: a review of
+    one file may write it, and cite the other as a source.
     """
     notes, absent = [], {}
-    doubts = failures if exact else notes
     several = len({os.path.basename(name) for name in artifacts}) > 1
     # The newline that ends a file starts no line of its own.
     ends_at = {name: len(lines) - (lines[-1] == '') for name, (_, lines) in artifacts.items()}
     for row in rows:
         fid, cell = row[0], row[3]
-        places = read_places(cell)
+        known = cited.get(fid)
+        places = known or read_places(cell)
+        said = f'the index block cites {show_places(known)}'[:80] if known else repr(cell[:40])
         if not cell.strip():
             failures.append(f'{fid}: Line(s) is empty, expected file:line or file § heading')
         elif places is None:
-            doubts.append(f'{fid}: Line(s) is not read as file:line or file § heading, '
-                          f'so it was not checked: {cell[:40]!r}')
+            notes.append(f'{fid}: Line(s) is not read as file:line or file § heading, '
+                         f'so it was not checked: {said}')
         if not places or not artifacts:
             continue
         if several and places[0][0] is None:
             notes.append(f'{fid}: Line(s) is read with no file, and more than one was '
-                         f'supplied: {cell[:40]!r}')
+                         f'supplied: {said}')
         for file, *where in dict.fromkeys(places):
             # A short path can name the copy of each cycle, and a line with no
             # file can be in any artifact.
@@ -1421,10 +1420,10 @@ def check_places(rows, artifacts, exact, failures):
             if not named:
                 absent.setdefault(file, {})[fid] = None
             elif len(where) == 2 and all(where[1] > ends_at[name] for name in named):
-                cited = '-'.join(map(str, dict.fromkeys(where)))
+                line = '-'.join(map(str, dict.fromkeys(where)))
                 ends = ' and '.join(f'{name} (1-{ends_at[name]})' for name in named)
-                doubts.append(f'{fid}: Line(s) is read as line {cited}, past the end of '
-                              f'{ends}: {cell[:40]!r}')
+                (failures if known else notes).append(
+                    f'{fid}: Line(s) is read as line {line}, past the end of {ends}: {said}')
     return notes + [f'Line(s) cites {file[:80]!r}, not among the supplied artifacts, '
                     f'so it was not checked: {", ".join(fids)}' for file, fids in absent.items()]
 
@@ -1478,11 +1477,44 @@ def same_text(text):
 
 
 def same_place(place):
-    """A place of either side, its file without marks and its heading compared
-    as text: (file or None, from, to) or (file or None, heading)."""
+    """A place as same_text() leaves it: (file or None, from, to) or
+    (file or None, heading)."""
     file, *where = place
-    file = re.sub(r'[*`]', '', file).strip() if file else None
-    return (file, *([same_text(where[0])] if len(where) == 1 else where))
+    return (same_text(file) if file else None,
+            *([same_text(where[0])] if len(where) == 1 else where))
+
+
+def same_places(cell, places):
+    """Whether a raw `Line(s)` cell says the places of the block: True, False, or
+    None where it cannot be read.
+
+    A file name or heading may hold what separates two places, so a cell that
+    reads otherwise is held against the block's own places, each spelled as
+    PROMPT.md prescribes: that needs no guess at where a name ends.
+    """
+    read = read_places(plain(cell))
+    if read and sorted(map(same_place, read), key=str) == sorted(map(same_place, places), key=str):
+        return True
+    left = []
+    for file, *where in places:
+        full, bare = show_places([(file, *where)]), show_places([(None, *where)])
+        # What may follow: the end, `; `, or after a line `, `. Spelled with it,
+        # because a backslash before punctuation is not compared.
+        ends = [';'] if len(where) == 1 else [';', ',']
+        left.append((file, *([[same_text(form + end) + ' ' * bool(end) for form in forms for end in with_end]
+                              for with_end in ([''], ends)]
+                             for forms in ([full], [bare, bare.lstrip(':')]))))
+    text, at, last = same_text(cell), 0, None
+    while left:
+        final = len(left) == 1
+        fits = [(at + len(form), n) for n, (file, full, bare) in enumerate(left) if file or not last
+                for form in full[not final] + (bare[not final] if last in (None, file) else [])
+                if (text[at:] == form if final else text.startswith(form, at))]
+        if not fits:
+            return False if read else None
+        at, n = max(fits)
+        last = left.pop(n)[0] or last
+    return True
 
 
 def block_place(place, fields):
@@ -1592,7 +1624,7 @@ def block_entries(review, block, vocab, failures):
                     wrong.append(f'lines in the index block is {shown}, expected a list of '
                                  "places, each with 'from' and 'to', or 'heading'")
                     continue
-                value = sorted(map(same_place, places), key=str)
+                value = places
             elif not isinstance(value, str):
                 wrong.append(f'{key} in the index block is not text')
                 continue
@@ -1620,32 +1652,32 @@ def table_entries(review, vocab):
         raw = [cell.replace('\\|', '|') for cell in cells]
         read = dict(zip(vocab['index_fields'], map(plain, raw)))
         read['lens'] = lens_name(raw[1])
-        read['cycle'] = int(read['cycle']) if re.fullmatch('[0-9]{1,9}', read['cycle']) else None
-        places = read_places(re.sub(r'\\?[*`]', '', raw[3]))
-        read['lines'] = places and sorted(map(same_place, places), key=str)
+        read['cycle'] = int(read['cycle']) if re.fullmatch(CYCLE_SHAPE, read['cycle']) else None
+        read['lines'] = raw[3]
         read['claim'] = same_text(raw[6])
         entries.setdefault(read['id'], read)
     return entries
 
 
-def check_index_block(review, rows, vocab, failures):
+def check_index_block(review, vocab, failures, notes):
     """The block below the Findings Index says what the table says (issue #43).
 
-    Returns whether the review has a block. One made under a version before
-    0.6.0 needs none, but a block it has is held to the same rules.
+    Returns the places of each entry by ID, or None for a review with no block.
+    One made under a version before 0.6.0 needs none, but a block it has is held
+    to the same rules.
     """
     blocks, fault = find_index_block(review)
     if not blocks:
         if asks_for_block(review):
             failures.append(f'the Findings Index has no {INDEX_BLOCK} block: '
                             + (fault or 'write one below the table'))
-        return False
+        return None
     if len(blocks) > 1:
         failures.append(f'the review has {len(blocks)} {INDEX_BLOCK} blocks, expected one')
-        return True
+        return {}
     entries = block_entries(review, blocks[0], vocab, failures)
     if entries is None:
-        return True
+        return {}
     table = table_entries(review, vocab)
     failures.extend(f'{fid}: in the index table, not in the index block'
                     for fid, row in table.items() if row and fid not in entries)
@@ -1655,17 +1687,23 @@ def check_index_block(review, rows, vocab, failures):
             continue
         for key, said in (entry or {}).items() if table[fid] else ():
             told = table[fid][key]
-            # None is a cell that already failed for what it holds, or in an
-            # older review one that got a note.
+            # None is a cell that already failed for what it holds.
             if told is None or told == said:
                 continue
             if key == 'lines':
-                told, said = show_places(told), show_places(said)
+                same = same_places(told, said) if told.strip() else True
+                if same is None:
+                    notes.append(f'{fid}: Line(s) is not read as file:line or file § heading, '
+                                 f'so it was not compared with the index block: {told[:40]!r}, '
+                                 f'block {show_places(said)[:80]!r}')
+                if same is not False:
+                    continue
+                told, said = told[:120], show_places(said)[:120]
             elif key == 'claim':
                 told, said = near(told, said)
             failures.append(f'{fid}: the index table and the index block disagree on '
                             f'{key}: table {told!r}, block {said!r}')
-    return True
+    return {fid: entry['lines'] for fid, entry in entries.items() if entry}
 
 
 def implementation():
@@ -1740,14 +1778,16 @@ def main():
     vocab = normative_vocabulary(args.prompt, failures)
     check_lenses(review, lenses, declared_scope(review, vocab), vocab, failures)
     rows = index_rows(review, vocab, failures)
-    has_block = check_index_block(review, rows, vocab, failures)
-    exact = asks_for_block(review)
+    notes = []
+    cited = check_index_block(review, vocab, failures, notes)
+    has_block, exact = cited is not None, asks_for_block(review)
     if has_block or exact:
         # Older versions of PROMPT.md did not say that an ID is used once (#84).
         ids = [row[0] for row in rows]
         failures.extend(f'{fid}: in the index table twice'
                         for fid in dict.fromkeys(ids) if ids.count(fid) > 1)
-    notes = check_places(rows, artifacts, exact, failures)
+    # An older review keeps the older rule: its cells are read, not its block.
+    notes += check_places(rows, artifacts, cited if exact and cited else {}, failures)
     check_index_completeness(review, rows, lenses, failures)
     check_scorecard(review, rows, args.prompt, vocab, failures)
     ran = check_structure(review, rows, vocab, failures) or []
@@ -1793,8 +1833,8 @@ def main():
                 'every Evidence quote verbatim at its citation; ')
     block = ('no ID used twice; the index block below the table saying the same '
              'as the table'
-             + ('' if exact else ', except the places of a row whose Line(s) cell a NOTE '
-                                 'says is not read') + '; ' if has_block else '')
+             ', except the places of a row whose Line(s) cell a NOTE says is not '
+             'read; ' if has_block else '')
     lines = ('no Line(s) cell empty; ' if args.no_artifact else
              'no Line(s) cell empty, and each line read from one inside an '
              'artifact it can mean, except where a NOTE names the cell; ')

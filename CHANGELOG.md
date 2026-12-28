@@ -31,12 +31,13 @@ block. A review with a block also passes the scripts of 0.5.2.
 Three rules come with it, because the table and the block can only be compared
 when both can be read:
 
-- `PROMPT.md` now says how a `Line(s)` cell lists several places, which names a
-  file cannot have there, and that a cited line exists. So from 0.6.0 a cell in
-  any other form fails, `banana` as well as a paragraph reference, which PLAN no
-  longer offers, and so does a line past the end of its file. A line with no file
-  beside a second supplied file still gets a `NOTE:`, because that file can be a
-  source. The newline that ends a file no longer counts as a line of its own;
+- `PROMPT.md` now says how a `Line(s)` cell lists several places, and that a cited
+  line exists. The block names each place in fields of its own, so from 0.6.0 a
+  line past the end of its file fails. A cell that says other places than the
+  block fails too. One that cannot be read gets a `NOTE:`, because a file name or
+  heading can hold anything: so `banana` passes with a note where the block names
+  a real place. PLAN no longer offers paragraph references, which no script can
+  read. The newline that ends a file no longer counts as a line of its own;
 - an ID is used once in a review. `check_review.py` passed two findings under one
   ID, and nothing could then tell which of them a quote belonged to (#84). This
   too holds from 0.6.0, or for an older review that has a block;
