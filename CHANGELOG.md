@@ -18,7 +18,13 @@ here, by `scripts/release_notes.py` in `.github/workflows/release.yml`.
 
 The first calibration run on 0.6.0 is published as
 [RQ6](docs/research/rq6-calibration-run-0.6.0.md), with its raw reviews in
-`calibration/runs/`. It changes nothing in `PROMPT.md` or the scripts.
+`calibration/runs/`. That changes nothing in `PROMPT.md` or the scripts.
+
+### Fixed
+
+- `check_review.py` finds a cited heading that is underlined with `===` or `---`.
+  It knew only headings marked `#`, so a review that cited such a heading as
+  `path § Heading` failed with "has no heading" (#93).
 
 ## [0.6.0] — 2026-12-28
 

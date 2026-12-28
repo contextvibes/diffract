@@ -367,8 +367,9 @@ def outside_fences(lines):
 
 
 def read_fences(lines):
-    """(live, fences): per line whether it sits outside a fenced block, and the
-    [first line, closing line or None] of every such block.
+    """(live, fences, texts): per line whether it sits outside a fenced block,
+    the [first line, closing line or None] of every such block, and per line
+    whether it is paragraph text that stands in no list and no quote.
 
     A fence is three or more backticks or tildes, and only a line of at least
     as many of the same, and nothing else, closes it. Any line with three
@@ -381,10 +382,13 @@ def read_fences(lines):
     own, so a `~~~` in code there hid the rest of the review (issue #82). A
     fence may open on the item's own line, and it ends where the item does.
     """
-    fence, base, items, live, fences = None, 0, [], [], []
+    fence, base, items, live, fences, texts = None, 0, [], [], [], []
     # Whether the line above is in a paragraph, in a quote, an item with no text.
     prose = quoted = empty = False
+    # Whether the line above is more of a quote's paragraph, without the `>`.
+    lazy = False
     for at, line in enumerate(lines):
+        texts.append(False)
         wide = line.expandtabs(4).rstrip()
         text = wide.lstrip(' ')
         indent = len(wide) - len(text)
@@ -407,6 +411,7 @@ def read_fences(lines):
         around = [start for start in items if start <= indent]
         base = around[-1] if around else 0
         opens = indent - base < 4 and BLOCK_START.match(text)
+        lazy = (quoted or lazy) and prose and not opens
         if prose and not opens and around != items:
             # More of an item's paragraph, however far to the left it stands.
             live.append(True)
@@ -417,6 +422,7 @@ def read_fences(lines):
         if indent - base > 3:
             # Code, or more of the paragraph above it: neither opens a block.
             live.append(True)
+            texts[-1] = prose and not items and not lazy
             continue
         # Inside a paragraph only a bullet or a 1 opens an item, and no empty one.
         if not (prose and LIST_MARK.match(text)
@@ -433,10 +439,60 @@ def read_fences(lines):
                 fence, base = mark.group(1), items[-1] if items else 0
                 fences.append([at, None])
         live.append(not fence)
-    return live, fences
+        texts[-1] = prose and not items and not quoted and not lazy
+    return live, fences, texts
 
 
-def heading_span(lines, name, level=None, prefix=False):
+UNDERLINE = re.compile(r' {0,3}(=+|-+)[ \t\r]*$')
+# A line that only defines a link: `[name]: address`. It is not on the page.
+LINK_DEFINITION = re.compile(r' {0,3}\[[^\]]+\]:')
+# How a block of HTML ends, by how it opens. Any other ends at a blank line.
+HTML_ENDS = (
+    (re.compile(r'<!--'), re.compile(r'-->')),
+    (re.compile(r'<\?'), re.compile(r'\?>')),
+    (re.compile(r'<!\[CDATA\['), re.compile(r'\]\]>')),
+    (re.compile(r'<![A-Z]'), re.compile(r'>')),
+    (re.compile(r'<(?:script|pre|style|textarea)(?:[ \t]|>|$)', re.I),
+     re.compile(r'</(?:script|pre|style|textarea)>', re.I)),
+)
+BLANK = re.compile(r'^\s*$')
+
+
+def underlined_headings(lines):
+    """(line, depth, text) of every heading that is underlined, not marked `#`.
+
+    `===` under a paragraph makes it a heading of level 1, `---` one of level
+    2, and the whole paragraph is the heading's text. The same dashes are a
+    line across the page under a table, a list, a quote or a blank line, and
+    nothing at all in a fence or in HTML (issue #93).
+    """
+    live, _, texts = read_fences(lines)
+    rows = row_cells(lines)
+    found, start, html = [], None, None
+    for at, line in enumerate(lines):
+        if html:
+            html = None if html.search(line) else html
+            continue
+        mark = UNDERLINE.match(line)
+        if start is not None and live[at] and mark:
+            text = ' '.join(part.strip() for part in lines[start:at])
+            found.append((start, 1 if mark.group(1)[0] == '=' else 2, text))
+            start = None
+            continue
+        tag = re.match(r' {0,3}(<.*)', line)
+        if live[at] and tag and BLOCK_START.match(tag.group(1)):
+            start = None
+            html = next((end for opens, end in HTML_ENDS if opens.match(tag.group(1))), BLANK)
+            html = None if html.search(tag.group(1)) else html
+            continue
+        if not texts[at] or rows[at] is not None:
+            start = None
+        elif start is None and not LINK_DEFINITION.match(line):
+            start = at
+    return found
+
+
+def heading_span(lines, name, level=None, prefix=False, underlined=False):
     """(start, end) line indices of the named heading's section, or None.
 
     The one section locator in this file. A heading matches only at the start
@@ -450,24 +506,27 @@ def heading_span(lines, name, level=None, prefix=False):
     Diffract's own headings verbatim, so a conforming self-review could not
     pass this checker (cycle-7 SHI-1). The same substring matching made a
     `§ Heading` citation resolve to a template copy inside a fence (VAR-6).
+
+    With `underlined`, a heading underlined with `===` or `---` counts too, as
+    a cited artifact may be written that way (issue #93). A review's own
+    headings are the ones PROMPT.md gives it, and those are marked `#`.
     """
     want = re.sub(r'\s+', ' ', plain(name)).strip().lower()
     live = outside_fences(lines)
+    heads = []
     for i, line in enumerate(lines):
         m = re.match(r'^(#+)\s+(.*)$', line)
-        if not (live[i] and m):
+        if live[i] and m:
+            heads.append((i, len(m.group(1)), m.group(2)))
+    if underlined:
+        heads = sorted(heads + underlined_headings(lines))
+    for at, (i, depth, text) in enumerate(heads):
+        if level is not None and depth != level:
             continue
-        if level is not None and len(m.group(1)) != level:
-            continue
-        head = re.sub(r'\s+', ' ', plain(m.group(2))).strip().lower()
+        head = re.sub(r'\s+', ' ', plain(text)).strip().lower()
         if head != want and not (prefix and head.startswith(want)):
             continue
-        depth = len(m.group(1))
-        for j in range(i + 1, len(lines)):
-            n = re.match(r'^(#+)\s+', lines[j])
-            if n and live[j] and len(n.group(1)) <= depth:
-                return i, j
-        return i, len(lines)
+        return i, next((j for j, other, _ in heads[at + 1:] if other <= depth), len(lines))
     return None
 
 
@@ -1280,7 +1339,7 @@ def quoted_in_place(quote, lines):
 
 def heading_body(lines, heading):
     """Lines of the named heading's section, heading line included, or None."""
-    span = heading_span(lines, heading)
+    span = heading_span(lines, heading, underlined=True)
     return None if span is None else lines[span[0]:span[1]]
 
 
