@@ -1,6 +1,6 @@
 # Example: Web Service Review
 
-> Written against [Diffract v0.6.0](../PROMPT.md).
+> Written against [Diffract v0.7.0](../PROMPT.md).
 
 This is an anonymized example of a full Diffract cycle applied to a
 web service (Go) that calls third-party APIs, sends outbound mail,
@@ -13,20 +13,28 @@ The review itself ran on an earlier version; this file was first published with
 0.1.0. Its form is kept in step with the current version, so the version named
 above, in PLAN and in the Scorecard is that of the form.
 
+**Not yet.** The code builds and its tests pass, but it is not ready to be extracted
+as a reusable library as it was found. The most important findings: the mail sender
+depends on other parts of the service, a phone number is written to the logs, the login
+cookie has no expiry of its own, and callers cannot tell a temporary failure of another
+service from other errors. These were fixed in this review.
+
 ## PLAN
 
-Entry checks ran first: `go build ./...`, `go test ./...`, `go vet ./...`
-— all pass.
+Entry checks to run after the yes, because they can execute what the project brings:
+`go build ./...`, `go test ./...`, `go vet ./...`.
 
 ```
-Diffract: 0.6.0
+Diffract: 0.7.0
 🧭 Compass: "Is this code ready to be extracted as a reusable library?"
 🐍 Cobra:   Cautious — library-grade bar; skip only where fixing breaks a published contract.
 ⚖️ Integrity: file:line evidence per lens. Cognitive anchoring required.
 ```
 
-> **Reviewer:** Do these governors match your intent?
+> **Reviewer:** Do these governors match your intent, and may I run these three commands?
 > **User:** Yes — confirmed. Proceed.
+
+All three pass.
 
 ## DO
 
@@ -182,7 +190,7 @@ Counts below are derived from the [FINDINGS INDEX](#findings-index).
 |--------|-------|
 | Reviewer | anonymized (AI reviewer; configuration withheld with the project details) |
 | Artifact | anonymized web service repository (identifying details withheld; no public hash) |
-| Instrument | Diffract 0.6.0 |
+| Instrument | Diffract 0.7.0 |
 | Governors | 🧭 "Is this code ready to be extracted as a reusable library?" · 🐍 Library/Framework · ⚖️ file:line + anchoring |
 | Entry checks | `go build ./...`, `go test ./...`, `go vet ./...` — all pass |
 | Findings raised | 15 |

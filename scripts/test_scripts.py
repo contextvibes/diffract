@@ -1978,7 +1978,7 @@ class Fixtures(unittest.TestCase):
 
     def test_39_verdicts_tags_and_bins_restated_wrongly_fail(self):
         root = self.copy_of_repo()
-        self.edit(root, 'README.md', '`[entry waived: cannot run checks]`',
+        self.edit(root, 'README.md', '`[async — no PLAN confirmation]`',
                   '`[entry skipped: cannot run checks]`')
         self.edit(root, 'CONTRIBUTING.md', '`[async — no PLAN confirmation]`',
                   '`[async: no PLAN confirmation]` or Skip:Scope')
@@ -2155,15 +2155,17 @@ class Fixtures(unittest.TestCase):
     def test_40_what_is_missing_decides_one_result_each(self):
         classify, _ = self.entry_tables()
         results = [row[2] for row in classify]
-        self.assertEqual(len(results), 4, classify)
-        self.assertEqual(len(set(results)), 4, results)
-        tool, subset, none = (next(r for r in results if key in r) for key in
-                              ('no tool', 'target not supplied', 'inapplicable'))
-        self.assertEqual(len({tool, subset, none}), 3)
+        self.assertEqual(len(results), 5, classify)
+        self.assertEqual(len(set(results)), 5, results)
+        tool, subset, none, yes = (next(r for r in results if key in r) for key in
+                                   ('no tool', 'target not supplied', 'inapplicable', 'no yes'))
+        self.assertEqual(len({tool, subset, none, yes}), 4)
         # Rows are ordered and the first yes decides; the target rows come
-        # first, so a check missing both is settled by its target.
-        order = [r for r in results if r in (tool, subset, none)]
-        self.assertEqual(order, [none, subset, tool])
+        # first, so a check missing both is settled by its target. Nobody is
+        # asked for a yes to a check that could not run anyway, and no check
+        # that needs one gets to the last row, which runs it.
+        self.assertEqual(results[:4], [none, subset, tool, yes])
+        self.assertTrue(results[4].startswith('run,'), results[4])
 
     def test_40_the_three_cases_carry_three_different_tags(self):
         _, outcomes = self.entry_tables()
@@ -2177,11 +2179,11 @@ class Fixtures(unittest.TestCase):
         self.assertEqual(sorted(tag.values()),
                          sorted(['[entry waived: cannot run checks]',
                                  '[entry partial: <checks not run>]', 'none']))
-        # The partial tag says which of the two was missing, so a run that
-        # lacked a tool and one that lacked a file stay apart in the record.
+        # The partial tag says which of the three was missing, so a run that
+        # lacked a tool, a file or a yes can be told apart in the record.
         prose = ' '.join(read(os.path.join(ROOT, 'PROMPT.md')).split())
         self.assertIn('names each check not run and what was missing for it — '
-                      '`no tool` or `target not supplied`', prose)
+                      '`no tool`, `target not supplied` or `no yes`', prose)
 
     # -- issue #51: one machine-readable spec, held to the prose ------------
 

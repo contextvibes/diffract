@@ -375,8 +375,9 @@ No findings matching this pattern.
 
 ## Automation: Tools First
 
-Use deterministic tools before applying judgment. A tool finding is more
-reliable than an AI finding — and more reproducible.
+Use deterministic tools before applying judgment. One that executes the
+artifact's own code needs a yes first ([PROMPT.md](../PROMPT.md), PLAN). A tool
+finding is more reliable than an AI finding — and more reproducible.
 
 | Lens | Deterministic Tools | AI Adds |
 |------|--------------------:|---------|
