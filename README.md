@@ -71,8 +71,9 @@ from outside — form and fidelity, never judgment:
 `scripts/check_review.py` verifies a review's shape — its lens
 sections, its mandated sections, its verdicts and severities, its
 Scorecard rows and counts, that every finding raised by a lens reaches the
-index, and that every Evidence quote is verbatim in the frozen artifact — and
-it names in its own output both what it checked and what it did not;
+index, that the index and the block of JSON below it say the same, and that
+every Evidence quote is verbatim in the frozen artifact — and it names in its
+own output both what it checked and what it did not;
 `scripts/render_scorecard.py` derives the Scorecard counts from the review's
 own index instead of trusting them; `scripts/check.py` runs the entry gate
 the review claims to have passed; and `calibration/` scores a reviewer

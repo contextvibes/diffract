@@ -72,7 +72,8 @@ confirm:
       "Estimated remaining Majors", and
       "Tags" rows), Gap Analysis, and Defect Prevention
 - [ ] The review ends with `## FINDINGS INDEX` carrying the `Cycle`
-      column, and every count stated elsewhere matches its row count
+      column, every count stated elsewhere matches its row count, and the
+      `json diffract-index` block below the table repeats its rows
 
 ### Improve Documentation
 

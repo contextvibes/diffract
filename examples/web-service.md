@@ -266,3 +266,26 @@ Counts below are derived from the [FINDINGS INDEX](#findings-index).
 | OBS-3 | 🔍 Observability | 1 | runner.go:52 | Minor | Fix | Job log lines carry no run ID. | High |
 | W5H-1 | W5H1 | 1 | main.go:42 | Minor | Fix | The 25s idle timeout has no stated rationale. | Medium |
 | W5H-2 | W5H1 | 1 | decode.go:58 | Minor | Fix | Accepting a second date layout has no stated rationale. | Medium |
+
+```json diffract-index
+{
+  "format": 1,
+  "findings": [
+    {"id": "SUB-1", "lens": "Subtract", "cycle": 1, "lines": [{"file": "accesslog.go", "from": 17, "to": 17}], "severity": "Minor", "verdict": "Fix", "claim": "Access-log middleware is defined but never mounted.", "confidence": "High"},
+    {"id": "SUB-2", "lens": "Subtract", "cycle": 1, "lines": [{"file": "item.go", "from": 31, "to": 31}], "severity": "Minor", "verdict": "Fix", "claim": "`ArchivedTags` is never read or written.", "confidence": "High"},
+    {"id": "NAM-1", "lens": "Name", "cycle": 1, "lines": [{"file": "client.go", "from": 9, "to": 9}], "severity": "Minor", "verdict": "Fix", "claim": "Comment names the old \"Weather client\" package.", "confidence": "High"},
+    {"id": "TRU-1", "lens": "Truth", "cycle": 1, "lines": [{"file": "item.go", "from": 15, "to": 15}], "severity": "Major", "verdict": "Fix", "claim": "Price is stored twice, as cents and as a formatted string.", "confidence": "High"},
+    {"id": "TRU-2", "lens": "Truth", "cycle": 1, "lines": [{"file": "main.go", "from": 38, "to": 38}], "severity": "Minor", "verdict": "Skip:Cobra", "claim": "Timeout constants are duplicated across two binaries.", "confidence": "High"},
+    {"id": "BOU-1", "lens": "Boundary", "cycle": 1, "lines": [{"file": "send.go", "from": 11, "to": 11}], "severity": "Major", "verdict": "Fix", "claim": "Mail sender imports domain and template packages.", "confidence": "High"},
+    {"id": "SHI-1", "lens": "Shield", "cycle": 1, "lines": [{"file": "signup.go", "from": 72, "to": 72}], "severity": "Major", "verdict": "Fix", "claim": "A failed signup logs the phone number in full.", "confidence": "High"},
+    {"id": "SHI-2", "lens": "Shield", "cycle": 1, "lines": [{"file": "cookie.go", "from": 31, "to": 31}], "severity": "Major", "verdict": "Fix", "claim": "Login cookie is set without expiry.", "confidence": "High"},
+    {"id": "SHI-3", "lens": "Shield", "cycle": 1, "lines": [{"file": "main.go", "from": 64, "to": 64}], "severity": "Major", "verdict": "Skip:Compass", "claim": "Public endpoints have no rate limiting.", "confidence": "High"},
+    {"id": "VAR-1", "lens": "Variety", "cycle": 1, "lines": [{"file": "http.go", "from": 96, "to": 96}], "severity": "Major", "verdict": "Fix", "claim": "503 responses fall to the default branch in every upstream client.", "confidence": "High"},
+    {"id": "OBS-1", "lens": "Observability", "cycle": 1, "lines": [{"file": "check.go", "from": 44, "to": 44}], "severity": "Major", "verdict": "Fix", "claim": "A quota-check failure is discarded without logging.", "confidence": "High"},
+    {"id": "OBS-2", "lens": "Observability", "cycle": 1, "lines": [{"file": "panic.go", "from": 19, "to": 19}], "severity": "Major", "verdict": "Fix", "claim": "Panic handler logs no request context.", "confidence": "High"},
+    {"id": "OBS-3", "lens": "Observability", "cycle": 1, "lines": [{"file": "runner.go", "from": 52, "to": 52}], "severity": "Minor", "verdict": "Fix", "claim": "Job log lines carry no run ID.", "confidence": "High"},
+    {"id": "W5H-1", "lens": "W5H1", "cycle": 1, "lines": [{"file": "main.go", "from": 42, "to": 42}], "severity": "Minor", "verdict": "Fix", "claim": "The 25s idle timeout has no stated rationale.", "confidence": "Medium"},
+    {"id": "W5H-2", "lens": "W5H1", "cycle": 1, "lines": [{"file": "decode.go", "from": 58, "to": 58}], "severity": "Minor", "verdict": "Fix", "claim": "Accepting a second date layout has no stated rationale.", "confidence": "Medium"}
+  ]
+}
+```

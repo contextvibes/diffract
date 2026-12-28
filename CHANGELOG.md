@@ -16,6 +16,46 @@ here, by `scripts/release_notes.py` in `.github/workflows/release.yml`.
 
 ## [Unreleased]
 
+**A review ends with its Findings Index as data.** Below the table stands a block,
+`json diffract-index`, that repeats its rows as JSON, so a tool can read the
+findings without parsing Markdown (#43). A reviewer with no scripts writes it by
+hand, and `PROMPT.md` says how. `check_review.py` fails a review in which the two
+differ, and names the row and the field; only a difference in `Line(s)` is a note.
+Neither side is right by rule, because a script cannot know which one the reviewer
+meant.
+
+The block is asked for from 0.6.0. An older review passes without one, so the two
+frozen 0.3.0 reviews stay as they are: they are evidence of what that version
+produced, and editing them would destroy it. `examples/web-service.md` carries a
+block. A review with a block also passes the scripts of 0.5.2.
+
+Three rules come with it, because the table and the block can only be compared
+when both can be read:
+
+- `PROMPT.md` now says how a `Line(s)` cell lists several places, and that a cited
+  line exists. The block names each place in fields of its own, so from 0.6.0 a
+  line past the end of its file fails. The cell is only compared: a file name or
+  heading can hold what separates two places, so where a script cannot tell that
+  both sides name the same places, a `NOTE:` shows them, for a person to judge.
+  A cell that names other places, or reads `banana`, gets that note too. PLAN no
+  longer offers paragraph references, which no script can read. The newline that
+  ends a file no longer counts as a line of its own;
+- an ID is used once in a review. `check_review.py` passed two findings under one
+  ID, and nothing could then tell which of them a quote belonged to (#84). This
+  too holds from 0.6.0, or for an older review that has a block;
+- a `Cycle` cell is a whole number from 1. Any text passed (#85). This holds for
+  every review: `PROMPT.md` has said since 0.2.4, when the column came, that it
+  holds the cycle.
+
+`PROMPT.md` also asks for a blank line under the Findings Index and the Scorecard.
+Without one the next line of text is a row of the table, on GitHub and, since
+0.5.2, for the scripts (#80).
+
+`docs/calibration.md` told reviewers to stop at CHECK, but the index is written
+after it, so a run read literally had none. It now says to finish the review and
+fix nothing. Its template no longer asks for a second rating of each finding:
+`Confidence` is the forecast that is scored, and nothing used the other.
+
 **Code under a list item no longer hides the rest of a review.** Under a list,
 the scripts took any indented `~~~` or ```` ``` ```` for the start of a fence. One
 that stands four columns or more past its item's text is code on GitHub and
@@ -72,8 +112,9 @@ that could be part of the next file's name can still be lost, as in
 
 **The `Line(s)` column is read.** `check_review.py` never looked at it, so an index
 row passed with any text there and nothing said so (#77). An empty cell fails
-now. Every other doubt is a `NOTE:` that names the row, and the review still
-passes, `banana` and a line past the end of the file included:
+now. In a review made before 0.6.0, every other doubt is a `NOTE:` that names the
+row, and the review still passes, `banana` and a line past the end of the file
+included:
 
 - a cell that is not read as `file:line` or `file § heading`, such as `banana`,
   `spec.md:84 and 90` or `spec.md ¶ 3`;
@@ -81,9 +122,9 @@ passes, `banana` and a line past the end of the file included:
 - a cell read with no file, when files with different names are given;
 - a file that is none of the supplied artifacts.
 
-These are not failures, because `PROMPT.md` does not say how to list several
+These are not failures there, because `PROMPT.md` did not say how to list several
 places in this column, how to write a range in it or where a heading ends, and it
-allows a section or paragraph reference in no set form. Each stricter rule that was
+allowed a section or paragraph reference in no set form. Each stricter rule that was
 tried failed some sound cell. So look at the cell a note names: it may be right.
 `SKILL.md` now says so too.
 

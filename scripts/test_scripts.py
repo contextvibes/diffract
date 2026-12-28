@@ -14,6 +14,7 @@ Exit code 0 = every fixture behaves as expected. Standard library only.
 """
 
 import itertools
+import json
 import os
 import re
 import shutil
@@ -1143,7 +1144,8 @@ class Fixtures(unittest.TestCase):
                 'FAIL: SUB-2: Line(s) is empty, expected file:line or file § heading'])
 
     def test_77_no_other_cell_fails(self):
-        # Rows of up to five parts, whatever they say, with every set of files.
+        # Cells of up to four parts, whatever they say, and of five when the
+        # second is a colon, with every set of files.
         check_review = self.module_77()
         parts = ('a.md', 'docs/b.md', 'c.md', ' § ', '§', ':', '20', '9000', '7-3', '; ', ', ', ' ', 'and', '(', '*')
         cells = {''.join(p).strip() for n in range(1, 6) for p in itertools.product(parts, repeat=n)
@@ -1154,17 +1156,17 @@ class Fixtures(unittest.TestCase):
         for artifacts in ({}, {'a.md': long}, {'b.md': short}, {'a.md': long, 'b.md': short},
                           {'2/a.md': (['a.md'], ['x']), '1/a.md': long}):
             failures = []
-            check_review.check_places(rows, artifacts, failures)
+            check_review.check_places(rows, artifacts, {}, failures)
             self.assertEqual(failures, [])
 
     def test_77_what_a_cell_is_told(self):
-        spec, lines = 'semver-2.0.0-seeded.md', len(read(SEEDED_ARTIFACT).split('\n'))
+        spec, lines = 'semver-2.0.0-seeded.md', len(read(SEEDED_ARTIFACT).splitlines())
         for cell in (f'{spec}:84', f'{spec}:1-{lines}', f'{spec}:84, 90; {spec}:7', '84', ':84-85', f'`{spec}:84`',
                      f'{spec} § Summary', f'{spec} § Summary; § Goals', '§ Summary'):
             with self.subTest(cell):
                 code, out = self.cell_77(cell)
                 self.assertEqual((code, out.count('NOTE: ')), (0, 0), out)
-        for cell in (f'{spec}:84 and 90', f'{spec}:L84', f'{spec}:120-30', f'{spec}:0', f'{spec} §Summary',
+        for cell in ('banana ' * 9 + 'end', f'{spec}:84 and 90', f'{spec}:L84', f'{spec}:120-30', f'{spec}:0', f'{spec} §Summary',
                      f'{spec} ¶ 3', f'{spec}, 3rd paragraph', 'Section 2', '2026-10-05-plan.md:84 and 85',
                      spec, 'banana', '-', '*', '``'):
             with self.subTest(cell):
@@ -1174,7 +1176,7 @@ class Fixtures(unittest.TestCase):
                     'NOTE: SUB-2: Line(s) is not read as file:line or file § heading, '
                     f'so it was not checked: {cell[:40]!r}'])
         for cell, cited in ((f'{spec}:9000', '9000'), (f'{spec}:8400-8500', '8400-8500'), (':9000', '9000'),
-                            (f'{spec}:84-{lines + 1}', f'84-{lines + 1}'), (f'{spec}:84, 1201', '1201'),
+                            (f'{spec}:84-{lines + 1}', f'84-{lines + 1}'), (f'{spec}:9000, 9000; {spec}:9000', '9000'), (f'{spec}:84, 1201', '1201'),
                             (f'{spec} § Roadmap; 2026', '2026')):
             with self.subTest(cell):
                 code, out = self.cell_77(cell)
@@ -1182,6 +1184,22 @@ class Fixtures(unittest.TestCase):
                 (note,) = re.findall('NOTE: .*', out)
                 self.assertTrue(note.startswith(f'NOTE: SUB-2: Line(s) is read as line {cited}, past the end of '), note)
                 self.assertTrue(note.endswith(f'{spec} (1-{lines}): {cell[:40]!r}'), note)
+
+    def test_77_a_file_ends_at_its_last_line(self):
+        # With and without a newline at the end, and with Windows line ends.
+        check_review = self.module_77()
+        for text, last in (('', 1), ('\n', 1), ('a\nb\n', 2), ('a\nb', 2), ('a\n\n', 2), ('a\r\nb\r\n', 2), ('a', 1)):
+            for block in (False, True):
+                with self.subTest(text, block=block):
+                    failures, artifacts = [], {'a.md': (['a.md'], text.split('\n'))}
+                    def told(line):
+                        rows, cited = [['SUB-1', 'Subtract', '1', f'a.md:{line}']], {'SUB-1': [('a.md', line, line)]}
+                        return check_review.check_places(rows, artifacts, cited if block else {}, failures) + failures
+                    self.assertEqual(told(last), [])
+                    said = f"the index block cites 'a.md:{last + 1}'" if block else f"'a.md:{last + 1}'"
+                    self.assertEqual(told(last + 1), [f'SUB-1: Line(s) is read as line {last + 1}, past the end of '
+                                                      f'a.md (1-{last}): {said}'])
+                    self.assertEqual(len(failures), block)
 
     def test_77_with_more_than_one_artifact(self):
         # In a folder of its own: the other rows and quotes name the published
@@ -1201,6 +1219,8 @@ class Fixtures(unittest.TestCase):
                 (short, 'cycle-2/semver-2.0.0-seeded.md:84', (r'as line 84, past the end of .*\(1-1\)',)),
                 (short, 'semver-2.0.0-seeded.md:9000', ('as line 9000, past the end of .*' + both,)),
                 (other, 'semver-2.0.0-seeded.md:84', ()), (other, ':84', (nameless,)), (other, '84-85', (nameless,)),
+                (other, ':84; semver-2.0.0-seeded.md:90', (nameless,)),
+                (other, ':84' + ', 85' * 20, (nameless + '.{44}$',)),
                 (other, '§ Summary (semver-2.0.0-seeded.md)', (nameless,)),
                 (other, ':9000', (nameless, 'as line 9000, past the end of .*' + both)),
                 (other, 'other.md:1; :84', (r'as line 84, past the end of .*other\.md \(1-1\)',))):
@@ -1237,7 +1257,8 @@ class Fixtures(unittest.TestCase):
         self.assertIn('NOTE: SUB-2: Line(s) is not read as', out)
 
     def test_77_without_the_artifact(self):
-        text, cite = read(WEB), 'Subtract | 1 | accesslog.go:17 |'
+        # Without its block, which would disagree with the changed cell.
+        text, cite = read(WEB).split('```json diffract-index')[0], 'Subtract | 1 | accesslog.go:17 |'
         self.assertIn(cite, text)
         for cell, code, note in (('', 1, 0), ('banana', 0, 1), ('accesslog.go:9000', 0, 0)):
             with self.subTest(cell):
@@ -1254,8 +1275,424 @@ class Fixtures(unittest.TestCase):
         code, out = self.check(SEEDED, SEEDED_ARTIFACT)
         self.assertEqual(code, 0, out)
         self.assertIn('no Line(s) cell empty, and each line read from one inside an artifact it can mean, '
-                      'except where a NOTE names the cell; every mandated', out)
+                      'except where a NOTE names the row; every mandated', out)
         self.assertIn('whether a heading cited in Line(s) exists', out.split('not checked: ')[1])
+
+    # -- issue #43: the index block says what the table says -----------------
+
+    ROWS_43 = (
+        ('SUB-1', 'Subtract', 1, 'a.md:12-14, 40; b.md:4', 'Minor', 'Fix',
+         r'The `<x>` rule *is* 2 \* 3, `a\|b` and C:\new \"quoted\".', 'High'),
+        ('NAM-1', '\U0001f3f7\ufe0f Name', 2, 'my docs/a.md § The `run` step; § B, part 2', 'Major',
+         'Skip:Cobra', 'A name &amp; a  “thing” — two.', 'Low'),
+        ('W5H-1', 'W5H1', 1, ':7', 'Minor', 'Discard:Integrity', 'No file named.', 'Medium'))
+    ENTRIES_43 = (
+        dict(id='SUB-1', lens='Subtract', cycle=1,
+             lines=[dict(file='a.md', to=14, **{'from': 12}), dict(file='a.md', to=40, **{'from': 40}),
+                    dict(file='b.md', to=4, **{'from': 4})],
+             severity='Minor', verdict='Fix',
+             claim=r'The `<x>` rule *is* 2 \* 3, `a|b` and C:\new \"quoted\".', confidence='High'),
+        dict(id='NAM-1', lens='Name', cycle=2,
+             lines=[dict(file='my docs/a.md', heading='The `run` step'),
+                    dict(file='my docs/a.md', heading='B, part 2')],
+             severity='Major', verdict='Skip:Cobra', claim='A name &amp; a  “thing” — two.',
+             confidence='Low'),
+        dict(id='W5H-1', lens='W5H1', cycle=1, lines=[dict(to=7, **{'from': 7})], severity='Minor',
+             verdict='Discard:Integrity', claim='No file named.', confidence='Medium'))
+
+    def block_43(self, entries, **outer):
+        return ('```json diffract-index\n' + json.dumps(
+            dict({'format': 1, 'findings': list(entries)}, **outer), ensure_ascii=False, indent=1)
+            + '\n```\n')
+
+    def faults_43(self, block, rows=ROWS_43, version='0.6.0', above='', below=''):
+        """The failures of check_index_block() for a review of just these parts."""
+        sys.path.insert(0, SCRIPTS)
+        try:
+            import check_review
+        finally:
+            sys.path.pop(0)
+        table = ''.join('| ' + ' | '.join(map(str, row)) + ' |\n' for row in rows)
+        review = (f'### Scorecard\n\n| Metric | Value |\n|---|---|\n| Instrument | Diffract {version} |\n\n'
+                  f'## FINDINGS INDEX\n\n{above}'
+                  '| ID | Lens | Cycle | Line(s) | Severity | Verdict | Claim (one sentence) | Confidence |\n'
+                  f'|----|------|-------|---------|----------|---------|----------------------|------------|\n'
+                  f'{table}\n{block}{below}')
+        failures, notes = [], []
+        vocab = check_review.normative_vocabulary(os.path.join(ROOT, 'PROMPT.md'), failures)
+        check_review.check_index_block(review, vocab, failures, notes)
+        return failures + [f'NOTE: {n}' for n in notes]
+
+    def entry_43(self, at=0, drop=(), **change):
+        """The three entries with one of them changed."""
+        out = [dict(e) for e in self.ENTRIES_43]
+        out[at].update(change)
+        for key in drop:
+            del out[at][key]
+        return self.block_43(out)
+
+    def test_43_the_template_is_a_block_the_script_reads(self):
+        block = read(os.path.join(ROOT, 'PROMPT.md')).split('```json diffract-index\n')[1].split('```')[0]
+        row = ('SUB-1', 'Subtract', 1, 'src/app.py:12-14', 'Minor', 'Fix', 'The claim, word for word as in the table.', 'High')
+        self.assertEqual(self.faults_43(f'```json diffract-index\n{block}```\n', rows=(row,)), [])
+
+    def test_43_a_row_of_the_wrong_width_is_not_called_missing(self):
+        row = ('SUB-1', 'Subtract', 1, 'a.md:3', 'Minor', 'Fix', 'One | two.', 'High')
+        entry = dict(id='SUB-1', lens='Subtract', cycle=1, lines=[{'file': 'a.md', 'from': 3, 'to': 3}],
+                     severity='Minor', verdict='Fix', claim='One | two.', confidence='High')
+        self.assertEqual(self.faults_43(self.block_43([entry]), rows=(row,)), [])
+        # Nor is a row of another table below the block a finding.
+        block = self.block_43(self.ENTRIES_43)
+        self.assertEqual(self.faults_43(block, below='\n| a | b |\n|---|---|\n| 1 | 2 |\n'), [])
+
+    def test_43_a_mark_in_a_file_name_and_a_space_after_the_opener(self):
+        row = ('SUB-1', 'Subtract', 1, 'src/`*.md`:3', 'Minor', 'Fix', 'One.', 'High')
+        entry = dict(id='SUB-1', lens='Subtract', cycle=1, lines=[{'file': 'src/*.md', 'from': 3, 'to': 3}],
+                     severity='Minor', verdict='Fix', claim='One.', confidence='High')
+        block = self.block_43([entry]).replace('diffract-index\n', 'diffract-index  \n', 1)
+        self.assertEqual(self.faults_43(block, rows=(row,)), [])
+
+    def test_43_a_block_that_agrees_passes(self):
+        self.assertEqual(self.faults_43(self.block_43(self.ENTRIES_43)), [])
+        self.assertEqual(self.faults_43(self.block_43([]), rows=()), [])
+
+    def test_43_what_the_block_may_write_differently(self):
+        for block in (
+                self.block_43(self.ENTRIES_43[::-1]),
+                self.entry_43(lines=self.ENTRIES_43[0]['lines'][::-1]),
+                self.entry_43(1, lens='\U0001f3f7\ufe0f Name'),
+                self.entry_43(claim=r'The <x> rule is 2 * 3,  a|b and C:\new "quoted".'),
+                self.entry_43(claim=r'The &lt;x&gt; rule is 2 \* 3, a\|b and C:\new "quoted".'),
+                self.entry_43(1, claim='A name & a “thing” — two.'),
+                self.entry_43(1, lines=[dict(file='my docs/a.md', heading='The run step'),
+                                        dict(file='my docs/a.md', heading='B, part 2')])):
+            with self.subTest(block):
+                self.assertEqual(self.faults_43(block), [])
+
+    def test_43_a_pipe_in_a_file_name(self):
+        rows = [(*self.ROWS_43[2][:3], r'a\|b.md:7', *self.ROWS_43[2][4:])]
+        entry = dict(self.ENTRIES_43[2], lines=[dict(file='a|b.md', to=7, **{'from': 7})])
+        self.assertEqual(self.faults_43(self.block_43([entry]), rows=rows), [])
+
+    def test_43_what_follows_prompt_to_the_letter_passes(self):
+        # File names, headings and claims that PROMPT.md allows, however odd.
+        files = ('a.md', 'my docs/c d.md', '1 intro.md', '2026-10 plan.md', '84', '§1.md', '1: x.md', ':x.md', 'src §',
+                 '2019–2020 plan.md', 'a, b.md', 'a; b.md:3', 'a § b.md', 'docs\\', 'x:', 'R&amp;D x.md', '1-2', 'x:7.md',
+                 '2026-10-05-plan.md', '2026-10-05 plan.md', '12a.md', '1.md', '#1.md', 'C:\\x\\e.md', 'a:b.md', 'a(1).md',
+                 'R&D.md', '_x_.md', '[id].tsx', '*.md', '.env', 'a§b.md', '文档.md', 'a|b.md', '../up.md', 'LICENSE',
+                 'a.md and b.md')
+        headings = ('Goals', '1.2 Scope', 'Step 3:12', 'A, B and 4', '`run` *now*', 'C:\\new', 'A § B', '&lt;x&gt;', 'a|b', '40',
+                    'A;B', 'A; b.md:4', 'The `;` operator', '**Note;** read first', 'GET /x?user&section', 'R&Delta', 'x &#5', 'C:\\new\\', 'Q &amp; A', 'b.md:4', '\\_init\\_', 'end;', '🛡️ Shield')
+        claims = ('`<x>` *is* **2** \\* 3', 'a|b and `c|d`', 'C:\\new "q" “q”', '&lt; &amp;lt; <br>', '\\ \\\\ \\| \\n \\u0041',
+                  '[a](b.md) ~~x~~ {} 5 < 6', 'é — 🛡️\u00a0x')
+        rows, entries = [], []
+        for at, name in enumerate(files):
+            for n, heading in enumerate(headings):
+                claim = claims[(at + n) % len(claims)]
+                cell = f'{name}:3-5, 7; {name} § {heading}; b.md:9, {name}:2; § {heading}'
+                fid, lens = f'SUB-{len(rows) + 1}', ('Subtract', '\U0001f5d1\ufe0f Subtract')[n % 2]
+                rows.append((fid, lens, 1, cell.replace('|', '\\|'), 'Minor', 'Fix', claim.replace('|', '\\|'), 'High'))
+                places = [(name, 3, 5), (name, 7, 7), (name, heading), ('b.md', 9, 9), (name, 2, 2), (name, heading)]
+                entries.append(dict(id=fid, lens='Subtract', cycle=1, severity='Minor', verdict='Fix', claim=claim,
+                                    confidence='High', lines=[
+                                        {'file': p[0], 'heading': p[1]} if len(p) == 2 else
+                                        {'file': p[0], 'from': p[1], 'to': p[2]} for p in places]))
+        # A cell gets a note at most.
+        self.assertEqual([f for f in self.faults_43(self.block_43(entries), rows=rows)
+                          if ': compare Line(s) with the index block, ' not in f], [])
+    def test_43_each_field_that_differs_is_named(self):
+        for at, key, value, told, said in (
+                (0, 'lens', 'Name', "'Subtract'", "'Name'"),
+                (0, 'cycle', 2, '1', '2'),
+                (0, 'severity', 'Major', "'Minor'", "'Major'"),
+                (0, 'verdict', 'Skip:Cobra', "'Fix'", "'Skip:Cobra'"),
+                (0, 'confidence', 'Low', "'High'", "'Low'"),
+                (2, 'claim', 'No file is named.', "'No file named.'", "'No file is named.'"),
+                (1, 'claim', 'A name &amp; a "thing" — two.', "'A name & a “thing” — two.'",
+                 "'A name & a \"thing\" — two.'")):
+            with self.subTest(key=key, value=value):
+                fid = self.ENTRIES_43[at]['id']
+                self.assertEqual(self.faults_43(self.entry_43(at, **{key: value})), [
+                    f'{fid}: the index table and the index block disagree on {key}: '
+                    f'table {told}, block {said}'])
+
+    def test_43_a_cycle_with_leading_zeros_is_compared(self):
+        rows = [(*self.ROWS_43[2][:2], '0000000001', *self.ROWS_43[2][3:])]
+        self.assertEqual(self.faults_43(self.block_43([self.ENTRIES_43[2]]), rows=rows), [])
+        self.assertEqual(self.faults_43(self.block_43([dict(self.ENTRIES_43[2], cycle=5)]), rows=rows),
+                         ['W5H-1: the index table and the index block disagree on cycle: table 1, block 5'])
+
+    def test_43_a_long_claim_is_cut_to_where_it_differs(self):
+        rows = [(*self.ROWS_43[2][:6], 'word ' * 40 + 'end', 'Medium')]
+        entry = dict(self.ENTRIES_43[2], claim='word ' * 20 + 'other ' + 'word ' * 19 + 'end')
+        (fault,) = self.faults_43(self.block_43([entry]), rows=rows)
+        self.assertIn("table '…word word word word word", fault)
+        self.assertIn("block '…word word word other", fault)
+        self.assertLess(len(fault), 200)
+
+    def test_43_a_row_on_one_side_only_is_named(self):
+        self.assertEqual(self.faults_43(self.block_43(self.ENTRIES_43[1:])),
+                         ['SUB-1: in the index table, not in the index block'])
+        self.assertEqual(self.faults_43(self.block_43(self.ENTRIES_43), rows=self.ROWS_43[1:]),
+                         ['SUB-1: in the index block, not in the index table'])
+        self.assertEqual(self.faults_43(self.block_43([*self.ENTRIES_43, self.ENTRIES_43[0]])),
+                         ['SUB-1: in the index block twice'])
+
+    def test_43_a_block_that_cannot_be_read_is_named(self):
+        good = self.block_43(self.ENTRIES_43)
+        shape = "index block: expected an object with 'format' and 'findings' and nothing else"
+        for block, fault in (
+                (good.replace('"format": 1,', '"format": 1'),
+                 "index block is not valid JSON: Expecting ',' delimiter, at line 18 of the review"),
+                (good.replace('"cycle": 1,', '"cycle": 1, "cycle": 2,', 1),
+                 "index block: the key 'cycle' is written twice in one entry"),
+                ('```json diffract-index\n' + '[' * 100000 + '\n```\n', 'index block is not valid JSON: '),
+                ('```json diffract-index\n' + '[' * 200000 + ']' * 200000 + '\n```\n', 'index block is not valid JSON: '),
+                ('```json diffract-index\n[]\n```\n', shape),
+                ('```json diffract-index\n```\n', 'index block is not valid JSON: '),
+                (self.block_43(self.ENTRIES_43, made_by='x'), shape),
+                (self.block_43(self.ENTRIES_43, findings={}), shape),
+                (self.block_43(self.ENTRIES_43, format='1'), 'index block: format "1" is not one this script knows (1)'),
+                (self.block_43(self.ENTRIES_43, format=2), 'index block: format 2 is not one this script knows (1)'),
+                (self.block_43(self.ENTRIES_43, format=True), 'index block: format true is not one'),
+                (good[:-4], 'the index block is never closed')):
+            with self.subTest(fault):
+                (found,) = self.faults_43(block)
+                self.assertTrue(found.startswith(fault), found)
+
+    def test_43_a_field_at_fault_is_named(self):
+        place = dict(file='a.md', to=14, **{'from': 12})
+        lines = 'SUB-1: lines in the index block is '
+        for block, faults in (
+                (self.entry_43(severty='Minor'), ["SUB-1: the index block has an unknown field 'severty'"]),
+                (self.entry_43(drop=['severity']), ["SUB-1: the index block has no 'severity'"]),
+                (self.entry_43(cycle='1'), ["SUB-1: cycle in the index block is '1', expected a whole number from 1"]),
+                (self.entry_43(cycle=0), ['SUB-1: cycle in the index block is 0, expected a whole number from 1']),
+                (self.entry_43(cycle=True), ['SUB-1: cycle in the index block is True, expected a whole number from 1']),
+                (self.entry_43(claim=None), ['SUB-1: claim in the index block is not text']),
+                (self.block_43([*self.ENTRIES_43, 'x']), ['index block: entry 4 is not an object']),
+                *((self.entry_43(lines=value), [lines]) for value in (
+                    'a.md:12', [], ['a.md:12'], [dict(place, line=3)], [dict(file='a.md')], [dict(place, to=11)],
+                    [dict(place, to='14')], [dict(place, to=14.0)], [dict(place, to=True, **{'from': True})], [dict(place, heading='x')],
+                    [dict(place, file='')], [dict(place, file=None)], [dict(file='a.md', heading=' ')],
+                    [dict(file='a.md', **{'from': 12})]))):
+            with self.subTest(block):
+                found = self.faults_43(block)
+                self.assertEqual(len(found), len(faults), found)
+                for one, fault in zip(found, faults):
+                    self.assertTrue(one.startswith(fault), one)
+
+    def test_43_where_the_block_stands(self):
+        good, none = self.block_43(self.ENTRIES_43), 'the Findings Index has no ```json diffract-index block: '
+        for block, above, below, fault in (
+                ('', '', '', none + 'write one below the table'),
+                (good.replace('json diffract-index', 'json'), '', '',
+                 none + "a fence opens with '```json', and its first line must be ```json diffract-index, with nothing before it"),
+                (good.replace('json diffract-index', 'JSON diffract-index'), '', '',
+                 none + "a fence opens with '```JSON diffract-index', and its first line must be"),
+                (good.replace('```json diffract-index', '```'), '', '', none + "a fence opens with '```', and"),
+                ('  ' + good, '', '', none + "a fence opens with '  ```json diffract-index', and"),
+                ('````markdown\n' + good + '````\n', '', '',
+                 none + 'there is one inside another fence, which GitHub shows as text'),
+                ('## APPENDIX\n\n' + good, '', '', none + 'there is one under another heading'),
+                (good, '', '\n' + good, 'the review has 2 ```json diffract-index blocks, expected one'),
+                (good, '', '\n## APPENDIX\n\n' + good, 'the review has 2 ```json diffract-index blocks')):
+            with self.subTest(fault):
+                found = self.faults_43(block, above=above, below=below)
+                self.assertEqual(len(found), 1, found)
+                self.assertTrue(found[0].startswith(fault), found[0])
+
+    def test_43_the_block_stands_below_the_table(self):
+        good = self.block_43(self.ENTRIES_43)
+        self.assertEqual(self.faults_43('', above=good + '\n'),
+                         ['the index block is above the table, expected below it'])
+
+    def test_43_an_older_review_needs_no_block(self):
+        good = self.block_43(self.ENTRIES_43)
+        for version in ('0.3.0', '0.5.2'):
+            self.assertEqual(self.faults_43('', version=version), [])
+            self.assertEqual(self.faults_43(good, version=version), [])
+            self.assertEqual(len(self.faults_43(self.entry_43(severity='Major'), version=version)), 1)
+        for version in ('0.6.0', '0.10.1', '1.0.0'):
+            self.assertEqual(len(self.faults_43('', version=version)), 1)
+
+    def new_review(self, change=lambda text: text, block=True):
+        """The published review as one made under 0.6.0, its index changed by
+        `change` before the block is written from it."""
+        text = read(SEEDED).replace('| Instrument | Diffract 0.3.0 |', '| Instrument | Diffract 0.6.0 |')
+        # The Scorecard's rows changed in 0.4.0.
+        text, count = re.subn(r'\| Fixed \| (.*) \|\n', r'| Fix verdicts | \1 |\n| Fixes applied | 0 |\n| W5H1 run | yes |\n', text)
+        self.assertEqual(count, 1)
+        text = change(text)
+        entries = []
+        for row in text.split('\n## FINDINGS INDEX\n')[1].split('\n'):
+            cells = [c.strip() for c in re.split(r'(?<!\\)\|', row)[1:-1]]
+            place = re.fullmatch(r'(.+):(\d+)(?:-(\d+))?', cells[3]) if len(cells) == 8 else None
+            if place:
+                entries.append(dict(
+                    id=cells[0], lens=cells[1], cycle=1, severity=cells[4], verdict=cells[5],
+                    claim=cells[6].replace('\\|', '|'), confidence=cells[7],
+                    lines=[dict(file=place[1], to=int(place[3] or place[2]), **{'from': int(place[2])})]))
+        return self.write('new.md', text.rstrip() + '\n\n' + (self.block_43(entries) if block else ''))
+
+    def test_43_a_whole_review_with_its_block(self):
+        code, out = self.check(self.new_review(), SEEDED_ARTIFACT)
+        self.assertEqual(code, 0, out)
+        self.assertIn('no ID used twice; the index block below the table saying the same as the table', out)
+        self.assertNotIn('skipped: the index block', out)
+        for script in ('render_scorecard.py', 'score_seeds.py'):
+            seeds = ['--seeds', os.path.join(ROOT, 'calibration', 'seeds.md')] * (script == 'score_seeds.py')
+            code, out = run(script, self.new_review(), *seeds)
+            self.assertEqual(code, 0, out)
+        code, out = self.check(self.new_review(block=False), SEEDED_ARTIFACT)
+        self.assertEqual(code, 1, out)
+        self.assertEqual(re.findall('FAIL: .*', out), [
+            'FAIL: the Findings Index has no ```json diffract-index block: write one below the table'])
+        code, out = self.check(SEEDED, SEEDED_ARTIFACT)
+        self.assertIn('skipped: the index block and whether an ID is used twice', out)
+        self.assertNotIn('no ID used twice', out)
+
+    def lines_43(self, cell, *places):
+        """What check_index_block() says of a cell beside these places."""
+        entry = dict(id='SUB-1', lens='Subtract', cycle=1, severity='Minor', verdict='Fix', claim='One.', confidence='High',
+                     lines=[dict(zip(('file', 'heading') if len(p) == 2 else ('file', 'from', 'to'), p)) for p in places])
+        for place in entry['lines']:
+            if place['file'] is None:
+                del place['file']
+        return self.faults_43(self.block_43([entry]), rows=[('SUB-1', 'Subtract', 1, cell, 'Minor', 'Fix', 'One.', 'High')])
+
+    def test_43_a_cell_and_the_places_of_its_block(self):
+        a3, a9, goals = ('a.md', 3, 3), ('a.md', 9, 9), ('a.md', 'The `run` step, in short')
+        # The same places, in names that hold nothing else.
+        for cell, places in (
+                ('a.md:3, 9', (a9, a3)), ('a.md:3,9', (a3, a9)), ('a.md:3-3; 9', (a3, a9)), ('`a.md:3`', (a3,)), ('a.md:3', (('`a.md`', 3, 3),)),
+                ('3, 9', ((None, 3, 3), (None, 9, 9))), ('a.md § The run step, in short; 9', (a9, goals)),
+                ('b c.md:3; a.md § 1.2 A \\*', (('a.md', '1.2 *A* *'), ('b c.md', 3, 3))), ('C:\\x\\a.md:3', (('C:\\x\\a.md', 3, 3),)),
+                ('./1 x.md:3–5', (('./1 x.md', 3, 5),))):
+            with self.subTest(cell):
+                self.assertEqual(self.lines_43(cell, *places), [])
+        for cell, places, shown in (
+                # Other places.
+                ('a.md:3', (a9,), "'a.md:9'"), ('a.md:3, 9', (a3,), "'a.md:3'"), ('a.md:3', (a3, a9), "'a.md:3', 'a.md:9'"),
+                ('a.md:3', (('b.md', 3, 3),), "'b.md:3'"), ('a.md:3', (('docs/a.md', 3, 3),), "'docs/a.md:3'"), ('a.md:33', (a3,), "'a.md:3'"),
+                ('a.md § A', (('a.md', 'B'),), "'a.md § B'"), ('a.md:3-5', (a3,), "'a.md:3'"), ('a.md:3, 3', (a3,), "'a.md:3'"),
+                # A file on one side only.
+                (':3', (a3,), "'a.md:3'"), ('a.md:3', ((None, 3, 3),), "':3'"), ('a.md:3, 9', (a3, (None, 9, 9)), "'a.md:3', ':9'"),
+                (':3; a.md:9', (a3, a9), "'a.md:3', 'a.md:9'"),
+                # File names that differ only in marks.
+                ('test_*.py:3', (('test_.py', 3, 3),), "'test_.py:3'"), ('test_.py:3', (('test_*.py', 3, 3),), "'test_*.py:3'"),
+                ('a\\_b.md:3', (('a_b.md', 3, 3),), "'a_b.md:3'"), ('a&amp;b.md:3', (('a&b.md', 3, 3),), "'a&b.md:3'"),
+                # The same text, that can be read as other places.
+                ('a.md § A; b.md:4', (('a.md', 'A; b.md:4'),), "'a.md § A; b.md:4'"), ('a § b.md:3', (('a', 'b.md:3'),), "'a § b.md:3'"),
+                ('a.md § A, 4', (('a.md', 'A, 4'),), "'a.md § A, 4'"), ('a.md § A;B', (('a.md', 'A;B'),), "'a.md § A;B'"),
+                ('src § § Goals', (('src', '§ Goals'),), "'src § § Goals'"),
+                # Sound cells that are not read as they are meant.
+                ('a, b.md:3', (('a, b.md', 3, 3),), "'a, b.md:3'"), ('a § b.md:9-9', (('a § b.md', 9, 9),), "'a § b.md:9'"),
+                ('a.md § The `;` sign', (('a.md', 'The `;` sign'),), "'a.md § The `;` sign'"),
+                # No places.
+                ('banana', (a3,), "'a.md:3'"), ('n/a', (a3,), "'a.md:3'"), ('a.md ¶ 3', (a3,), "'a.md:3'"), ('*', (a3,), "'a.md:3'")):
+            with self.subTest(cell, places=places):
+                self.assertEqual(self.lines_43(cell, *places), [
+                    'NOTE: SUB-1: compare Line(s) with the index block, a script cannot tell that they name the same places: '
+                    f'table {cell!r}, block {shown}'])
+        (note,) = self.lines_43('banana ' * 200, *[a3] * 200)
+        self.assertLess(len(note), 1000)
+
+    def test_43_from_060_the_lines_of_the_block_are_checked(self):
+        cite, spec = '| SUB-2 | Subtract | 1 | semver-2.0.0-seeded.md:84-85 |', 'semver-2.0.0-seeded.md'
+        good = read(self.new_review())
+        self.assertIn(cite, good)
+        for cell, last, code, said in (
+                ('banana', 85, 0, "NOTE: SUB-2: compare Line(s) with the index block, a script cannot tell that they name the same "
+                 f"places: table 'banana', block '{spec}:84-85'"),
+                ('banana', 9000, 1, f'FAIL: SUB-2: Line(s) is read as line 84-9000, past the end of '),
+                (f'{spec}:84-9000', 9000, 1, f'FAIL: SUB-2: Line(s) is read as line 84-9000, past the end of '),
+                (f'`{spec}`:84-9000', 9000, 1, 'FAIL: SUB-2: Line(s) is read as line 84-9000, past the end of '),
+                ('', 85, 1, 'FAIL: SUB-2: Line(s) is empty, expected file:line or file § heading'),
+                (f'{spec}:84-86', 85, 0, f"NOTE: SUB-2: compare Line(s) with the index block, a script cannot tell that they name the "
+                 f"same places: table '{spec}:84-86', block '{spec}:84-85'")):
+            with self.subTest(cell, last=last):
+                text = good.replace(cite, f'| SUB-2 | Subtract | 1 | {cell} |', 1)
+                at = text.index('"SUB-2"', text.index('```json diffract-index'))
+                text = text[:at] + text[at:].replace('"to": 85', f'"to": {last}', 1)
+                self.assertIn(f'"to": {last}', text)
+                if '`' in cell:
+                    # A file name with its backticks is the same file.
+                    text = text[:at] + text[at:].replace(f'"file": "{spec}"', f'"file": "`{spec}`"', 1)
+                    self.assertIn(f'`{spec}`"', text)
+                got, out = self.check(self.write('cell.md', text), SEEDED_ARTIFACT)
+                self.assertEqual(got, code, out)
+                self.assertIn(said, out)
+                self.assertEqual(out.count('FAIL: '), code, out)
+                self.assertEqual(out.count('NOTE: '), said.startswith('NOTE') or last == 9000 and cell == 'banana', out)
+                self.assertIn('each line read from the index block inside an artifact' if not code else 'FAIL: ', out)
+                # An older review keeps the older rule, whatever its block says.
+                got, out = self.check(self.write('older.md', text.replace('| Diffract 0.6.0 |', '| Diffract 0.5.2 |')), SEEDED_ARTIFACT)
+                self.assertNotIn('FAIL: SUB-2: Line(s) is read as', out)
+
+    def test_43_a_place_in_the_block_with_no_file_or_an_absent_one(self):
+        check_review = self.module_77()
+        one, two = {'a.md': (['a.md'], ['x'] * 5)}, {'a.md': (['a.md'], ['x'] * 50), 'b.md': (['b.md'], ['x'] * 5)}
+        for places, artifacts, fails, notes in (
+                ([(None, 3, 3)], one, 0, 0), ([(None, 9, 9)], one, 1, 0), ([('a.md', 'B'), ('a.md', 2, 9)], one, 1, 0),
+                ([(None, 3, 3)], two, 0, 1), ([(None, 'B')], two, 0, 1), ([(None, 90, 90)], two, 1, 1),
+                ([('a.md', 9, 9), (None, 3, 3)], two, 0, 1),
+                ([('b.md', 20, 20)], two, 1, 0), ([('c.md', 9, 9)], one, 0, 1)):
+            with self.subTest(places, files=len(artifacts)):
+                failures = []
+                said = check_review.check_places([['SUB-1', '', '1', 'banana']], artifacts, {'SUB-1': places}, failures)
+                self.assertEqual((len(failures), len(said)), (fails, notes), failures + said)
+        failures = []
+        check_review.check_places([['SUB-1', '', '1', 'x']], one, {'SUB-1': [('a.md', 9, 9)] * 200}, failures)
+        self.assertLess(len(failures[0]), 200)
+
+    def test_43_an_older_review_with_a_block_keeps_the_older_rule(self):
+        text, cite = read(WEB), 'Subtract | 1 | accesslog.go:17 |'
+        self.assertIn(cite, text)
+        for cell in ('accesslog.go ¶ 17', 'banana'):
+            with self.subTest(cell):
+                review = self.write('web.md', text.replace(cite, f'Subtract | 1 | {cell} |'))
+                code, out = run('check_review.py', review, '--no-artifact')
+                self.assertEqual(code, 0, out)
+                self.assertIn('NOTE: SUB-1: Line(s) is not read as', out)
+                self.assertNotIn('FAIL: ', out)
+                self.assertIn('as the table, except a Line(s) cell that a NOTE asks to compare; ', out)
+        review = self.write('web.md', text.replace(cite, 'Subtract | 1 | accesslog.go:18 |'))
+        code, out = run('check_review.py', review, '--no-artifact')
+        self.assertEqual(code, 0, out)
+        self.assertIn('NOTE: SUB-1: compare Line(s) with the index block', out)
+
+    # -- issue #84: an ID is used once ---------------------------------------
+
+    def test_84_an_id_used_twice_is_named(self):
+        def twice(text):
+            return text.replace('SUB-2', 'SUB-1')
+        code, out = self.check(self.new_review(twice, block=False), SEEDED_ARTIFACT)
+        self.assertEqual(code, 1, out)
+        self.assertEqual(out.count('FAIL: SUB-1: in the index table twice'), 1, out)
+        # The rule came with 0.6.0: a review made before it was not told.
+        code, out = self.check(self.write('older.md', twice(read(SEEDED))), SEEDED_ARTIFACT)
+        self.assertEqual(code, 0, out)
+
+        # Unless it has a block, which can only be compared row by row.
+        code, out = self.check(self.new_review(lambda text: twice(text).replace(
+            '| Instrument | Diffract 0.6.0 |', '| Instrument | Diffract 0.5.2 |')), SEEDED_ARTIFACT)
+        self.assertEqual(code, 1, out)
+        self.assertIn('FAIL: SUB-1: in the index table twice', out)
+
+    # -- issue #85: a cycle is a number --------------------------------------
+
+    def test_85_a_cycle_that_is_no_number_is_named(self):
+        text = read(SEEDED)
+        for cell in ('banana', '', '0', '-1', '1.5', '1-2', '²', '1' * 5000):
+            with self.subTest(cell[:9]):
+                review = self.write('cycle.md', text.replace('| SUB-2 | Subtract | 1 |', f'| SUB-2 | Subtract | {cell} |', 1))
+                code, out = self.check(review, SEEDED_ARTIFACT)
+                self.assertEqual(code, 1, out)
+                self.assertEqual(re.findall('FAIL: .*', out), [
+                    f'FAIL: SUB-2: Cycle is {cell[:40]!r}, expected a whole number from 1'])
+        review = self.write('cycle.md', text.replace('| SUB-2 | Subtract | 1 |', '| SUB-2 | Subtract | 12 |', 1))
+        self.assertEqual(self.check(review, SEEDED_ARTIFACT)[0], 0)
 
     # -- issue #47: no failure state survives between calls ----------------
 
@@ -1622,6 +2059,14 @@ class Fixtures(unittest.TestCase):
              'the CHECK trace list'),
             ('step\'s name: Cold-Start Calibration, ', 'step\'s name: ',
              'the CHECK trace list'),
+            ('      "claim": "Claim (one sentence)",\n', '', 'the Findings Index template'),
+            ('| Severity | Verdict | Claim (one sentence)', '| Severity | Outcome | Claim (one sentence)',
+             'the Findings Index template'),
+            ('"severity": "Minor", "verdict": "Fix", "claim": "The claim,',
+             '"severity": "Minor", "result": "Fix", "claim": "The claim,', 'the Findings Index template'),
+            ('"place_fields": ["file", "from", "to", "heading"]', '"place_fields": ["file", "from", "to"]',
+             'the list of what a place in the block holds'),
+            ('`format` is always 1.', '`format` is always 2.', "the block's format number"),
             ('| Lenses run | X of 10 —', '| Lenses run | X/10 —',
              "the Scorecard template's Lenses run value"),
         )
