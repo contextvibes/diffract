@@ -36,30 +36,34 @@ What a reviewer does differently:
   next line of text is a row of the table (#80).
 
 **Use the scripts and `PROMPT.md` from the same release.** Given an older
-`PROMPT.md` with `--prompt`, `check_review.py` fails every review. An older review
-does not need one: the two published reviews of 0.3.0 pass as they are.
+`PROMPT.md` with `--prompt`, `check_review.py` fails every review. The two
+published reviews of 0.3.0 pass with the new one as they are.
 
 **The table and the block have to say the same.** Where they differ, the review
 fails, and the message names the row and the field. Neither side is right by
-rule, because a script cannot know which one the reviewer meant. Bold and
-backticks in a claim are not compared, nor is the order of the rows.
+rule, because a script cannot know which one the reviewer meant. `PROMPT.md` says
+what is not compared, such as the order of the rows.
 
 `Line(s)` is the exception. A file name or a heading can hold a comma or a
 semicolon, so a script cannot always tell where one place ends. Unless it is sure
 that both sides name the same places, it prints a `NOTE:` with what to compare, and
 the review can still pass. Read those notes: a cell that plainly names another line
-gets no more than that. A line in the block past the end of a supplied file does
-fail.
+gets no more than that. In a review that names 0.6.0 or later, a line in the block
+does fail if the file it names was supplied and has no such line. If several
+supplied files fit the name, it fails only if none of them has the line.
 
 **A review that passed the scripts of 0.5.2 can fail these, whatever version it
 names.** `check_review.py` now refuses:
 
 - an empty `Line(s)` cell (#77), and a `Cycle` cell that is not a whole number from
-  1 (#85). Any other doubt about `Line(s)` in an older review is a note at most;
+  1 (#85). Any other doubt about a `Line(s)` cell is a note at most in an older
+  review;
 - a block in an older review that disagrees with its table in more than `Line(s)`,
   or an ID used twice in an older review that has a block;
-- a quote from a path with a space in it, if the quote is wrong or its finding is
-  not in the index. Such quotes went unread (#79);
+- a block in an older review that is not valid JSON, lacks a field or has an empty
+  `lines`;
+- a quote from a path with a space in it, if the quote is wrong, its finding is not
+  in the index, or the path fits two supplied files. Such quotes went unread (#79);
 - with `--no-artifact`, any quote from a path with a space, and any quote under a
   line that only ends like a citation, such as `it ran at 10:30`. A sound review
   can fail for this; supply its files with `--artifact`;
@@ -100,9 +104,9 @@ Known gaps:
 - whether a cited heading exists is checked for Evidence, not for `Line(s)`.
 
 Not tested: a review made under 0.6.0 by a person or a model. This entry says
-nothing about whether reviews get better, and nothing about calibration. Windows
-is untried. The rest of #43 stays deferred, and so do #22, #23 and #26, as
-described in the entry for 0.5.0.
+nothing about whether reviews get better, and gives no results of a calibration
+test. Windows is untried. The rest of #43 stays deferred, and so do #22, #23 and
+#26, as described in the entry for 0.5.0.
 
 ## [0.5.2] — 2026-12-27
 
