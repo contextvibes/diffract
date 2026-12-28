@@ -62,12 +62,29 @@ because a place could be lost unseen. 0.5.2 scored these rows:
 - a file whose name holds a comma, a semicolon or a colon and a digit, or begins
   with a number and a space. Cite `1 intro.md` as `./1 intro.md`;
 - a slip in the marks: `a.md :84`, `a.md::84`, `a.md:84,,90` or `,a.md:84`, and a
-  line number of ten digits or more.
+  line number of ten digits or more;
+- a number and a colon before a file, `84:b.md:3`, or a path that ends in a
+  slash, `docs/:84`.
 
 A line without a colon, such as `84-85`, was refused and is now read. A number
 that could be part of the next file's name can still be lost, as in
-`line 84 and b.md:3`, `(84) b.md:3` or `84/b.md:3`. `check_review.py` still does
-not read this column.
+`line 84 and b.md:3`, `(84) b.md:3` or `84/b.md:3`.
+
+**The `Line(s)` column is checked.** `check_review.py` never read it, so an index
+row passed with any text there. These rows fail now (#77):
+
+- a cell that is empty or holds no place, such as `banana`, `a.md` or
+  `a.md line 84`: `PROMPT.md` asks for `file:line` or `file § heading`;
+- a backward range or a line 0;
+- a line beyond the end of the artifact, when that is given. If the path fits
+  the copy of more than one cycle, the line has to be in one of them;
+- a place with no file, when files with different names are given.
+
+Two kinds of cell pass with a `NOTE:` that they were not checked, because
+`PROMPT.md` did not rule them out. It never said how to list several places, as in
+`spec.md:84 and 90`, and it allows a paragraph reference, as in `spec.md ¶ 3`. A file
+that is none of the supplied artifacts gets a `NOTE:` too. Whether a cited heading
+exists is not checked.
 
 ## [0.5.2] — 2026-12-27
 

@@ -1100,7 +1100,7 @@ class Fixtures(unittest.TestCase):
                 ('', None), ('banana', None), ('a.md', None), ('a.md:', None), ('a.md:9-3', None),
                 ('a.md:0', None), ('a.md:84 and 90', None), ('a.md:84 and b.md:90', None),
                 ('a.md:84 § Goals', None), ('L84, a.md:90', None), ('a.md:12,L84,b.md:3', None), ('a.md:12, 84: b.md:3', None),
-                ('84/:90', None), ('a, b.md:3', None), ('a,b.md:3', None),
+                ('84/:90', None), ('84\\:90', None), ('a, b.md:3', None), ('a,b.md:3', None),
                 ('a.md:12,84,b.md:3', [('a.md', 12, 12), ('a.md', 84, 84), ('b.md', 3, 3)]),
                 ('a.md:12-14,40;b.md:4', [('a.md', 12, 14), ('a.md', 40, 40), ('b.md', 4, 4)]),
                 ('12,b.md:3', [(None, 12, 12), ('b.md', 3, 3)]), ('a.md:1-' + '1' * 5000, None),
@@ -1114,6 +1114,107 @@ class Fixtures(unittest.TestCase):
                 self.assertEqual(check_review.read_places(cell), places)
         for one in ('a.md:12', 'my docs/a.md:12-14', 'a.md § Step 3:12', 'C:\\a b\\c.py:7–9'):
             self.assertEqual(check_review.read_places(one), [check_review.read_place(one)])
+
+    # -- issue #77: the Line(s) column is checked ----------------------------
+
+    CITE_77 = '| SUB-2 | Subtract | 1 | semver-2.0.0-seeded.md:84-85 |'
+
+    def cell_77(self, cell, *artifacts):
+        """check_review.py on the published review with one Line(s) cell changed."""
+        text = read(SEEDED)
+        self.assertIn(self.CITE_77, text)
+        review = self.write('cell.md', text.replace(self.CITE_77, f'| SUB-2 | Subtract | 1 | {cell} |', 1))
+        return run('check_review.py', review, *[x for a in artifacts or (SEEDED_ARTIFACT,)
+                                                for x in ('--artifact', a)])
+
+    def test_77_a_cell_with_no_place_is_named(self):
+        for cell in ('banana', '', '-', 'none', 'semver-2.0.0-seeded.md', 'semver-2.0.0-seeded.md:',
+                     'semver-2.0.0-seeded.md line 84', 'semver-2.0.0-seeded.md §'):
+            with self.subTest(cell):
+                code, out = self.cell_77(cell)
+                self.assertEqual(code, 1, out)
+                self.assertEqual(out.count('FAIL: '), 1, out)
+                self.assertIn(f'FAIL: SUB-2: Line(s) holds no file:line and no file § heading: {cell!r}', out)
+
+    def test_77_a_cell_with_no_place_is_named_without_the_artifact(self):
+        text, cite = read(WEB), 'Subtract | 1 | accesslog.go:17 |'
+        self.assertIn(cite, text)
+        for cell, code in (('banana', 1), ('accesslog.go:9000', 0)):
+            review = self.write('web.md', text.replace(cite, f'Subtract | 1 | {cell} |'))
+            got, out = run('check_review.py', review, '--no-artifact')
+            self.assertEqual(got, code, out)
+            self.assertEqual('SUB-1: Line(s) holds no file:line' in out, code == 1, out)
+
+    def test_77_a_line_outside_the_artifact_is_named(self):
+        lines = len(read(SEEDED_ARTIFACT).split('\n'))
+        spec = 'semver-2.0.0-seeded.md'
+        for cell, cited in ((f'{spec}:8400-8500', '8400-8500'), (f'{spec}:84, {lines + 1}', f'{lines + 1}'),
+                            (f'{spec}:84-{lines + 1}', f'84-{lines + 1}'), ('9000', '9000')):
+            with self.subTest(cell):
+                code, out = self.cell_77(cell)
+                self.assertEqual(code, 1, out)
+                self.assertEqual(out.count('FAIL: '), 1, out)
+                self.assertIn(f'FAIL: SUB-2: Line(s) cites {cited}, outside ', out)
+                self.assertIn(f'{spec} (1-{lines})', out)
+        for cell in (f'{spec}:1-{lines}', f'{spec}:84, 90; {spec} § Summary', '84', f'`{spec}:84`'):
+            with self.subTest(cell):
+                code, out = self.cell_77(cell)
+                self.assertEqual(code, 0, out)
+                self.assertNotIn('NOTE: ', out)
+
+    def test_77_a_range_that_is_none_is_named(self):
+        for cell, cited in (('semver-2.0.0-seeded.md:85-84', '85-84'), ('semver-2.0.0-seeded.md:0', '0'),
+                            ('semver-2.0.0-seeded.md:84 and :90-85', '90-85')):
+            with self.subTest(cell):
+                code, out = self.cell_77(cell)
+                self.assertEqual(code, 1, out)
+                self.assertIn(f'FAIL: SUB-2: Line(s) cites {cited}, which is no line or range of lines', out)
+
+    def test_77_a_form_the_prompt_left_open_passes_with_a_note(self):
+        spec = 'semver-2.0.0-seeded.md'
+        for cell in (f'{spec}:84 and 90', f'{spec}:84 & {spec}:90', f'{spec}:84 / 90', '84 and 90',
+                     f'{spec}: 84', f'see {spec} §Summary and :9', f'{spec} ¶ 3', f'{spec}, paragraph 3',
+                     'Section 2'):
+            with self.subTest(cell):
+                code, out = self.cell_77(cell)
+                self.assertEqual(code, 0, out)
+                self.assertIn('NOTE: SUB-2: Line(s) is not a plain list of places, so its lines '
+                              f'were not checked: {cell[:40]!r}', out)
+
+    def test_77_a_file_that_is_no_artifact_is_named_once(self):
+        text = read(SEEDED)
+        for row in ('SUB-2 | Subtract | 1 | ', 'NAM-1 | Name | 1 | '):
+            self.assertIn(row, text)
+            text = text.replace(row, row + 'elsewhere.md:9000, 9001; ')
+        code, out = self.check(self.write('absent.md', text), SEEDED_ARTIFACT)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out.count('NOTE: '), 1, out)
+        self.assertIn('NOTE: Line(s) cites elsewhere.md, not among the supplied artifacts, '
+                      'so it was not checked: SUB-2, NAM-1', out)
+
+    def test_77_with_more_than_one_artifact(self):
+        short = os.path.join(self.tmp.name, 'cycle-2', 'semver-2.0.0-seeded.md')
+        other = os.path.join(self.tmp.name, 'other.md')
+        os.makedirs(os.path.dirname(short))
+        for path in (short, other):
+            with open(path, 'w') as handle:
+                handle.write('one line')
+        # The other rows and quotes name the published copy's folder, so that
+        # only the changed cell can be read two ways.
+        text = read(SEEDED).replace('| semver-2.0.0-seeded.md:', '| artifacts/semver-2.0.0-seeded.md:')
+        cite = self.CITE_77.replace('semver', 'artifacts/semver')
+        self.assertIn(cite, text)
+        for second, cell, want in (
+                (short, 'semver-2.0.0-seeded.md:84', None), (short, ':84', None),
+                (short, 'cycle-2/semver-2.0.0-seeded.md:84', 'cites 84, outside '),
+                (short, 'semver-2.0.0-seeded.md:9000', 'cites 9000, outside '),
+                (other, 'semver-2.0.0-seeded.md:84', None),
+                (other, ':84', "names no file, and more than one was supplied: ':84'")):
+            with self.subTest(cell, second=second):
+                review = self.write('several.md', text.replace(cite, f'| SUB-2 | Subtract | 1 | {cell} |'))
+                code, out = run('check_review.py', review, '--artifact', SEEDED_ARTIFACT, '--artifact', second)
+                self.assertEqual(code, 1 if want else 0, out)
+                self.assertIn(f'FAIL: SUB-2: Line(s) {want}' if want else 'all checks pass', out)
 
     # -- issue #47: no failure state survives between calls ----------------
 
