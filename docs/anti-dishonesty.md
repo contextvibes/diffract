@@ -34,7 +34,8 @@ Three of the thirteen are no longer purely self-attested:
   fidelity, not judgment.** It can prove a quote is real; it cannot tell you the
   finding was worth raising, and it cannot tell you what the reviewer missed.
 Of the other ten, eight remain self-attested. **Mechanism 5** is retired as
-a detection claim: it has detected none of its four recorded misses (see its
+a detection claim: it detected none of its four recorded misses. From 0.7.0
+`PROMPT.md` no longer asks its question and keeps only a check of form (see its
 section). [`calibration/`](../calibration/) measures recall directly — defects
 planted in a frozen artifact and a reviewer scored against an answer key it has
 not seen — but that is a separate procedure, not a check on mechanism 5.
@@ -131,14 +132,16 @@ reviewer cannot separate a miscalibrated reviewer from noise
 - **Legal e-discovery** — pre-coded documents seeded into review pools. If
   reviewers miss them, the algorithm is retrained.
 
-**In Diffract:** After a "nothing found" round, ask: *"If I deliberately
-introduced a bug in this lens's domain, would my process have caught it?"*
-If not, the process failed — not the code.
+**In Diffract, until 0.7.0:** for every lens, the reviewer asked: *"If I
+deliberately introduced a bug in this lens's domain, would my process have caught
+it?"* If not, the process failed — not the code. From 0.7.0 `PROMPT.md` does not ask
+it. What stays under the name Nothing-Found Verification is a check of form: every
+lens has its section, and every lens without findings has its anchoring line.
 
-**Known limitation — this is not blind seeding.** In all three source
+**Why it was not blind seeding.** In all three source
 domains a *third party* plants a *real* defect and the reviewer is not told.
-Diffract's version has none of the three: the reviewer imagines a
-hypothetical bug, in a domain of its own choosing, and grades its own
+Diffract's version had none of the three: the reviewer imagined a
+hypothetical bug, in a domain of its own choosing, and graded its own
 process. The faculty that answers *"would I have caught it?"* is the faculty
 that just missed it.
 
@@ -163,21 +166,27 @@ raised, and the verification step never registered the miss:
   All bugs would be caught if present."*
 
 A reviewer holding a false belief imagines a seeded bug that its belief
-system can detect. The mechanism therefore cannot fail its own audit: it
-verifies that the reviewer *believes* it looked, not that looking would have
-found anything. Read it as a self-attestation.
+system can detect. The question therefore could not fail its own audit: it
+verified that the reviewer *believed* it had looked, not that looking would have
+found anything. It was a self-attestation.
 
-As shipped in `PROMPT.md`, this mechanism does not do what its source domains
-do, and the "(Blind Seeding)" in its title describes the source, not the
+As it shipped, this mechanism did not do what its source domains do, and the "(Blind Seeding)" in its title describes the source, not the
 implementation.
 
 **Retired as a detection claim.** In every recorded run that missed a known
 defect, this step passed — four in RQ3 alone, two of which affirmed the defect
-while passing it — and it has no recorded detection. Diffract no longer claims it detects
-anything. `PROMPT.md` still mandates the step, because writing a concrete
-example forces a second pass over each lens, and `PROMPT.md` says it has not
-been measured to catch defects. Read its ✓ as that second pass, nothing more
-(issue #24).
+while passing it — and it has no recorded detection. So Diffract stopped claiming
+that it detects anything (issue #24), and kept the question only for the second pass
+over each lens that an answer takes.
+
+**Removed in 0.7.0.** [RQ6](research/rq6-calibration-run-0.6.0.md) compared three
+reviews with the question and three without it, by one reviewer on one document. Both
+sets had 41 stable claims and shared at least 36, and every run found nine or ten of
+the ten planted defects. One true claim was stable with the question and occurred in
+no run without it: that the fee schedule repeats amounts set elsewhere. With three
+runs each, that shows no benefit and rules none out, and the document was too easy to
+show a small loss. The question went because no benefit has been shown, for a step
+that a full review had to write out eleven times (issue #43).
 
 **A real seeded variant now exists alongside it.** [`calibration/`](../calibration/)
 holds a frozen artifact with defects planted in it, an answer key the reviewer
@@ -186,9 +195,9 @@ grid, not the reviewer's opinion of the grid. The first run scored 4 of 4, with
 the review of the *clean* copy of the same artifact scoring 0 of 4 as a negative
 control.
 
-Two things it does not fix. It is a **separate procedure**, not a repair of the
-in-review question above: a reviewer working from `PROMPT.md` alone still grades
-its own process. And one fixture at one difficulty is not a calibration curve —
+Two things it does not fix. It is a **separate procedure**, not a replacement
+within a review: a reviewer working from `PROMPT.md` alone still grades its own
+process. And one fixture at one difficulty is not a calibration curve —
 `calibration/results.md` records what the run does not say.
 
 ### 6. Challenge-Response
@@ -326,7 +335,7 @@ Any finding based purely on "best practice" dogmatism without a universal system
 | 2 | Cognitive Anchoring | Railways (shisa kanko) | Looking without seeing | External — `check_review.py` |
 | 3 | Falsifiability | Philosophy (Popper) | Opinion disguised as fact | Self-attested |
 | 4 | Calibration | Metrology + Radiology (dual-reading) | Reviewer-dependent outcomes | Self-attested |
-| 5 | Nothing-Found Verification | UXO / Radiology / Law | Nothing demonstrated — no recorded detection; see mechanism 5 | Retired as a detection claim; `calibration/` measures recall separately |
+| 5 | Nothing-Found Verification | UXO / Radiology / Law | Nothing demonstrated — no recorded detection; see mechanism 5 | Retired as a detection claim; from 0.7.0 only a check of form, by `check_review.py`. `calibration/` measures recall separately |
 | 6 | Challenge-Response | Aviation (CRM) | Passive agreement | Self-attested |
 | 7 | Finder/Decider Separation | Aviation (RII) | Findings dropped without a stated reason; one reviewer still finds and vets | Self-attested |
 | 8 | Retro | Manufacturing (Deming) | Framework stagnation | Self-attested |

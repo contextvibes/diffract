@@ -92,7 +92,7 @@ on top, are mapped once, in [`docs/lenses.md`](docs/lenses.md#automation-tools-f
       the author-graded problem (#26) applies to the fixture too; and it is
       a separate procedure run against a fixture, not a variant of the
       in-review Nothing-Found Verification mechanism, which is retired as a
-      detection claim (#24). A nearest-miss quote is being piloted in
+      detection claim (#24) and whose question was removed in 0.7.0 (#43). A nearest-miss quote is being piloted in
       `calibration/` runs only (see `calibration/README.md`). Complemented since 0.2.4 by capture–recapture
       estimation in `docs/calibration.md` (Lincoln–Petersen; Eick et al.;
       Gilb & Graham), which attacks the same gap from the other side:

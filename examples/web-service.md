@@ -140,37 +140,6 @@ nothing-found lenses (Simplify, Provenance, Efficiency) each contain an
 *"A finding would look like:"* line. All stated counts were recounted
 against the FINDINGS INDEX: 15 rows, matching the Scorecard.
 
-Per lens in scope — would the process have caught a deliberate bug?
-(Where a lens has DO-time anchoring, the example differs from it.)
-
-- 🗑️ **Subtract:** an exported helper constant no caller references — the
-  exported-symbol sweep reads every declaration, so yes.
-- ✂️ **Simplify:** a wrapper type that delegates every method unchanged to
-  its embedded field — the interface pass lists each type's method set,
-  so yes.
-- 🏷️ **Name:** a `MustLoad` function that returns an error instead of
-  panicking — the comments-against-behavior pass reads each exported
-  function under its name, so yes.
-- 📌 **Truth:** the upstream base URL hard-coded in both the client and its
-  test fixtures — the constants sweep covers every literal, so yes.
-- 🧱 **Boundary:** a template helper importing the store package for
-  display data — the import-graph walk covers every package edge, so yes.
-- 🛡️ **Shield:** a query parameter passed unvalidated into an outbound
-  search request — the endpoint sweep traces each input to its sinks, so yes.
-- 🔗 **Provenance:** a `replace` directive in go.mod silently redirecting
-  a module to a local path — the go.mod read covers every directive,
-  so yes.
-- 🎯 **Variety:** an upstream error body whose JSON shape differs by endpoint
-  but is decoded by one struct — the client sweep reads every decode
-  site, so yes.
-- 🔍 **Observability:** a background job that retries and then gives up
-  without logging — the error-path sweep reads every goroutine, so yes.
-- ⚡ **Efficiency:** a template re-parsed from disk on every request — the
-  rendering sweep reads each handler's setup, so yes.
-
-Treated as a prompt to re-look, not proof of cleanliness: the three
-nothing-found lenses were each re-skimmed once; no new findings.
-
 **Stockholm & Hammer Audit:** TRU-2 was the closest call — the author's
 "different workloads" rationale was accepted, but only after confirming the
 binaries genuinely have different latency profiles (Cobra, not empathy).
