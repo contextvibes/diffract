@@ -144,8 +144,8 @@ the table. The [scoring rule](../../calibration/README.md#running-one) asks for 
 changed line, and by that rule S4 is stable for Opus and not for Sonnet. The first
 column departs from the rule, because these runs do name the same contradiction.
 
-Six runs split a planted defect over two findings: S4 in five of them, S3 in one.
-Each is counted once.
+Five runs split a planted defect over two findings: all five split S4, and one of
+them S3 too. Each is counted once.
 
 ### The per-lens question
 

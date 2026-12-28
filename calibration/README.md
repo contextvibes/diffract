@@ -14,7 +14,7 @@ definitely there were actually found**.
 | [`artifacts/semver-2.0.0-seeded.md`](artifacts/semver-2.0.0-seeded.md) | Semantic Versioning 2.0.0 | 4 | [`seeds.md`](seeds.md) — **opening it spoils the fixture** |
 | [`runs/2026-12-28-tool-library/tool-library.md`](runs/2026-12-28-tool-library/tool-library.md) | none: written for this run | 10 | [`seeds.md`](runs/2026-12-28-tool-library/seeds.md) — **opening it spoils the fixture** |
 
-The review that fixture has been scored against is
+The review that the Semantic Versioning fixture has been scored against is
 [`semver-2.0.0-seeded-review.md`](semver-2.0.0-seeded-review.md). It reports
 four defects that were planted, so it is not commentary on Semantic Versioning
 and says so at the top.
