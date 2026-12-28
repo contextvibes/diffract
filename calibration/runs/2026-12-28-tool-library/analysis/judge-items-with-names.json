@@ -1,0 +1,1236 @@
+[
+ {
+  "kind": "claim",
+  "defect": "Safety tag and ordinary item label conflated",
+  "members": [
+   "C031",
+   "C056",
+   "C062",
+   "C083",
+   "C205",
+   "C332",
+   "C364"
+  ],
+  "runs": {
+   "opus": 3,
+   "sonnet": 1,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 19-20, 51-52, 109-110) The word tag has several meanings, so the rule on returning a tagged tool can be misapplied.",
+   "(lines 51-52, 19, 109-110) The word tag means both the item's label and the Safety Officer's unsafe mark, so 'no other role may return a tagged tool' can be read to cover every tool.",
+   "(lines 51-52, 110) 'Tag' means both the label on every item and the Safety Officer's unsafe mark, so Rule 4.3 can be read as barring others from accepting the return of any tagged tool."
+  ],
+  "j": "J01"
+ },
+ {
+  "kind": "claim",
+  "defect": "Unclear whether household limits are shared",
+  "members": [
+   "C004",
+   "C132",
+   "C170",
+   "C171",
+   "C176",
+   "C211",
+   "C248",
+   "C266",
+   "C328"
+  ],
+  "runs": {
+   "opus": 3,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 32-33, 65-66) Household membership does not say whether limits, member numbers and suspensions apply to each adult or to the household.",
+   "(lines 32-33) Rule 3.1 does not say whether item limits apply to each household adult or to the household together.",
+   "(lines 32-33, 65-66) For households it is unclear whether limits, debts and suspensions apply to each adult or to the household."
+  ],
+  "j": "J02"
+ },
+ {
+  "kind": "claim",
+  "defect": "Overnight accounts ban conflicts with carried balances",
+  "members": [
+   "C066",
+   "C079",
+   "C242",
+   "C279",
+   "C284",
+   "C285",
+   "C324"
+  ],
+  "runs": {
+   "opus": 1,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 40-41) The statement that no accounts are kept overnight is unclear beside carried balances.",
+   "(lines 27-28, 40-41, 130-132) Rule 3.8 says no accounts are kept overnight, while Definition 2.9 and Rules 9.4 and 10.5 assume balances are carried.",
+   "(lines 27, 40-41) Rule 3.8 says no accounts are kept overnight, which contradicts Definition 2.9 letting a member carry an unpaid fee of up to $20."
+  ],
+  "j": "J03"
+ },
+ {
+  "kind": "claim",
+  "defect": "Reservation hold has no start point",
+  "members": [
+   "C007",
+   "C064",
+   "C075",
+   "C109",
+   "C140",
+   "C148",
+   "C230",
+   "C281"
+  ],
+  "runs": {
+   "opus": 2,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 69-70) The 2-open-day reservation hold has no stated starting point.",
+   "(lines 69-70) The reservation hold period has no starting point.",
+   "(lines 69-70) Rule 5.4 does not say when the 2 open days of a reservation hold begin."
+  ],
+  "j": "J04"
+ },
+ {
+  "kind": "claim",
+  "defect": "Conflicting Class B and C late-fee rates",
+  "members": [
+   "C029",
+   "C058",
+   "C087",
+   "C152",
+   "C184",
+   "C196",
+   "C272",
+   "C315",
+   "C353"
+  ],
+  "runs": {
+   "opus": 3,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 62-63, 90) The Class B and C late fee is $5 per day in the Section 5 table and $10 in the Fee schedule.",
+   "(lines 62-63, 90) The Class B and C late fee is $5 per day in the Section 5 table and $10 in the fee schedule.",
+   "(lines 62-63, 90) The Class B and C late fee is $5 per day in the Section 5 table and $10 per day in the fee schedule."
+  ],
+  "j": "J05"
+ },
+ {
+  "kind": "claim",
+  "defect": "Case two labels an in-grace return as after grace",
+  "members": [
+   "C028",
+   "C037",
+   "C047",
+   "C060",
+   "C126",
+   "C225",
+   "C336",
+   "C338",
+   "C342"
+  ],
+  "runs": {
+   "opus": 3,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 170-171) Case two says a return at 19:00 on the last grace day is 'after grace' and then charges no late fee.",
+   "(lines 170-171) Case 11.2 says a 19:00 return on the grace day is 'after grace' and free, although grace runs to 20:00.",
+   "(lines 169-171) Case two calls a return inside grace a return after grace."
+  ],
+  "j": "J06"
+ },
+ {
+  "kind": "claim",
+  "defect": "Loan-period definition cites wrong section",
+  "members": [
+   "C039",
+   "C112",
+   "C131",
+   "C149",
+   "C168",
+   "C179",
+   "C241",
+   "C287",
+   "C310"
+  ],
+  "runs": {
+   "opus": 3,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 21) Definition 2.3 points to Section 4 for loan periods that are in Section 5.",
+   "(lines 21) Definition 2.3 sends the reader to Section 4 for loan periods, which are in Section 5.",
+   "(lines 21) Definition 2.3 sends the reader to Section 4 for loan periods, which are in Section 5."
+  ],
+  "j": "J07"
+ },
+ {
+  "kind": "claim",
+  "defect": "Fee schedule duplicates rules set elsewhere",
+  "members": [
+   "C104",
+   "C113",
+   "C247",
+   "C286",
+   "C347"
+  ],
+  "runs": {
+   "opus": 3,
+   "sonnet": 2,
+   "sonnet-nostep": 0
+  },
+  "text": [
+   "(lines 85-95) The fee schedule in Section 6 restates amounts already set in Rule 3.1, the Section 5 table and Rules 6.4 to 6.8, and two of its copies disagree with them.",
+   "(lines 85-95) The fee schedule restates amounts already set elsewhere and adds no fee of its own.",
+   "(lines 85-91, 59-64, 31-32) The fee schedule restates membership fees and late rates that are already set elsewhere."
+  ],
+  "j": "J08"
+ },
+ {
+  "kind": "claim",
+  "defect": "Stated extension days contradict half-period formula",
+  "members": [
+   "C078",
+   "C081",
+   "C111",
+   "C125",
+   "C153",
+   "C220",
+   "C251",
+   "C274",
+   "C361"
+  ],
+  "runs": {
+   "opus": 3,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 107-108) Rule 7.6 gives Class B 1 extra day and Class D 1 extra day, but half the standard period rounded down is 2 and 0.",
+   "(lines 107-108, 62, 64) The half-period formula in Rule 7.6 gives Class B 2 extra days and Class D none, but the rule states 1 for each.",
+   "(lines 106-109) Rule 7.6 gives Class D 1 extra day although half of its 1-day period rounded down is 0."
+  ],
+  "j": "J09"
+ },
+ {
+  "kind": "claim",
+  "defect": "Reserved-item extension ban repeated",
+  "members": [
+   "C054",
+   "C182",
+   "C215",
+   "C223",
+   "C273",
+   "C277",
+   "C334"
+  ],
+  "runs": {
+   "opus": 1,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 143-144) Rule 10.3 repeats the reserved-item bar of Rule 7.6 and adds nothing.",
+   "(lines 143-144, 108-109) Rule 10.3 repeats the ban on extending a reserved item already stated in Rule 7.6.",
+   "(lines 108-109, 143-144) Rule 10.3 repeats the ban on extending a reserved item that Rule 7.6 already states."
+  ],
+  "j": "J10"
+ },
+ {
+  "kind": "control",
+  "text": [
+   "(lines 155-156) Case one gets the deposit wrong: 25 percent of $280 is $75, not $70."
+  ],
+  "j": "J11"
+ },
+ {
+  "kind": "claim",
+  "defect": "Failure-report fee concession duplicates grace",
+  "members": [
+   "C142",
+   "C169",
+   "C309",
+   "C323"
+  ],
+  "runs": {
+   "opus": 1,
+   "sonnet": 1,
+   "sonnet-nostep": 2
+  },
+  "text": [
+   "(lines 135-137) The late-fee concession in 9.6 adds nothing to the normal grace rule.",
+   "(lines 135-137) Rule 9.6 grants no late fee for a return by the grace deadline, which every member already has under Definition 2.6.",
+   "(lines 135-137, 23-25) Rule 9.6's promise of no late fee for a return by the original grace deadline grants nothing, because Definition 2.6 already charges no late day before then."
+  ],
+  "j": "J12"
+ },
+ {
+  "kind": "claim",
+  "defect": "Recall authority lacks supporting rules",
+  "members": [
+   "C049",
+   "C129",
+   "C151",
+   "C233",
+   "C260",
+   "C296",
+   "C311",
+   "C317",
+   "C343"
+  ],
+  "runs": {
+   "opus": 3,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 12-13) Section 1 allows any tool to be recalled under Sections 4 and 10, but neither section gives a recall procedure or says what fees apply.",
+   "(lines 12-13) Section 1 gives a power to recall tools under Sections 4 and 10, but neither section contains a recall rule.",
+   "(lines 12-13) Section 1 cites Sections 4 and 10 for a recall power that neither section contains."
+  ],
+  "j": "J13"
+ },
+ {
+  "kind": "claim",
+  "defect": "Loan unit undefined for multi-item transactions",
+  "members": [
+   "C085",
+   "C166",
+   "C181",
+   "C187",
+   "C369"
+  ],
+  "runs": {
+   "opus": 0,
+   "sonnet": 3,
+   "sonnet-nostep": 2
+  },
+  "text": [
+   "(lines 75, 84, 106, 128) Loan is never defined, so volunteers can differ on whether extensions, partial returns, deposit release and lost status apply to one item or the whole slip.",
+   "(lines 75, 103-104) A loan is undefined for mixed classes and partial returns.",
+   "(lines 75, 84) 'Loan' is undefined, so deposit, late-fee cap, single extension and partial return can be applied per visit or per item."
+  ],
+  "j": "J14"
+ },
+ {
+  "kind": "claim",
+  "defect": "Conflicting adult membership fees",
+  "members": [
+   "C002",
+   "C020",
+   "C084",
+   "C100",
+   "C107",
+   "C192",
+   "C268",
+   "C333",
+   "C340"
+  ],
+  "runs": {
+   "opus": 3,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 31, 88) The adult membership fee is $35 in Rule 3.1 and $30 in the Fee schedule.",
+   "(lines 31, 88) The adult membership fee is given as both $35 and $30.",
+   "(lines 31, 88) Adult membership costs $35 in Rule 3.1 and $30 in the fee schedule."
+  ],
+  "j": "J15"
+ },
+ {
+  "kind": "claim",
+  "defect": "Checkout does not verify unexpired membership",
+  "members": [
+   "C055",
+   "C102",
+   "C123",
+   "C138",
+   "C222",
+   "C271",
+   "C348"
+  ],
+  "runs": {
+   "opus": 1,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 99-100, 27-28, 31) Neither good standing nor Rule 7.1 requires an unexpired membership, so a lapsed member passes the checkout check.",
+   "(lines 27-28, 99-100) The borrowing steps do not check that membership is unexpired.",
+   "(lines 99-100, 27-28) The checkout check in Rule 7.1 never explicitly requires an unexpired membership, and 'good standing' does not include one."
+  ],
+  "j": "J16"
+ },
+ {
+  "kind": "claim",
+  "defect": "Granted extensions are not recorded",
+  "members": [
+   "C103",
+   "C128",
+   "C237",
+   "C246",
+   "C255",
+   "C256"
+  ],
+  "runs": {
+   "opus": 2,
+   "sonnet": 2,
+   "sonnet-nostep": 2
+  },
+  "text": [
+   "(lines 105-107, 137-138, 192) No rule records an extension's new due time or counts late returns, so later volunteers cannot apply fees or Rule 9.7 reliably.",
+   "(lines 106-107, 121-122) No step records an extension's new due date on the loan slip or checkout record.",
+   "(lines 105-108) No step records a granted extension or its new due time, so the volunteer at return may charge from the old date."
+  ],
+  "j": "J17"
+ },
+ {
+  "kind": "claim",
+  "defect": "Duty Volunteer admissions bypass eligibility checks",
+  "members": [
+   "C212",
+   "C245",
+   "C362"
+  ],
+  "runs": {
+   "opus": 0,
+   "sonnet": 1,
+   "sonnet-nostep": 2
+  },
+  "text": [
+   "(lines 50-51) Rule 4.2 lets a Duty Volunteer admit non-members, bypassing the age, ID, agreement and fee conditions.",
+   "(lines 50-51) Rule 4.2 lets a Duty Volunteer admit non-members with no stated condition, which opens a route around the membership checks of Rules 3.2 and 7.1.",
+   "(lines 50-51) The Duty Volunteer may admit non-members without any conditions."
+  ],
+  "j": "J18"
+ },
+ {
+  "kind": "control",
+  "text": [
+   "(lines 53-54, 78-80) No role is made responsible for releasing the deposit."
+  ],
+  "j": "J19"
+ },
+ {
+  "kind": "claim",
+  "defect": "Qualifying prior Class A loan unclear",
+  "members": [
+   "C030",
+   "C034",
+   "C141",
+   "C165",
+   "C293",
+   "C297"
+  ],
+  "runs": {
+   "opus": 0,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 66-67, 27-28) Class D eligibility depends on 'a Class A loan in good standing', a phrase Definition 2.9 does not cover because it describes a member and not a loan.",
+   "(lines 66-67) The Class D condition does not say whether the earlier Class A loan must have been returned, or returned on time.",
+   "(lines 66-67) Rule 5.2 does not say what counts as having held a Class A loan 'in good standing', such as whether an open or late loan qualifies."
+  ],
+  "j": "J20"
+ },
+ {
+  "kind": "claim",
+  "defect": "Reclassification leaves other class-based rules unclear",
+  "members": [
+   "C095",
+   "C156",
+   "C160",
+   "C190",
+   "C199",
+   "C214",
+   "C360",
+   "C366"
+  ],
+  "runs": {
+   "opus": 2,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 70-71) Rule 5.5 reclassifies an item 'for limits' without saying whether its loan period and late fee change too.",
+   "(lines 70-71) Reclassifying an item does not say which class-based rules change with it.",
+   "(lines 19, 70-71) Rule 5.5 lets the Safety Officer raise the class of an item for limits without saying whether its period, late fee and printed tag change too."
+  ],
+  "j": "J21"
+ },
+ {
+  "kind": "claim",
+  "defect": "Coordinator reviews own decisions",
+  "members": [
+   "C033",
+   "C358"
+  ],
+  "runs": {
+   "opus": 2,
+   "sonnet": 0,
+   "sonnet-nostep": 0
+  },
+  "text": [
+   "(lines 46-47, 199) Disputes go to the Coordinator, who also makes the waiver and suspension decisions being disputed.",
+   "(lines 47, 199) Disputes go to the Coordinator even when the Coordinator made the disputed decision."
+  ],
+  "j": "J22"
+ },
+ {
+  "kind": "claim",
+  "defect": "Late return not defined for suspension",
+  "members": [
+   "C038",
+   "C041",
+   "C046",
+   "C080",
+   "C135",
+   "C146",
+   "C161",
+   "C204"
+  ],
+  "runs": {
+   "opus": 3,
+   "sonnet": 2,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 137-138) The late returns that trigger a suspension are not defined.",
+   "(lines 137-138) Rule 9.7 counts late returns without saying whether a return after the due date but within grace counts, or whether items or loans are counted.",
+   "(lines 137-138) Rule 9.7 does not say whether a late return means after the due time or after grace."
+  ],
+  "j": "J23"
+ },
+ {
+  "kind": "claim",
+  "defect": "Class B calculations use three days instead of four",
+  "members": [
+   "C027",
+   "C045",
+   "C093",
+   "C173",
+   "C193",
+   "C200",
+   "C201",
+   "C217",
+   "C218",
+   "C231",
+   "C270",
+   "C280",
+   "C355",
+   "C363"
+  ],
+  "runs": {
+   "opus": 3,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 157-158, 161-162) Case one treats Class B as a 3-day loan, so its due date, late days, total fee and $19 refund are wrong; the correct refund is $34.",
+   "(lines 157-163) Case one makes the Class B item due 4 March using a 3-day period, so it charges $35 and refunds $19 where the Section 5 rates give $20 and $34.",
+   "(lines 157-163) Case one sets the Class B due date 3 days after the loan instead of 4, which overstates the late fee by $15 and understates the refund by $15."
+  ],
+  "j": "J24"
+ },
+ {
+  "kind": "claim",
+  "defect": "No backup for absent officers",
+  "members": [
+   "C009",
+   "C124",
+   "C136",
+   "C150",
+   "C163",
+   "C186",
+   "C240",
+   "C299",
+   "C321",
+   "C359"
+  ],
+  "runs": {
+   "opus": 3,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 103, 109-110) The Treasurer places the card hold and the Safety Officer tags failed items, but nothing says what happens at a session where either is absent.",
+   "(lines 51-52, 109-110) No step covers an unsafe item when the Safety Officer is absent.",
+   "(lines 102-103, 109-110) No one is named to act when the Treasurer or Safety Officer is absent for a card hold or a tool tagging."
+  ],
+  "j": "J25"
+ },
+ {
+  "kind": "claim",
+  "defect": "Same-day payment plan terms unclear",
+  "members": [
+   "C061",
+   "C105",
+   "C108",
+   "C345"
+  ],
+  "runs": {
+   "opus": 1,
+   "sonnet": 1,
+   "sonnet-nostep": 2
+  },
+  "text": [
+   "(lines 145-146) Rule 10.5 calls for a one-off same-day payment plan without saying whether the money or only the agreement is due that day, or what one-off counts.",
+   "(lines 145-146) A 'one-off same-day payment plan' does not say what may be deferred or how often it may be used.",
+   "(lines 145-146) A same-day payment plan can mean agreed that day or fully paid that day."
+  ],
+  "j": "J26"
+ },
+ {
+  "kind": "control",
+  "text": [
+   "(lines 61, 65) The table lets a member hold more Class A items than the total item limit in Rule 5.1 allows."
+  ],
+  "j": "J27"
+ },
+ {
+  "kind": "claim",
+  "defect": "Duty Volunteer powers conflict with limits elsewhere",
+  "members": [
+   "C035",
+   "C036",
+   "C115",
+   "C158",
+   "C210",
+   "C213",
+   "C314",
+   "C325"
+  ],
+  "runs": {
+   "opus": 3,
+   "sonnet": 3,
+   "sonnet-nostep": 2
+  },
+  "text": [
+   "(lines 44-51, 106-107) Rule 4.2 gives the Duty Volunteer extension, waiver and admission powers that conflict with Rules 4.1 and 7.6 and Section 3.",
+   "(lines 50-51, 44-48) Rule 4.2 lets a Duty Volunteer approve extensions, waive fees and admit non-members without limit, overriding the limits set elsewhere.",
+   "(lines 44-48, 50-51, 106) Rule 4.2 lets a Duty Volunteer approve extensions and waive fees without limit, although Rules 4.1 and 7.6 give extensions and a capped waiver to the Coordinator."
+  ],
+  "j": "J28"
+ },
+ {
+  "kind": "control",
+  "text": [
+   "(lines 22-23, 116-117) Definition 2.5 and Rule 8.3 give the grace period different lengths."
+  ],
+  "j": "J29"
+ },
+ {
+  "kind": "claim",
+  "defect": "No authority for setting or updating catalogue value",
+  "members": [
+   "C051",
+   "C238"
+  ],
+  "runs": {
+   "opus": 2,
+   "sonnet": 0,
+   "sonnet-nostep": 0
+  },
+  "text": [
+   "(lines 20-21) No rule says who sets or updates the catalogue value on the tag, although deposits, repair caps and lost-tool charges all depend on it.",
+   "(lines 20-21, 149-150) No rule says who sets or updates the catalogue value used for deposits and charges."
+  ],
+  "j": "J30"
+ },
+ {
+  "kind": "claim",
+  "defect": "No collection rule for fees exceeding deposit",
+  "members": [
+   "C117",
+   "C189",
+   "C219",
+   "C236",
+   "C243",
+   "C298",
+   "C319"
+  ],
+  "runs": {
+   "opus": 2,
+   "sonnet": 2,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 133, 79-80) When damage or late fees exceed the deposit on a tool that is not lost, no rule says how or when the balance is due.",
+   "(lines 79-80) Apart from lost tools, no rule says how to collect fees that exceed the deposit.",
+   "(lines 78-80, 119-120) No rule covers fees that exceed the deposit on a returned tool."
+  ],
+  "j": "J31"
+ },
+ {
+  "kind": "claim",
+  "defect": "Conflicting late-fee start dates",
+  "members": [
+   "C010",
+   "C013",
+   "C050",
+   "C116",
+   "C127",
+   "C162",
+   "C258",
+   "C291",
+   "C365"
+  ],
+  "runs": {
+   "opus": 3,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 125, 23-24, 89-91) Rule 9.1 starts late fees the day after the due date, while Definition 2.6 and the fee schedule start them after the grace deadline.",
+   "(lines 125, 23-25, 89) Rule 9.1 starts late fees the day after the due date, while Definition 2.6 and the fee schedule start them after grace.",
+   "(lines 23-25, 125) Late fees start after grace in 2.6 but after the due date in 9.1."
+  ],
+  "j": "J32"
+ },
+ {
+  "kind": "claim",
+  "defect": "Unpaid-tool suspension conflicts with good-standing threshold",
+  "members": [
+   "C008",
+   "C094",
+   "C121",
+   "C167",
+   "C367",
+   "C368"
+  ],
+  "runs": {
+   "opus": 3,
+   "sonnet": 2,
+   "sonnet-nostep": 1
+  },
+  "text": [
+   "(lines 27-28, 130-132) Rule 9.4 suspends a member with an unpaid tool, a term defined nowhere, so a member owing $20 or less is in good standing under Definition 2.9 and possibly suspended under Rule 9.4.",
+   "(lines 130-132, 27-28) Definition 2.9 lets a member owing $20 or less borrow, but Rule 9.4 bars a member with an 'unpaid tool' until the balance is paid.",
+   "(lines 27-28, 130-132) A member owing $20 or less is in good standing under Definition 2.9 but can be suspended under Rule 9.4."
+  ],
+  "j": "J33"
+ },
+ {
+  "kind": "claim",
+  "defect": "Address check fails when photo ID lacks address",
+  "members": [
+   "C026",
+   "C040",
+   "C088",
+   "C349"
+  ],
+  "runs": {
+   "opus": 0,
+   "sonnet": 3,
+   "sonnet-nostep": 1
+  },
+  "text": [
+   "(lines 33-34) The address check cannot be applied to photo ID that shows no address.",
+   "(lines 34) The second item naming the same address has no reference address when the photo ID shows none.",
+   "(lines 34) Rule 3.2 gives no outcome for an applicant whose photo ID shows no address."
+  ],
+  "j": "J34"
+ },
+ {
+  "kind": "control",
+  "text": [
+   "(lines 32, 88) The household membership fee in Rule 3.1 differs from the household fee in the fee schedule."
+  ],
+  "j": "J35"
+ },
+ {
+  "kind": "claim",
+  "defect": "No return testing for Class D",
+  "members": [
+   "C003",
+   "C082",
+   "C139",
+   "C194",
+   "C250",
+   "C290",
+   "C322",
+   "C346"
+  ],
+  "runs": {
+   "opus": 2,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 117-119) Return testing covers Class B and C tools but not Class D machines such as mitre saws and generators.",
+   "(lines 117-118) Return inspection does not test Class D machines.",
+   "(lines 117-118) Rule 8.4 requires testing returned Class B and C tools but no test for Class D machines."
+  ],
+  "j": "J36"
+ },
+ {
+  "kind": "claim",
+  "defect": "Suspended members both allowed and forbidden to borrow",
+  "members": [
+   "C091",
+   "C106",
+   "C157",
+   "C216",
+   "C234",
+   "C257",
+   "C278",
+   "C339",
+   "C350"
+  ],
+  "runs": {
+   "opus": 3,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 144-145, 27-28, 130-132) Rule 10.4 lets a suspended member borrow, against Definition 2.9 and Rules 3.4 and 9.4.",
+   "(lines 130-132, 144-145) Rule 10.4 lets a suspended member borrow, while Definition 2.9 and Rules 3.4 and 9.4 forbid it.",
+   "(lines 27-28, 131-132, 144-145) Rule 10.4 lets suspended members borrow although other rules forbid it."
+  ],
+  "j": "J37"
+ },
+ {
+  "kind": "claim",
+  "defect": "Worked deposit misadds item values",
+  "members": [
+   "C022",
+   "C067",
+   "C133",
+   "C147",
+   "C224",
+   "C239",
+   "C267",
+   "C303",
+   "C308"
+  ],
+  "runs": {
+   "opus": 3,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 76-78) The worked deposit adds $40, $60 and $180 to $290 instead of $280, then calls 25 percent of it $70.",
+   "(lines 76-78) The worked deposit in Rule 6.2 adds $40, $60 and $180 to $290 instead of $280.",
+   "(lines 76-78) The worked deposit adds $40, $60 and $180 to $290 instead of $280."
+  ],
+  "j": "J38"
+ },
+ {
+  "kind": "control",
+  "text": [
+   "(lines 175-178) Case three gets the refund wrong: $37.50 minus $25 is not $12.50."
+  ],
+  "j": "J39"
+ },
+ {
+  "kind": "claim",
+  "defect": "No deposit process for members without cards",
+  "members": [
+   "C209",
+   "C235",
+   "C264",
+   "C305",
+   "C313",
+   "C329"
+  ],
+  "runs": {
+   "opus": 1,
+   "sonnet": 3,
+   "sonnet-nostep": 2
+  },
+  "text": [
+   "(lines 40, 78) No rule covers a member who has no card for the deposit hold.",
+   "(lines 40-41, 78-79) The case of a member who has no card for the deposit hold appears open.",
+   "(lines 78, 102-103) The deposit can be taken only by card hold, leaving no path for a member without a card."
+  ],
+  "j": "J40"
+ },
+ {
+  "kind": "claim",
+  "defect": "Fee notice before departure unworkable for drop-box returns",
+  "members": [
+   "C015",
+   "C032",
+   "C177",
+   "C180",
+   "C191",
+   "C203",
+   "C283",
+   "C304"
+  ],
+  "runs": {
+   "opus": 3,
+   "sonnet": 3,
+   "sonnet-nostep": 2
+  },
+  "text": [
+   "(lines 120-121) Rule 8.6 requires the fee to be told before the member leaves, which cannot be done for a drop-box return or a repair not yet priced.",
+   "(lines 120-121) Rule 8.6 requires the member to be told the fee before leaving, which cannot happen when a drop-box return is inspected later.",
+   "(lines 113-114, 120-121) Rule 8.6 has the member told the fee before leaving, which cannot happen for a drop-box return, and no other way of telling them is given."
+  ],
+  "j": "J41"
+ },
+ {
+  "kind": "claim",
+  "defect": "Pre-loan check not established before checkout",
+  "members": [
+   "C042",
+   "C076",
+   "C265",
+   "C289",
+   "C300",
+   "C330"
+  ],
+  "runs": {
+   "opus": 1,
+   "sonnet": 2,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 98, 109-110) The pre-loan check is undefined and is ordered after checkout.",
+   "(lines 98, 104-105, 109-110) In steps that must be done in order, the only handling of a failed pre-loan check comes after items are checked out, and no earlier step performs the check.",
+   "(lines 98, 104-105, 109-110) The pre-loan check is never described and Rule 7.7 falls after checkout in steps to be done in order, so an unsafe item can be handed out."
+  ],
+  "j": "J42"
+ },
+ {
+  "kind": "claim",
+  "defect": "Loan slip and due slip not distinguished",
+  "members": [
+   "C014",
+   "C016",
+   "C053",
+   "C070",
+   "C130",
+   "C178",
+   "C331"
+  ],
+  "runs": {
+   "opus": 2,
+   "sonnet": 3,
+   "sonnet-nostep": 2
+  },
+  "text": [
+   "(lines 103-104, 121-122, 192-193) The text does not say whether the loan slip and the due slip are one paper or two.",
+   "(lines 103-104, 121-122) Rule 8.7 relies on a due slip that no borrowing step creates, so a volunteer cannot tell whether it is the signed loan slip or a second paper.",
+   "(lines 103-104, 121-122, 192) The loan slip and the due slip are not identified as one document or two."
+  ],
+  "j": "J43"
+ },
+ {
+  "kind": "claim",
+  "defect": "Cleaning and battery fee units unspecified",
+  "members": [
+   "C119",
+   "C263",
+   "C302"
+  ],
+  "runs": {
+   "opus": 2,
+   "sonnet": 1,
+   "sonnet-nostep": 0
+  },
+  "text": [
+   "(lines 80-81, 92-93) The cleaning and battery fees do not say whether they apply per item or per loan.",
+   "(lines 80-81, 92-93) The $10 cleaning fee and $15 battery fee do not say whether they apply per item or per loan.",
+   "(lines 80-81) The cleaning and battery fees do not say whether they apply per item or once per return."
+  ],
+  "j": "J44"
+ },
+ {
+  "kind": "claim",
+  "defect": "No return procedure for members outside good standing",
+  "members": [
+   "C023",
+   "C048",
+   "C097",
+   "C118",
+   "C155",
+   "C244",
+   "C354",
+   "C356",
+   "C357"
+  ],
+  "runs": {
+   "opus": 3,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 37) Rule 3.4 requires good standing at every return but gives no outcome for a member who lacks it, so one volunteer may refuse the return.",
+   "(lines 37) Rule 3.4 requires good standing at a return without saying what happens when it is missing.",
+   "(lines 37) Rule 3.4 requires good standing at every return, so a volunteer could refuse a tool brought back by a suspended member."
+  ],
+  "j": "J45"
+ },
+ {
+  "kind": "claim",
+  "defect": "Power-failure pause has no clear effect after return",
+  "members": [
+   "C044",
+   "C089",
+   "C159",
+   "C207",
+   "C312"
+  ],
+  "runs": {
+   "opus": 0,
+   "sonnet": 2,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 148-149) Rule 10.7 pauses an undefined loan clock, so volunteers cannot tell whether late days, the lost deadline or the refund period stops.",
+   "(lines 148-149, 23-25) Rule 10.7 pauses a loan clock during inspection, when the item is already back and Definition 2.6 counts late days only through the return date.",
+   "(lines 148-149) Rule 10.7 pauses the loan clock during inspection without saying what that clock governs once the tool is back."
+  ],
+  "j": "J46"
+ },
+ {
+  "kind": "claim",
+  "defect": "No provision for extension requests on closed days",
+  "members": [
+   "C052",
+   "C065",
+   "C110",
+   "C114",
+   "C195",
+   "C253",
+   "C275",
+   "C288"
+  ],
+  "runs": {
+   "opus": 3,
+   "sonnet": 3,
+   "sonnet-nostep": 2
+  },
+  "text": [
+   "(lines 105-106, 165-166) No rule says how or to whom an extension is requested when the Library is closed, although case two has a Monday request.",
+   "(lines 105-106, 165-166) Rule 7.6 does not say how an extension is requested outside open hours or what applies if the Coordinator answers after the due time, although Case two has a request on a closed Monday.",
+   "(lines 165-166, 98) Section 7 steps happen at open hours, yet Case 11.2 accepts an extension request on a closed Monday and no rule says how to make one."
+  ],
+  "j": "J47"
+ },
+ {
+  "kind": "claim",
+  "defect": "Records access restriction conflicts with member access",
+  "members": [
+   "C096",
+   "C295",
+   "C320"
+  ],
+  "runs": {
+   "opus": 0,
+   "sonnet": 1,
+   "sonnet-nostep": 2
+  },
+  "text": [
+   "(lines 193-195) Records are limited to three roles although members may inspect their own.",
+   "(lines 192-195) Section 12 says records are seen only by three roles, while Rule 12.1 lets members inspect their own.",
+   "(lines 193-195) Section 12 says records are seen only by three volunteer roles, while Rule 12.1 lets members inspect their own."
+  ],
+  "j": "J48"
+ },
+ {
+  "kind": "control",
+  "text": [
+   "(lines 26-27, 127-128) The procedure never says after how many days a late tool counts as lost."
+  ],
+  "j": "J49"
+ },
+ {
+  "kind": "claim",
+  "defect": "Membership refusal or termination lacks grounds and authority",
+  "members": [
+   "C024",
+   "C043",
+   "C086",
+   "C120",
+   "C185",
+   "C188",
+   "C316"
+  ],
+  "runs": {
+   "opus": 1,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 39-40) Membership can be refused or ended with no grounds or decision-maker.",
+   "(lines 39-40) Rule 3.7 lets the Library refuse or end membership without naming who decides or on what grounds.",
+   "(lines 39-40) Rule 3.7 lets 'the Library' refuse or end membership without naming who decides or on what grounds."
+  ],
+  "j": "J50"
+ },
+ {
+  "kind": "claim",
+  "defect": "Closure rule leaves deadline and grace shifts unclear",
+  "members": [
+   "C019",
+   "C074",
+   "C090",
+   "C154",
+   "C202",
+   "C294",
+   "C344"
+  ],
+  "runs": {
+   "opus": 1,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 141-142) Rule 10.1 does not say whether every due time moves or only affected ones, or whether grace collapses onto the new due day.",
+   "(lines 141-142) Rule 10.1 moves due times and grace to the next open day, which can put both on the same day and remove the grace.",
+   "(lines 141-142) The closure rule does not say which loans move or whether grace still follows a moved due time."
+  ],
+  "j": "J51"
+ },
+ {
+  "kind": "claim",
+  "defect": "Inspection checklist not supplied or identified",
+  "members": [
+   "C134",
+   "C226",
+   "C261",
+   "C262",
+   "C276",
+   "C301",
+   "C318"
+  ],
+  "runs": {
+   "opus": 1,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 117-118) The inspection checklist is neither included nor identified.",
+   "(lines 117-118, 34) Rules 3.2 and 8.4 rely on an agreement and a checklist that are never identified by name, version or location.",
+   "(lines 117-118, 82) Inspection relies on 'the checklist' and on accessory catalogue prices, and the procedure says where neither is found."
+  ],
+  "j": "J52"
+ },
+ {
+  "kind": "claim",
+  "defect": "Delayed drop-box logging can cause false lateness",
+  "members": [
+   "C092",
+   "C269",
+   "C292"
+  ],
+  "runs": {
+   "opus": 0,
+   "sonnet": 2,
+   "sonnet-nostep": 1
+  },
+  "text": [
+   "(lines 113-114) A tool put in the drop box on its grace day can be logged on a later open day and charged as late, and no rule credits the time of the drop.",
+   "(lines 113-114) Logging drop-box returns at the next open day can charge late days on a tool left in the box before its deadline.",
+   "(lines 113-114) A tool put in the drop box during open hours is logged at the next open day, which can turn an on-time return into a late one."
+  ],
+  "j": "J53"
+ },
+ {
+  "kind": "claim",
+  "defect": "Deposit release after failed inspection unspecified",
+  "members": [
+   "C069",
+   "C072",
+   "C099",
+   "C228",
+   "C259"
+  ],
+  "runs": {
+   "opus": 1,
+   "sonnet": 3,
+   "sonnet-nostep": 1
+  },
+  "text": [
+   "(lines 78-80, 120-121) No rule says when the rest of the deposit is released after a failed inspection, or how a fee above the deposit is collected on a returned tool.",
+   "(lines 120-121, 133-135) Settlement after a failed inspection is left open.",
+   "(lines 53-54, 79-80) The 5-open-day refund deadline runs only from a passed inspection, so the rest of a deposit has no release deadline when a tool fails."
+  ],
+  "j": "J54"
+ },
+ {
+  "kind": "claim",
+  "defect": "Failure-report deadline has no starting event",
+  "members": [
+   "C012",
+   "C018",
+   "C144",
+   "C164",
+   "C221",
+   "C254",
+   "C306"
+  ],
+  "runs": {
+   "opus": 1,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 135-137) Rule 9.6 does not say from when its 1 day runs or what happens to later reports.",
+   "(lines 135-137) Rule 9.6 does not say what 'within 1 day' is counted from or whether the failed tool attracts a repair charge.",
+   "(lines 135-137) The one-day failure report window has no starting event and ignores closed days."
+  ],
+  "j": "J55"
+ },
+ {
+  "kind": "claim",
+  "defect": "Deposit handling on partial return unspecified",
+  "members": [
+   "C208",
+   "C352"
+  ],
+  "runs": {
+   "opus": 2,
+   "sonnet": 0,
+   "sonnet-nostep": 0
+  },
+  "text": [
+   "(lines 75-76, 103-104, 119-120) No rule covers the deposit when only some items of a loan are returned.",
+   "(lines 119-120) Rule 8.5 closes the loan and refunds the deposit when the item passes, but does not say what happens when only some items of a loan come back."
+  ],
+  "j": "J56"
+ },
+ {
+  "kind": "claim",
+  "defect": "No rule for returns after loss declaration",
+  "members": [
+   "C011",
+   "C057",
+   "C098",
+   "C145",
+   "C174",
+   "C183",
+   "C232",
+   "C252",
+   "C337"
+  ],
+  "runs": {
+   "opus": 3,
+   "sonnet": 3,
+   "sonnet-nostep": 3
+  },
+  "text": [
+   "(lines 128-132) Nothing says what happens to the replacement charge, late fees or suspension when a tool declared lost comes back.",
+   "(lines 128-130) No rule covers a tool returned after it was declared and charged as lost, or one reported lost or stolen before day 14.",
+   "(lines 128-130) No rule covers a tool that comes back after it has been declared lost and charged."
+  ],
+  "j": "J57"
+ }
+]

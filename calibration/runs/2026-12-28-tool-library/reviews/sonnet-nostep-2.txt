@@ -1,0 +1,602 @@
+# Diffract review: `tool-library.md`
+
+**Tags:** `[async — no PLAN confirmation]` · `[entry waived: cannot run checks]` · `[fixes listed, not applied — convergence untested]` · `[exit unestimated]`
+
+**Bottom line.** The procedure has a clear structure and many concrete numbers, which is a good base. New volunteers should not run the library from it yet:
+
+- Two fees and the start of late fees each have conflicting values.
+- One rule lets a suspended member borrow.
+- Three of the four worked cases contain an error.
+- The ordered checkout steps deal with a failed safety check only after the item has been checked out.
+
+Case three computes correctly, as do the final money totals in case four.
+
+## PLAN
+
+### Entry checks
+
+| Check | Result |
+|---|---|
+| Build, test, lint | Inapplicable: the artifact contains no code |
+| Links and anchors resolve | Inapplicable: the artifact contains no links or anchors |
+| Code fences balance | Inapplicable: the artifact contains no fences |
+| Version strings agree | Not run: no tool. Reading found one version string, "4.2" |
+
+No check ran, so the gate is waived: `[entry waived: cannot run checks]`.
+
+### Governors
+
+```
+Diffract: 0.6.0
+🧭 Compass: New volunteers will run the tool library from this document alone. Where would it make them do the wrong thing, or two of them act differently: where does it contradict itself, miscalculate, or leave a case open?
+🐍 Cobra: production
+⚖️ Integrity: file:line per lens, cognitive anchoring required, every finding carries a verbatim quote of the text it cites
+```
+
+These were not confirmed by a person: `[async — no PLAN confirmation]`.
+
+## DO
+
+### Cold-Start Calibration
+
+1. Each amount, date and limit has one value, and every worked example reproduces from the rules.
+2. Every loan state (out, extended, returned, failed, late, lost, found) has one next action and one role that takes it.
+3. No tool goes out without a safety check, and whoever is on duty can stop an unsafe loan.
+
+### 🗑️ Subtract
+Checked: every rule for repetition or for having no effect.
+
+| ID | File | Finding | Line | Severity | Confidence |
+|----|------|---------|------|----------|------------|
+| SUB-1 | tool-library.md | Rule 10.3 repeats the reservation ban in Rule 7.6 | 143-144, 108-109 | Minor | High |
+| SUB-2 | tool-library.md | The late-fee waiver in Rule 9.6 grants nothing | 135-137 | Minor | Medium |
+
+### ✂️ Simplify
+Checked: the deposit formula, the due, grace and late-day chain, the class limits and the extension rule.
+
+A finding would look like: a calculation with an extra stage or threshold that a volunteer could drop without changing any outcome, such as two separate caps that can never produce different totals from one.
+
+No findings matching this pattern.
+
+### 🏷️ Name
+Checked: defined terms, cross-references and the names of records.
+
+| ID | File | Finding | Line | Severity | Confidence |
+|----|------|---------|------|----------|------------|
+| NAM-1 | tool-library.md | Definition 2.3 points to the wrong section | 21 | Minor | High |
+| NAM-2 | tool-library.md | "Tag" carries two meanings | 51-52, 110 | Major | Medium |
+| NAM-3 | tool-library.md | "Due slip" and "loan slip" name one paper | 121-122, 103 | Minor | High |
+
+### 📌 Truth
+Checked: every repeated amount and power, and every calculation and date in Sections 6, 7 and 11. Weekdays were worked out by hand from Saturday 1 March 2025.
+
+| ID | File | Finding | Line | Severity | Confidence |
+|----|------|---------|------|----------|------------|
+| TRU-1 | tool-library.md | Adult fee is $35 and also $30 | 31, 88 | Major | High |
+| TRU-2 | tool-library.md | Class B and C late fee is $5 and also $10 | 62-63, 90 | Major | High |
+| TRU-3 | tool-library.md | Late fees start at two different points | 125, 23-25, 89 | Major | High |
+| TRU-4 | tool-library.md | Duty Volunteer powers contradict the Coordinator's limits | 47-51, 106-107 | Major | High |
+| TRU-5 | tool-library.md | A suspended member may and may not borrow | 144-145, 131-132 | Major | High |
+| TRU-6 | tool-library.md | "No accounts overnight" conflicts with carried balances | 40-41, 131-132 | Major | Medium |
+| TRU-7 | tool-library.md | Record access is stated two ways | 193-195 | Major | Medium |
+| TRU-8 | tool-library.md | Worked deposit adds to the wrong total | 77 | Major | High |
+| TRU-9 | tool-library.md | Extension days for B and D are miscalculated | 107-108 | Major | High |
+| TRU-10 | tool-library.md | Case one has the wrong due date, fee and refund | 157-163 | Major | High |
+| TRU-11 | tool-library.md | Case two calls an in-grace return "after grace" | 170-171 | Major | High |
+| TRU-12 | tool-library.md | Case four uses a 3-day period for Class B | 180 | Major | High |
+
+### 🧱 Boundary
+Checked: whether each rule sits in the section a volunteer would search.
+
+| ID | File | Finding | Line | Severity | Confidence |
+|----|------|---------|------|----------|------------|
+| BOU-1 | tool-library.md | Gift rule is filed under Exceptions | 149-150 | Minor | High |
+
+### 🛡️ Shield
+Checked: eligibility and safety gates at checkout and return. No text in the artifact addresses the reviewer.
+
+| ID | File | Finding | Line | Severity | Confidence |
+|----|------|---------|------|----------|------------|
+| SHI-1 | tool-library.md | Failed pre-loan check is handled after checkout | 98, 104-105, 109-110 | Major | High |
+| SHI-2 | tool-library.md | Class D is not tested on return | 117-118 | Major | High |
+| SHI-3 | tool-library.md | Recall power points to rules that do not exist | 12-13 | Major | High |
+| SHI-4 | tool-library.md | A lapsed member passes the checkout check | 99-100, 27-28 | Major | Medium |
+| SHI-5 | tool-library.md | Fuelled machines may go in the drop box | 113 | Major | Low |
+
+### 🔗 Provenance
+Checked: the outside sources the procedure depends on (item tags, catalogue, checklist, agreement).
+
+| ID | File | Finding | Line | Severity | Confidence |
+|----|------|---------|------|----------|------------|
+| PRO-1 | tool-library.md | Checklist and accessory prices cannot be located | 117-118, 82 | Major | Medium |
+
+### 🎯 Variety
+Checked: each loan state and member situation for a defined outcome.
+
+| ID | File | Finding | Line | Severity | Confidence |
+|----|------|---------|------|----------|------------|
+| VAR-1 | tool-library.md | Lost tool later returned | 128-130 | Major | High |
+| VAR-2 | tool-library.md | Repair cost above the deposit | 133, 76 | Major | Medium |
+| VAR-3 | tool-library.md | "Loan" is undefined | 75, 84 | Major | Medium |
+| VAR-4 | tool-library.md | Household limits shared or per adult | 32-33 | Major | Medium |
+| VAR-5 | tool-library.md | Return by a member not in good standing | 37 | Major | High |
+| VAR-6 | tool-library.md | Member with no card | 78 | Major | Medium |
+| VAR-7 | tool-library.md | Effect of moving to a "higher class" | 70-71 | Major | Medium |
+| VAR-8 | tool-library.md | Test for Class D eligibility | 66-67 | Major | Medium |
+| VAR-9 | tool-library.md | What moves on a closure | 141-142 | Major | Medium |
+| VAR-10 | tool-library.md | Start of the 1-day failure window | 135-136 | Major | Medium |
+| VAR-11 | tool-library.md | Drop-box log time before opening | 113-114 | Major | Medium |
+| VAR-12 | tool-library.md | Telling an absent member the fee | 120-121 | Major | Medium |
+| VAR-13 | tool-library.md | Start of the reservation hold | 69 | Minor | Medium |
+| VAR-14 | tool-library.md | Power-failure clock pause | 148-149 | Minor | Low |
+
+### 🔍 Observability
+Checked: whether a volunteer on a later shift can tell a loan's state from the records.
+
+| ID | File | Finding | Line | Severity | Confidence |
+|----|------|---------|------|----------|------------|
+| OBS-1 | tool-library.md | Extensions are not recorded | 106-107, 121-122 | Major | Medium |
+| OBS-2 | tool-library.md | Returns and late counts are not recorded | 137-138, 113-114 | Major | Medium |
+
+### ⚡ Efficiency
+Checked: the effort each checkout, return, refund and record step asks for.
+
+A finding would look like: a step that makes a volunteer do work out of proportion to its purpose, such as retesting every hand tool with a powered-tool test, or copying each loan into several ledgers.
+
+No findings matching this pattern.
+
+### W5H1
+Checked: missing rationale, ownership, timing and tooling. The process is a paper and card one, and I found no unneeded technology. Missing rationale did not change what a volunteer would do.
+
+| ID | File | Finding | Line | Severity | Confidence |
+|----|------|---------|------|----------|------------|
+| W5H-1 | tool-library.md | No cover for absent role holders | 103, 106, 109-110 | Major | Medium |
+| W5H-2 | tool-library.md | No decider or grounds for ending membership | 39-40 | Major | Medium |
+| W5H-3 | tool-library.md | "Late return" and suspension start undefined | 137-138 | Major | Medium |
+| W5H-4 | tool-library.md | Card-hold expiry not addressed | 78-80 | Major | Low |
+
+### Evidence
+
+- SUB-1 — tool-library.md:143-144
+  > pickup before leaving, the item is swapped free and the loan restarts. 10.3 A
+  > reserved item cannot be extended under Rule 7.6. 10.4 A suspended member may
+
+- SUB-2 — tool-library.md:135-137
+  > the Safety Officer agrees it is safe. 9.6 A member who reports a tool failure
+  > during a loan within 1 day gets a free swap and no late fee if returned by the
+  > original grace deadline. 9.7 Three late returns in one membership year trigger
+
+- NAM-1 — tool-library.md:21
+  > deposits, damage and loss. 2.3 Loan period is the standard time in Section 4.
+
+- NAM-2 — tool-library.md:51-52
+  > non-members. 4.3 Safety Officer tests and tags power tools and removes unsafe
+  > tools from the catalogue immediately; no other role may return a tagged tool.
+
+- NAM-3 — tool-library.md:121-122
+  > the member is told the fee before leaving. 8.7 The due slip stays with the
+  > member and shows the due time; the member must not rely on reminders.
+
+- TRU-1 — tool-library.md:31
+  > 3.1 Membership runs for 12 months from payment. Fees are: adult $35,
+
+- TRU-2 — tool-library.md:90
+  > | Late, Class B or C | $10 per item per late day | After grace, cap $50 per item |
+
+- TRU-3 — tool-library.md:125
+  > 9.1 Late fees start the calendar day after the due date and follow the
+
+- TRU-4 — tool-library.md:47-51
+  > Section 9, decides complaints, and may not waive deposits, replacement cost or
+  > safety rules. 4.2 Duty Volunteer opens and closes, checks membership and ID,
+  > processes loans and returns under Sections 7 and 8, inspects tools, refuses
+  > loans that break rules, and can approve extensions, waive fees or admit
+  > non-members. 4.3 Safety Officer tests and tags power tools and removes unsafe
+
+- TRU-5 — tool-library.md:144-145
+  > reserved item cannot be extended under Rule 7.6. 10.4 A suspended member may
+  > attend as a volunteer and may borrow. 10.5 The Coordinator may allow a
+
+- TRU-6 — tool-library.md:40-41
+  > under this Section. 3.8 Fees are payable in cash or card at open hours; no
+  > accounts are kept overnight.
+
+- TRU-7 — tool-library.md:193-195
+  > 3 years in the locked drawer at the hall and are seen only by the Coordinator,
+  > Treasurer and Duty Volunteer on duty. 12.1 Members may inspect their own
+  > loan and fee record at open hours. 12.2 This procedure is reviewed each year at
+
+- TRU-8 — tool-library.md:77
+  > valued $40, $60 and $180 total $290; 25 percent is $70, between $25 and $150,
+
+- TRU-9 — tool-library.md:107-108
+  > most half the standard period rounded down, so A gets up to 3 extra days, B and
+  > C up to 1 extra day, and D gets up to 1 extra day; no extension is allowed if the item is
+
+- TRU-10 — tool-library.md:157-158
+  > 11 March at 20:00. Class B is due Tuesday 4 March at 20:00; grace runs to
+  > Saturday 8 March at 13:00. All items go into the drop box and are logged
+
+- TRU-11 — tool-library.md:170
+  > at 20:00. The item is returned Tuesday 18 March at 19:00, after grace, so no
+
+- TRU-12 — tool-library.md:180
+  > Class B grinder valued $220 on Tuesday 18 March; 3 days lands on Friday
+
+- BOU-1 — tool-library.md:149-150
+  > clock until the next open day. 10.8 Gifts of tools are accepted only through
+  > the Coordinator and become Library property at catalogue value.
+
+- SHI-1 — tool-library.md:109-110
+  > reserved. 7.7 If the item is unsafe or fails the pre-loan check, the Safety
+  > Officer tags it and a like item is offered instead at no extra fee.
+
+- SHI-2 — tool-library.md:117-118
+  > open day after the due date. 8.4 The Duty Volunteer checks each item against
+  > the checklist, tests Class B and C tools, checks battery charge, and notes
+
+- SHI-3 — tool-library.md:12-13
+  > Nothing in it overrides safety: a Duty Volunteer or the Safety Officer may
+  > refuse any loan or recall any tool under Sections 4 and 10.
+
+- SHI-4 — tool-library.md:99-100
+  > 7.1 Duty Volunteer confirms the member is 18 or older, in good standing, and
+  > shows ID matching the membership record. 7.2 Member chooses items within
+
+- SHI-5 — tool-library.md:113
+  > 8.1 Return during open hours, or use the drop box; a drop-box return is logged
+
+- PRO-1 — tool-library.md:117-118
+  > open day after the due date. 8.4 The Duty Volunteer checks each item against
+  > the checklist, tests Class B and C tools, checks battery charge, and notes
+
+- VAR-1 — tool-library.md:128-130
+  > notice; at 14 days the loan is lost under Definition 2.8. 9.3 On a lost
+  > declaration the Library charges the catalogue value plus late fees accrued to
+  > that day, applies the deposit, and the balance is due immediately. 9.4 A
+
+- VAR-2 — tool-library.md:133
+  > 9.5 Damage found at inspection is charged under Rule 6.7 from the deposit;
+
+- VAR-3 — tool-library.md:75
+  > 6.9. 6.2 Deposit per loan equals 25 percent of the total catalogue value of
+
+- VAR-4 — tool-library.md:32-33
+  > concession $15, household $50. A household lists up to four adults; any listed
+  > adult may borrow under the same limits. 3.2 Applicants must be 18 or older,
+
+- VAR-5 — tool-library.md:37
+  > 3.4 A member must be in good standing at every loan and return. 3.5 Minors may
+
+- VAR-6 — tool-library.md:78
+  > so the deposit is $70. 6.3 A deposit is taken by card hold before items leave
+
+- VAR-7 — tool-library.md:70-71
+  > shelf and the reservation is cancelled. 5.5 The Safety Officer may move any
+  > item to a higher class for limits, and that change binds until reversed.
+
+- VAR-8 — tool-library.md:66-67
+  > value totals more than $1,200. 5.2 One Class D item is allowed only if the
+  > member has held a Class A loan in good standing before. 5.3 Consumables such
+
+- VAR-9 — tool-library.md:141-142
+  > 10.1 If the Library closes for weather or emergency, all due times and grace
+  > move to the next open day with no fee. 10.2 If a borrower reports damage at
+
+- VAR-10 — tool-library.md:135-136
+  > the Safety Officer agrees it is safe. 9.6 A member who reports a tool failure
+  > during a loan within 1 day gets a free swap and no late fee if returned by the
+
+- VAR-11 — tool-library.md:113-114
+  > 8.1 Return during open hours, or use the drop box; a drop-box return is logged
+  > at the opening of the next open day. 8.2 Due date is the loan date plus the
+
+- VAR-12 — tool-library.md:120-121
+  > the deposit minus fees under Rule 6.3. 8.6 If it fails, Sections 6 and 9 apply and
+  > the member is told the fee before leaving. 8.7 The due slip stays with the
+
+- VAR-13 — tool-library.md:69
+  > 5.4 A reserved item is held for 2 open days; if not collected it returns to the
+
+- VAR-14 — tool-library.md:148-149
+  > the lost-tool charge. 10.7 Power failure during inspection pauses the loan
+  > clock until the next open day. 10.8 Gifts of tools are accepted only through
+
+- OBS-1 — tool-library.md:106-107
+  > the due time, the member may request one extension; the Coordinator may add at
+  > most half the standard period rounded down, so A gets up to 3 extra days, B and
+
+- OBS-2 — tool-library.md:137-138
+  > original grace deadline. 9.7 Three late returns in one membership year trigger
+  > a 30-day borrowing suspension, which the Coordinator records.
+
+- W5H-1 — tool-library.md:103
+  > and the Treasurer places the card hold. 7.4 Member signs the loan slip with
+
+- W5H-2 — tool-library.md:39-40
+  > not be lent on to another person. 3.7 The Library may refuse or end membership
+  > under this Section. 3.8 Fees are payable in cash or card at open hours; no
+
+- W5H-3 — tool-library.md:137-138
+  > original grace deadline. 9.7 Three late returns in one membership year trigger
+  > a 30-day borrowing suspension, which the Coordinator records.
+
+- W5H-4 — tool-library.md:78-80
+  > so the deposit is $70. 6.3 A deposit is taken by card hold before items leave
+  > and is released by the Treasurer within 5 open days after the return passes
+  > inspection, minus any fee. 6.4 Cleaning fee is $10 for residue. 6.5 Battery fee
+
+## CHECK
+
+| Finding | Confidence | ⚖️ Integrity | 🧭 Compass | 🐍 Cobra | Verdict |
+|---------|-----------|-------------|-----------|---------|---------|
+| SUB-1: duplicate reservation ban | High | Pass: both read | Fail: the copies agree, so nobody acts differently | Not tested | Skip:Compass |
+| SUB-2: empty waiver | Medium | Pass: 2.6 gives no fee before grace ends | Pass: implies a fee that does not exist | Keep: text edit | Fix |
+| NAM-1: wrong section | High | Pass | Pass: misdirects a new volunteer | Keep: text edit | Fix |
+| NAM-2: two kinds of tag | Medium | Pass: lines 19, 52, 110 | Pass: a return could be refused | Keep: wording | Fix |
+| NAM-3: two slip names | High | Pass | Pass: may look like two papers | Keep: wording | Fix |
+| TRU-1: adult fee | High | Pass: quoted values differ | Pass | Keep: one value | Fix |
+| TRU-2: B and C late fee | High | Pass | Pass | Keep: one value | Fix |
+| TRU-3: late-fee start | High | Pass | Pass | Keep: one rule | Fix |
+| TRU-4: Duty Volunteer powers | High | Pass | Pass | Keep: text edit | Fix |
+| TRU-5: suspended borrowing | High | Pass | Pass | Keep: two words | Fix |
+| TRU-6: overnight accounts | Medium | Pass: 9.4 carries balances | Pass: a debt could go unrecorded | Keep: text edit | Fix |
+| TRU-7: record access | Medium | Pass | Pass: a member could be refused | Keep: text edit | Fix |
+| TRU-8: deposit sum | High | Pass: 40 + 60 + 180 = 280 | Pass: miscalculation | Keep: one number | Fix |
+| TRU-9: extension days | High | Pass: 4 halves to 2; 1 halves to 0.5, down to 0 | Pass | Keep: text edit | Fix |
+| TRU-10: case one | High | Pass: 1 March + 4 is Wednesday 5 March, closed | Pass | Keep: recompute | Fix |
+| TRU-11: case two | High | Pass: 19:00 is before 20:00 | Pass | Keep: one word | Fix |
+| TRU-12: case four | High | Pass: Class B is 4 days | Pass: teaches the wrong period | Keep: text edit | Fix |
+| BOU-1: gift rule placement | High | Pass | Fail: placement changes no action | Not tested | Skip:Compass |
+| SHI-1: check after checkout | High | Pass: steps are declared ordered | Pass | Keep: reorder | Fix |
+| SHI-2: Class D untested | High | Pass | Pass: case left open | Keep: text edit | Fix |
+| SHI-3: missing recall rule | High | Pass: Sections 4 and 10 read in full | Pass | Keep: add a rule | Fix |
+| SHI-4: lapsed membership | Medium | Pass: 2.9 and 7.1 omit expiry; 4.2 says only "checks membership" | Pass | Keep: one clause | Fix |
+| SHI-5: fuel in drop box | Low | Pass after weighing below | Pass | Keep: one sentence | Fix |
+| PRO-1: unlocated sources | Medium | Pass: neither is identified | Pass: inspections would differ | Keep: name them | Fix |
+| VAR-1: found tool | High | Pass: no rule seen | Pass | Keep: add a rule | Fix |
+| VAR-2: cost above deposit | Medium | Pass: deposit capped at $150, repair at item value | Pass | Keep: add a rule | Fix |
+| VAR-3: "loan" | Medium | Pass | Pass | Keep: definition | Fix |
+| VAR-4: household limits | Medium | Pass | Pass | Keep: one sentence | Fix |
+| VAR-5: standing at return | High | Pass | Pass: a return could be refused | Keep: text edit | Fix |
+| VAR-6: no card | Medium | Pass | Pass | Keep: add a rule | Fix |
+| VAR-7: higher class | Medium | Pass: 2.1 defines types, not ranks | Pass | Keep: text edit | Fix |
+| VAR-8: Class D eligibility | Medium | Pass | Pass | Keep: text edit | Fix |
+| VAR-9: closure | Medium | Pass | Pass | Keep: text edit | Fix |
+| VAR-10: 1-day window | Medium | Pass | Pass | Keep: text edit | Fix |
+| VAR-11: early drop-off | Medium | Pass: "next open day" has two readings | Pass: fees would differ | Keep: text edit | Fix |
+| VAR-12: absent member | Medium | Pass | Pass | Keep: add a rule | Fix |
+| VAR-13: hold start | Medium | Pass | Pass | Keep: text edit | Fix |
+| VAR-14: power failure | Low | Fail after weighing below | Not tested | Not tested | Discard:Integrity |
+| OBS-1: extension record | Medium | Pass: no step found | Pass: next shift would see the old date | Keep: one step | Fix |
+| OBS-2: return record | Medium | Pass: only drop-box logging is stated | Pass | Keep: one step | Fix |
+| W5H-1: absent roles | Medium | Pass | Pass | Keep: add a rule | Fix |
+| W5H-2: ending membership | Medium | Pass: no decider named | Pass | Keep: add a rule | Fix |
+| W5H-3: late and start date | Medium | Pass | Pass | Keep: text edit | Fix |
+| W5H-4: hold expiry | Low | Pass after weighing below | Pass | Keep: add a rule | Fix |
+
+### Competing Hypotheses
+
+**SHI-5**
+- *Hypotheses:* (a) the defect is real; (b) the box is too small for Class D, so the case cannot arise; (c) I misread and returns are restricted elsewhere.
+- *Evidence:* I found no restriction in Sections 2, 4, 8 or 10, which counts against (c). Class D is "bulky or fuelled", and the text never gives the box's size, so (b) is assumed, not stated.
+- *Survives:* (a).
+
+**VAR-14**
+- *Hypotheses:* (a) the rule is unworkable or meaningless; (b) it protects a member from late days while a return cannot be processed; (c) I misread what "loan clock" covers.
+- *Evidence:* "during inspection pauses the loan clock" fits (b). Section 8 does not say that an in-person return is logged before inspection, so the pause can have an effect.
+- *Survives:* (b). The defect is not established. The missing return record is covered by OBS-2.
+
+**W5H-4**
+- *Hypotheses:* (a) the defect is real; (b) the card provider keeps holds open long enough; (c) "hold" means money taken and later refunded, as "refunds deposits" in Rule 4.4 might suggest.
+- *Evidence:* Case four needs the deposit 21 days after checkout. From general knowledge, card authorisation holds often lapse sooner, though terms vary and I could not verify this provider's. Rule 6.3 says "card hold" and "released", which counts against (c).
+- *Survives:* (a). Confirm the provider's terms before changing the rule.
+
+### Scope and Nothing-Found Verification
+
+All ten lenses and W5H1 have a section. The three lenses with no findings are Simplify and Efficiency, plus none other: the count is **two** (Simplify, Efficiency). Both carry the "A finding would look like:" line.
+
+### Stockholm & Hammer Audit
+
+- Logging drop-box returns at the next opening can count closed days as late. Definition 2.6, Rule 8.1 and case one agree on it, so I treated it as a deliberate policy. Only the before-opening ambiguity is raised (VAR-11).
+- The worked examples look authoritative, so I recomputed each date and sum instead of accepting them.
+- The paper process needs no added technology, and none of the proposed fixes adds any.
+- I graded terms against this document's own definitions.
+
+## LEARN
+
+### Fixes (listed, not applied)
+
+All edits are to `tool-library.md`. **Decide** marks a policy choice for the Coordinators; the wording given is a proposal.
+
+| ID | Line(s) | Replacement or addition |
+|---|---|---|
+| SUB-2 | 136-137 | "A member who reports a tool failure within 1 calendar day of it gets a free swap; the original due date and grace stay." |
+| NAM-1 | 21 | "2.3 Loan period is the standard time in Section 5." |
+| NAM-2 | 51-52, 110 | "no other role may put a tool marked unsafe back into the catalogue." In 7.7 use "marks it unsafe". |
+| NAM-3 | 121 | "8.7 The loan slip stays with the" |
+| TRU-1 | 88 | **Decide.** `\| Membership \| $35 adult, $15 concession, $50 household \| Once per 12 months \|` |
+| TRU-2 | 90 | **Decide.** `\| Late, Class B or C \| $5 per item per late day \| After grace, cap $50 per item \|` |
+| TRU-3 | 125 | "9.1 Late fees start the calendar day after the grace deadline and follow the" |
+| TRU-4 | 50-51 | **Decide.** "loans that break rules. The Duty Volunteer may not approve extensions, waive fees or admit non-members." |
+| TRU-5 | 144-145 | "10.4 A suspended member may attend as a volunteer but may not borrow." |
+| TRU-6 | 40-41 | "Fees are payable in cash or card at open hours. Unpaid balances are recorded against the member." |
+| TRU-7 | 193-194 | "are seen only by the Coordinator, Treasurer and Duty Volunteer on duty, and by a member for that member's own record." |
+| TRU-8 | 77 | "valued $40, $60 and $180 total $280; 25 percent is $70, between $25 and $150," |
+| TRU-9 | 107-108 | "so A gets up to 3 extra days, B up to 2, C up to 1, and D none" |
+| TRU-10 | 157-158 | "Class B falls on Wednesday 5 March, which is closed, so it is due Saturday 8 March at 13:00; grace runs to Tuesday 11 March at 20:00." |
+| TRU-10 | 161-163 | "Class B late days are 12 through 15 March, 4 days at $5 = $20, under the $50 cap. Total late fee $36, under the $150 loan cap. Refund = $70 - $36 = $34, released within 5 open days under Rule 6.3." |
+| TRU-11 | 170 | Change "after grace" to "inside grace". |
+| TRU-12 | 180-182 | "4 days lands on Saturday 22 March, so it is due that day at 13:00;" |
+| SHI-1 | 101-111 | Before 7.3 add: "Duty Volunteer checks each item against the checklist. A failed or unsafe item is set aside for the Safety Officer and is not lent; a like item may be offered." Move 7.6 out of the ordered steps and delete 7.7. Renumber and update references. |
+| SHI-2 | 118 | "the checklist, tests Class B, C and D tools" |
+| SHI-3 | 12-13, 48-50 | Add to 4.2 and 4.3: "may refuse a loan or recall a tool on safety grounds. A recall is a written or spoken instruction to return the tool at once; it is logged, and no late fee applies if the member complies." **Decide** the deadline for complying. Change line 13 to "under Rules 4.2 and 4.3". |
+| SHI-4 | 99-100 | "confirms the member is 18 or older, has a membership paid within the last 12 months, is in good standing" |
+| SHI-5 | 113 | Add: "Class D and fuelled items must be handed to a volunteer, never left in the drop box." |
+| PRO-1 | 82, 117-118 | **Decide** the locations. "the inspection checklist kept at the loan desk"; "accessory prices are listed in the catalogue beside the item". |
+| VAR-1 | after 132 | **Decide.** "A lost tool that comes back is inspected. The replacement charge is cancelled or refunded; late fees and any repair charge remain." |
+| VAR-2 | 133 | **Decide.** "Charges above the deposit are a balance due. The deposit is kept until inspection, repair and charges are settled, and the loan then closes." |
+| VAR-3 | after 28 | **Decide.** "2.11 A loan is all items one member checks out in one visit. Deposit, late cap and one extension apply per loan; the deposit is released when the last item is settled." |
+| VAR-4 | 33 | **Decide.** "Section 5 limits apply to the household as a whole." |
+| VAR-5 | 37 | "A member must be in good standing to borrow or extend. A return is always accepted." |
+| VAR-6 | 78 | **Decide.** "A member without a card pays the deposit in cash." |
+| VAR-7 | 70-71 | **Decide.** "Classes rank A, B, C, D. A moved item takes the higher class's item limit; its period and fees do not change." |
+| VAR-8 | 66-67 | **Decide.** "only if the member has returned at least one Class A loan within grace and owes nothing." |
+| VAR-9 | 141-142 | "A due time or grace deadline falling on a closed day moves to the next open day. A moved due date takes grace to the open day after it. Other loans are unchanged." |
+| VAR-11 | 113-114 | "a drop-box return is logged at the next opening, including one later the same day." |
+| VAR-12 | 121 | "If the member is absent, the Duty Volunteer sends the fee in writing that day." |
+| VAR-13 | 69 | "held for 2 open days, counting from the first open day after the member is told it is ready" |
+| OBS-1 | after 109 | "Write the new due date and time on the loan slip and checkout record." |
+| OBS-2 | after 119 | "Record every return date and whether it was after grace. The Coordinator counts late returns for Rule 9.7." |
+| W5H-1 | after 56 | **Decide** the deputies. "If the Treasurer is absent, a named deputy places and releases holds. If the Safety Officer is absent, a doubtful tool is not lent. Extension requests go to the Coordinator or a named deputy." Say how requests on closed days are sent, as in case two. |
+| W5H-2 | 39-40 | **Decide.** "The Coordinator may refuse or end membership, with a written reason, for failing Rule 3.2 or breaking this procedure." |
+| W5H-3 | 137-138 | "A late return is one logged after the grace deadline. The 30-day suspension starts the day the third is logged." |
+| W5H-4 | 78-80 | Confirm how long holds last. If shorter than a loan plus release time, **decide**: "The deposit is charged at checkout and refunded after inspection." |
+
+**Verification:** nothing was applied, so the entry checks were not re-run.
+
+### Scorecard
+| Metric | Value |
+|--------|-------|
+| Reviewer | claude-sonnet-5-6 (Claude Agent SDK), single run, no tools |
+| Artifact | tool-library.md, version 4.2, effective 1 March 2025 (no hash computed) |
+| Instrument | Diffract 0.6.0 |
+| Governors | 🧭 find where new volunteers would act wrongly or differently · 🐍 production · ⚖️ file:line, cognitive anchoring, verbatim quote per finding |
+| Entry checks | build/test/lint, links, fences: inapplicable; version strings: not run (no tool); [entry waived: cannot run checks] |
+| Findings raised | 44 |
+| Major findings raised | 37 |
+| Fix verdicts | 41 |
+| Fixes applied | 0 (review-only run) |
+| Cobra-skipped | 0 |
+| Compass-skipped | 2 |
+| Integrity-discarded | 1 |
+| PDCA cycles run | 1 — converged: not testable (review-only) |
+| Lenses run | 10 of 10 |
+| W5H1 run | yes |
+| Most productive lens | Variety (14 findings) |
+| Estimated remaining Majors | not estimated — basis: [exit unestimated] |
+| Calibration | not tested |
+| Tags | [async — no PLAN confirmation], [entry waived: cannot run checks], [fixes listed, not applied — convergence untested], [exit unestimated] |
+
+### Gap Analysis
+| Gap | Reason | Recommendation |
+|-----|--------|---------------|
+| Entry checks | No check was inapplicable except as listed (build, links, fences); version agreement had no tool | Run a version check if other documents exist |
+| `check_review.py` and `render_scorecard.py` | No scripts available; counts and index block written by hand | Run both against this review |
+| Catalogue, item tags, checklist, membership agreement | Not supplied | Review them against this procedure |
+| Privacy, safety and consumer law | Outside the Compass and not verified | Have someone who knows the local rules check ID handling, record retention and tool safety |
+| Card-hold terms | No access to the provider | Treasurer to confirm (W5H-4) |
+| Intended values where the text conflicts | The document alone cannot settle them | Coordinators decide the items marked **Decide** |
+| Repository files cited by the framework | Not supplied, so their claims are unverified | None needed for this artifact |
+| Second independent run | Single run | Needed for any capture–recapture estimate |
+
+### Defect Prevention
+| Major(s) | Upstream cause | Process change |
+|----------|----------------|----------------|
+| TRU-1, TRU-2, TRU-3, TRU-4, TRU-5, TRU-6, TRU-7 | The same fact or power is written in several places | State each fee, deadline and power once, in one table, and refer to it elsewhere |
+| TRU-8, TRU-9, TRU-10, TRU-11, TRU-12 | Examples and derived numbers were not recomputed from the rules | At each annual review, a second person reworks every example with a calendar |
+| VAR-1, VAR-2, VAR-3, VAR-5, VAR-6, VAR-11, VAR-12, OBS-1, OBS-2, W5H-4 | The text mostly follows the normal loan | Keep a table of loan states, each with its next action, role and record |
+| NAM-2, PRO-1, VAR-4, VAR-7, VAR-8, VAR-9, VAR-10, W5H-3 | Terms and outside sources are used without a definition | Require every term and referenced list to be defined or located |
+| SHI-1, SHI-2, SHI-3, SHI-4, SHI-5, W5H-1, W5H-2 | Safety steps and roles were apparently never walked through together | Have a new volunteer dry-run checkout and return, including one unsafe tool and one absent officer |
+
+**Retro.** Recomputing the examples by date was the most reliable check here, since each error can be confirmed by anyone with a calendar. The weakest judgements are the severity calls on open cases, which depend on how often each case happens at Millbrook.
+
+## FINDINGS INDEX
+| ID | Lens | Cycle | Line(s) | Severity | Verdict | Claim (one sentence) | Confidence |
+|----|------|-------|---------|----------|---------|----------------------|------------|
+| SUB-1 | Subtract | 1 | tool-library.md:143-144, 108-109 | Minor | Skip:Compass | Rule 10.3 repeats the reserved-item extension ban already stated in Rule 7.6. | High |
+| SUB-2 | Subtract | 1 | tool-library.md:135-137 | Minor | Fix | Rule 9.6 waives a late fee for a return by the original grace deadline, when no late fee can arise by then. | Medium |
+| NAM-1 | Name | 1 | tool-library.md:21 | Minor | Fix | Definition 2.3 sends the reader to Section 4 for loan periods, which are in Section 5. | High |
+| NAM-2 | Name | 1 | tool-library.md:51-52, 110 | Major | Fix | 'Tag' means both the label on every item and the Safety Officer's unsafe mark, so Rule 4.3 can be read as barring others from accepting the return of any tagged tool. | Medium |
+| NAM-3 | Name | 1 | tool-library.md:121-122, 103 | Minor | Fix | Rule 8.7 calls the member's paper a 'due slip' while Rule 7.4 calls it a 'loan slip'. | High |
+| TRU-1 | Truth | 1 | tool-library.md:31, 88 | Major | Fix | The adult membership fee is $35 in Rule 3.1 and $30 in the fee schedule. | High |
+| TRU-2 | Truth | 1 | tool-library.md:62-63, 90 | Major | Fix | The Class B and C late fee is $5 per item per day in Section 5 and $10 in the fee schedule. | High |
+| TRU-3 | Truth | 1 | tool-library.md:125, 23-25, 89 | Major | Fix | Rule 9.1 starts late fees the day after the due date, while Definition 2.6 and the fee schedule start them after grace. | High |
+| TRU-4 | Truth | 1 | tool-library.md:47-51, 106-107 | Major | Fix | Rule 4.2 lets the Duty Volunteer approve extensions, waive fees and admit non-members, against the Coordinator's powers and limits in Rules 4.1 and 7.6 and the member-only scope of the procedure. | High |
+| TRU-5 | Truth | 1 | tool-library.md:144-145, 131-132 | Major | Fix | Rule 10.4 lets a suspended member borrow, against Definition 2.9 and Rules 9.4 and 9.7. | High |
+| TRU-6 | Truth | 1 | tool-library.md:40-41, 131-132 | Major | Fix | Rule 3.8 says no accounts are kept overnight, while Rules 2.9 and 9.4 depend on unpaid balances carried between open days. | Medium |
+| TRU-7 | Truth | 1 | tool-library.md:193-195 | Major | Fix | Section 12 says records are seen only by three volunteer roles, while Rule 12.1 lets members inspect their own. | Medium |
+| TRU-8 | Truth | 1 | tool-library.md:77 | Major | Fix | The Rule 6.2 worked deposit totals $40, $60 and $180 as $290 instead of $280. | High |
+| TRU-9 | Truth | 1 | tool-library.md:107-108 | Major | Fix | Rule 7.6 gives Class B 1 extra day and Class D 1 extra day, but half the standard period rounded down is 2 and 0. | High |
+| TRU-10 | Truth | 1 | tool-library.md:157-163 | Major | Fix | Case one makes the Class B item due 4 March using a 3-day period, so it charges $35 and refunds $19 where the Section 5 rates give $20 and $34. | High |
+| TRU-11 | Truth | 1 | tool-library.md:170-171 | Major | Fix | Case two says a return at 19:00 on the last grace day is 'after grace' and then charges no late fee. | High |
+| TRU-12 | Truth | 1 | tool-library.md:180 | Major | Fix | Case four applies a 3-day period to a Class B grinder, whose standard period is 4 days. | High |
+| BOU-1 | Boundary | 1 | tool-library.md:149-150 | Minor | Skip:Compass | The gift-acceptance rule is filed under Exceptions although it is not an exception to any rule. | High |
+| SHI-1 | Shield | 1 | tool-library.md:98, 104-105, 109-110 | Major | Fix | In steps that must be done in order, the only handling of a failed pre-loan check comes after items are checked out, and no earlier step performs the check. | High |
+| SHI-2 | Shield | 1 | tool-library.md:117-118 | Major | Fix | The return inspection tests Class B and C tools but not Class D machines. | High |
+| SHI-3 | Shield | 1 | tool-library.md:12-13 | Major | Fix | Section 1 grants a power to recall tools under Sections 4 and 10, but neither section defines a recall or gives the Duty Volunteer a safety power to make one. | High |
+| SHI-4 | Shield | 1 | tool-library.md:99-100, 27-28 | Major | Fix | The checkout check in Rule 7.1 never explicitly requires an unexpired membership, and 'good standing' does not include one. | Medium |
+| SHI-5 | Shield | 1 | tool-library.md:113 | Major | Fix | Rule 8.1 allows any item, including fuelled Class D machines, to be left in the drop box. | Low |
+| PRO-1 | Provenance | 1 | tool-library.md:117-118, 82 | Major | Fix | Inspection relies on 'the checklist' and on accessory catalogue prices, and the procedure says where neither is found. | Medium |
+| VAR-1 | Variety | 1 | tool-library.md:128-130 | Major | Fix | No rule covers a tool that comes back after it has been declared lost and charged. | High |
+| VAR-2 | Variety | 1 | tool-library.md:133, 76 | Major | Fix | Damage is charged from the deposit, and no rule says how a repair costing more than the deposit is collected or when that loan closes. | Medium |
+| VAR-3 | Variety | 1 | tool-library.md:75, 84 | Major | Fix | 'Loan' is undefined, so deposit, late-fee cap, single extension and partial return can be applied per visit or per item. | Medium |
+| VAR-4 | Variety | 1 | tool-library.md:32-33 | Major | Fix | A household's adults borrow 'under the same limits' without saying whether the limits are shared or apply to each adult. | Medium |
+| VAR-5 | Variety | 1 | tool-library.md:37 | Major | Fix | Rule 3.4 requires good standing at return and gives no action for a member who returns a tool without it. | High |
+| VAR-6 | Variety | 1 | tool-library.md:78 | Major | Fix | A deposit is taken only by card hold, with no outcome for a member who has no card. | Medium |
+| VAR-7 | Variety | 1 | tool-library.md:70-71 | Major | Fix | Rule 5.5 moves an item to a 'higher class' without ranking the classes or saying whether period and fees move too. | Medium |
+| VAR-8 | Variety | 1 | tool-library.md:66-67 | Major | Fix | Rule 5.2 does not say what counts as having held a Class A loan 'in good standing', such as whether an open or late loan qualifies. | Medium |
+| VAR-9 | Variety | 1 | tool-library.md:141-142 | Major | Fix | Rule 10.1 does not say whether every due time moves or only affected ones, or whether grace collapses onto the new due day. | Medium |
+| VAR-10 | Variety | 1 | tool-library.md:135-136 | Major | Fix | Rule 9.6 says 'within 1 day' without saying whether the day runs from the failure or from the start of the loan. | Medium |
+| VAR-11 | Variety | 1 | tool-library.md:113-114 | Major | Fix | A tool dropped in the box before opening on an open day can be logged that day or at the following open day, which can change the late fee. | Medium |
+| VAR-12 | Variety | 1 | tool-library.md:120-121 | Major | Fix | Rule 8.6 requires the member to be told the fee before leaving, which cannot happen when a drop-box return is inspected later. | Medium |
+| VAR-13 | Variety | 1 | tool-library.md:69 | Minor | Fix | Rule 5.4 does not say when the 2-open-day reservation hold starts. | Medium |
+| VAR-14 | Variety | 1 | tool-library.md:148-149 | Minor | Discard:Integrity | Rule 10.7 pauses the loan clock during inspection without saying what that clock governs once the tool is back. | Low |
+| OBS-1 | Observability | 1 | tool-library.md:106-107, 121-122 | Major | Fix | No step records an extension's new due date on the loan slip or checkout record. | Medium |
+| OBS-2 | Observability | 1 | tool-library.md:137-138, 113-114 | Major | Fix | No step records an in-person return date or counts late returns, although Definition 2.6 and Rule 9.7 depend on them. | Medium |
+| W5H-1 | W5H1 | 1 | tool-library.md:103, 106, 109-110 | Major | Fix | No rule says who acts when the Treasurer, Safety Officer or Coordinator is not present for a step that requires them. | Medium |
+| W5H-2 | W5H1 | 1 | tool-library.md:39-40 | Major | Fix | Rule 3.7 lets 'the Library' refuse or end membership without saying who decides or clearly on what grounds. | Medium |
+| W5H-3 | W5H1 | 1 | tool-library.md:137-138 | Major | Fix | Rule 9.7 does not say whether a return inside grace counts as late or when the 30-day suspension starts. | Medium |
+| W5H-4 | W5H1 | 1 | tool-library.md:78-80 | Major | Fix | The procedure relies on a card hold for loans that can run for weeks and never addresses the hold expiring. | Low |
+
+```json diffract-index
+{
+  "format": 1,
+  "findings": [
+    {"id": "SUB-1", "lens": "Subtract", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 143, "to": 144}, {"file": "tool-library.md", "from": 108, "to": 109}], "severity": "Minor", "verdict": "Skip:Compass", "claim": "Rule 10.3 repeats the reserved-item extension ban already stated in Rule 7.6.", "confidence": "High"},
+    {"id": "SUB-2", "lens": "Subtract", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 135, "to": 137}], "severity": "Minor", "verdict": "Fix", "claim": "Rule 9.6 waives a late fee for a return by the original grace deadline, when no late fee can arise by then.", "confidence": "Medium"},
+    {"id": "NAM-1", "lens": "Name", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 21, "to": 21}], "severity": "Minor", "verdict": "Fix", "claim": "Definition 2.3 sends the reader to Section 4 for loan periods, which are in Section 5.", "confidence": "High"},
+    {"id": "NAM-2", "lens": "Name", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 51, "to": 52}, {"file": "tool-library.md", "from": 110, "to": 110}], "severity": "Major", "verdict": "Fix", "claim": "'Tag' means both the label on every item and the Safety Officer's unsafe mark, so Rule 4.3 can be read as barring others from accepting the return of any tagged tool.", "confidence": "Medium"},
+    {"id": "NAM-3", "lens": "Name", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 121, "to": 122}, {"file": "tool-library.md", "from": 103, "to": 103}], "severity": "Minor", "verdict": "Fix", "claim": "Rule 8.7 calls the member's paper a 'due slip' while Rule 7.4 calls it a 'loan slip'.", "confidence": "High"},
+    {"id": "TRU-1", "lens": "Truth", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 31, "to": 31}, {"file": "tool-library.md", "from": 88, "to": 88}], "severity": "Major", "verdict": "Fix", "claim": "The adult membership fee is $35 in Rule 3.1 and $30 in the fee schedule.", "confidence": "High"},
+    {"id": "TRU-2", "lens": "Truth", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 62, "to": 63}, {"file": "tool-library.md", "from": 90, "to": 90}], "severity": "Major", "verdict": "Fix", "claim": "The Class B and C late fee is $5 per item per day in Section 5 and $10 in the fee schedule.", "confidence": "High"},
+    {"id": "TRU-3", "lens": "Truth", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 125, "to": 125}, {"file": "tool-library.md", "from": 23, "to": 25}, {"file": "tool-library.md", "from": 89, "to": 89}], "severity": "Major", "verdict": "Fix", "claim": "Rule 9.1 starts late fees the day after the due date, while Definition 2.6 and the fee schedule start them after grace.", "confidence": "High"},
+    {"id": "TRU-4", "lens": "Truth", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 47, "to": 51}, {"file": "tool-library.md", "from": 106, "to": 107}], "severity": "Major", "verdict": "Fix", "claim": "Rule 4.2 lets the Duty Volunteer approve extensions, waive fees and admit non-members, against the Coordinator's powers and limits in Rules 4.1 and 7.6 and the member-only scope of the procedure.", "confidence": "High"},
+    {"id": "TRU-5", "lens": "Truth", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 144, "to": 145}, {"file": "tool-library.md", "from": 131, "to": 132}], "severity": "Major", "verdict": "Fix", "claim": "Rule 10.4 lets a suspended member borrow, against Definition 2.9 and Rules 9.4 and 9.7.", "confidence": "High"},
+    {"id": "TRU-6", "lens": "Truth", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 40, "to": 41}, {"file": "tool-library.md", "from": 131, "to": 132}], "severity": "Major", "verdict": "Fix", "claim": "Rule 3.8 says no accounts are kept overnight, while Rules 2.9 and 9.4 depend on unpaid balances carried between open days.", "confidence": "Medium"},
+    {"id": "TRU-7", "lens": "Truth", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 193, "to": 195}], "severity": "Major", "verdict": "Fix", "claim": "Section 12 says records are seen only by three volunteer roles, while Rule 12.1 lets members inspect their own.", "confidence": "Medium"},
+    {"id": "TRU-8", "lens": "Truth", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 77, "to": 77}], "severity": "Major", "verdict": "Fix", "claim": "The Rule 6.2 worked deposit totals $40, $60 and $180 as $290 instead of $280.", "confidence": "High"},
+    {"id": "TRU-9", "lens": "Truth", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 107, "to": 108}], "severity": "Major", "verdict": "Fix", "claim": "Rule 7.6 gives Class B 1 extra day and Class D 1 extra day, but half the standard period rounded down is 2 and 0.", "confidence": "High"},
+    {"id": "TRU-10", "lens": "Truth", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 157, "to": 163}], "severity": "Major", "verdict": "Fix", "claim": "Case one makes the Class B item due 4 March using a 3-day period, so it charges $35 and refunds $19 where the Section 5 rates give $20 and $34.", "confidence": "High"},
+    {"id": "TRU-11", "lens": "Truth", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 170, "to": 171}], "severity": "Major", "verdict": "Fix", "claim": "Case two says a return at 19:00 on the last grace day is 'after grace' and then charges no late fee.", "confidence": "High"},
+    {"id": "TRU-12", "lens": "Truth", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 180, "to": 180}], "severity": "Major", "verdict": "Fix", "claim": "Case four applies a 3-day period to a Class B grinder, whose standard period is 4 days.", "confidence": "High"},
+    {"id": "BOU-1", "lens": "Boundary", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 149, "to": 150}], "severity": "Minor", "verdict": "Skip:Compass", "claim": "The gift-acceptance rule is filed under Exceptions although it is not an exception to any rule.", "confidence": "High"},
+    {"id": "SHI-1", "lens": "Shield", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 98, "to": 98}, {"file": "tool-library.md", "from": 104, "to": 105}, {"file": "tool-library.md", "from": 109, "to": 110}], "severity": "Major", "verdict": "Fix", "claim": "In steps that must be done in order, the only handling of a failed pre-loan check comes after items are checked out, and no earlier step performs the check.", "confidence": "High"},
+    {"id": "SHI-2", "lens": "Shield", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 117, "to": 118}], "severity": "Major", "verdict": "Fix", "claim": "The return inspection tests Class B and C tools but not Class D machines.", "confidence": "High"},
+    {"id": "SHI-3", "lens": "Shield", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 12, "to": 13}], "severity": "Major", "verdict": "Fix", "claim": "Section 1 grants a power to recall tools under Sections 4 and 10, but neither section defines a recall or gives the Duty Volunteer a safety power to make one.", "confidence": "High"},
+    {"id": "SHI-4", "lens": "Shield", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 99, "to": 100}, {"file": "tool-library.md", "from": 27, "to": 28}], "severity": "Major", "verdict": "Fix", "claim": "The checkout check in Rule 7.1 never explicitly requires an unexpired membership, and 'good standing' does not include one.", "confidence": "Medium"},
+    {"id": "SHI-5", "lens": "Shield", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 113, "to": 113}], "severity": "Major", "verdict": "Fix", "claim": "Rule 8.1 allows any item, including fuelled Class D machines, to be left in the drop box.", "confidence": "Low"},
+    {"id": "PRO-1", "lens": "Provenance", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 117, "to": 118}, {"file": "tool-library.md", "from": 82, "to": 82}], "severity": "Major", "verdict": "Fix", "claim": "Inspection relies on 'the checklist' and on accessory catalogue prices, and the procedure says where neither is found.", "confidence": "Medium"},
+    {"id": "VAR-1", "lens": "Variety", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 128, "to": 130}], "severity": "Major", "verdict": "Fix", "claim": "No rule covers a tool that comes back after it has been declared lost and charged.", "confidence": "High"},
+    {"id": "VAR-2", "lens": "Variety", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 133, "to": 133}, {"file": "tool-library.md", "from": 76, "to": 76}], "severity": "Major", "verdict": "Fix", "claim": "Damage is charged from the deposit, and no rule says how a repair costing more than the deposit is collected or when that loan closes.", "confidence": "Medium"},
+    {"id": "VAR-3", "lens": "Variety", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 75, "to": 75}, {"file": "tool-library.md", "from": 84, "to": 84}], "severity": "Major", "verdict": "Fix", "claim": "'Loan' is undefined, so deposit, late-fee cap, single extension and partial return can be applied per visit or per item.", "confidence": "Medium"},
+    {"id": "VAR-4", "lens": "Variety", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 32, "to": 33}], "severity": "Major", "verdict": "Fix", "claim": "A household's adults borrow 'under the same limits' without saying whether the limits are shared or apply to each adult.", "confidence": "Medium"},
+    {"id": "VAR-5", "lens": "Variety", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 37, "to": 37}], "severity": "Major", "verdict": "Fix", "claim": "Rule 3.4 requires good standing at return and gives no action for a member who returns a tool without it.", "confidence": "High"},
+    {"id": "VAR-6", "lens": "Variety", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 78, "to": 78}], "severity": "Major", "verdict": "Fix", "claim": "A deposit is taken only by card hold, with no outcome for a member who has no card.", "confidence": "Medium"},
+    {"id": "VAR-7", "lens": "Variety", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 70, "to": 71}], "severity": "Major", "verdict": "Fix", "claim": "Rule 5.5 moves an item to a 'higher class' without ranking the classes or saying whether period and fees move too.", "confidence": "Medium"},
+    {"id": "VAR-8", "lens": "Variety", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 66, "to": 67}], "severity": "Major", "verdict": "Fix", "claim": "Rule 5.2 does not say what counts as having held a Class A loan 'in good standing', such as whether an open or late loan qualifies.", "confidence": "Medium"},
+    {"id": "VAR-9", "lens": "Variety", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 141, "to": 142}], "severity": "Major", "verdict": "Fix", "claim": "Rule 10.1 does not say whether every due time moves or only affected ones, or whether grace collapses onto the new due day.", "confidence": "Medium"},
+    {"id": "VAR-10", "lens": "Variety", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 135, "to": 136}], "severity": "Major", "verdict": "Fix", "claim": "Rule 9.6 says 'within 1 day' without saying whether the day runs from the failure or from the start of the loan.", "confidence": "Medium"},
+    {"id": "VAR-11", "lens": "Variety", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 113, "to": 114}], "severity": "Major", "verdict": "Fix", "claim": "A tool dropped in the box before opening on an open day can be logged that day or at the following open day, which can change the late fee.", "confidence": "Medium"},
+    {"id": "VAR-12", "lens": "Variety", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 120, "to": 121}], "severity": "Major", "verdict": "Fix", "claim": "Rule 8.6 requires the member to be told the fee before leaving, which cannot happen when a drop-box return is inspected later.", "confidence": "Medium"},
+    {"id": "VAR-13", "lens": "Variety", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 69, "to": 69}], "severity": "Minor", "verdict": "Fix", "claim": "Rule 5.4 does not say when the 2-open-day reservation hold starts.", "confidence": "Medium"},
+    {"id": "VAR-14", "lens": "Variety", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 148, "to": 149}], "severity": "Minor", "verdict": "Discard:Integrity", "claim": "Rule 10.7 pauses the loan clock during inspection without saying what that clock governs once the tool is back.", "confidence": "Low"},
+    {"id": "OBS-1", "lens": "Observability", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 106, "to": 107}, {"file": "tool-library.md", "from": 121, "to": 122}], "severity": "Major", "verdict": "Fix", "claim": "No step records an extension's new due date on the loan slip or checkout record.", "confidence": "Medium"},
+    {"id": "OBS-2", "lens": "Observability", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 137, "to": 138}, {"file": "tool-library.md", "from": 113, "to": 114}], "severity": "Major", "verdict": "Fix", "claim": "No step records an in-person return date or counts late returns, although Definition 2.6 and Rule 9.7 depend on them.", "confidence": "Medium"},
+    {"id": "W5H-1", "lens": "W5H1", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 103, "to": 103}, {"file": "tool-library.md", "from": 106, "to": 106}, {"file": "tool-library.md", "from": 109, "to": 110}], "severity": "Major", "verdict": "Fix", "claim": "No rule says who acts when the Treasurer, Safety Officer or Coordinator is not present for a step that requires them.", "confidence": "Medium"},
+    {"id": "W5H-2", "lens": "W5H1", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 39, "to": 40}], "severity": "Major", "verdict": "Fix", "claim": "Rule 3.7 lets 'the Library' refuse or end membership without saying who decides or clearly on what grounds.", "confidence": "Medium"},
+    {"id": "W5H-3", "lens": "W5H1", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 137, "to": 138}], "severity": "Major", "verdict": "Fix", "claim": "Rule 9.7 does not say whether a return inside grace counts as late or when the 30-day suspension starts.", "confidence": "Medium"},
+    {"id": "W5H-4", "lens": "W5H1", "cycle": 1, "lines": [{"file": "tool-library.md", "from": 78, "to": 80}], "severity": "Major", "verdict": "Fix", "claim": "The procedure relies on a card hold for loans that can run for weeks and never addresses the hold expiring.", "confidence": "Low"}
+  ]
+}
+```

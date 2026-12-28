@@ -14,6 +14,12 @@ never cut as a release; v0.2.0 is the first tagged version.
 A pushed `vX.Y.Z` tag publishes the GitHub Release from that version's entry
 here, by `scripts/release_notes.py` in `.github/workflows/release.yml`.
 
+## [Unreleased]
+
+The first calibration run on 0.6.0 is published as
+[RQ6](docs/research/rq6-calibration-run-0.6.0.md), with its raw reviews in
+`calibration/runs/`. It changes nothing in `PROMPT.md` or the scripts.
+
 ## [0.6.0] — 2026-12-28
 
 **A review made under 0.6.0 needs a block of JSON below its Findings Index.** The

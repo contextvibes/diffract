@@ -1,0 +1,3692 @@
+[
+ {
+  "run": "opus-2",
+  "fid": "PRO-3",
+  "lines": "20-21, 81-82, 94",
+  "claim": "Missing accessories are charged at a catalogue price that has no stated source.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C001"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "TRU-1",
+  "lines": "31, 88",
+  "claim": "The adult membership fee is $35 in Rule 3.1 and $30 in the Fee schedule.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C002"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "SHI-4",
+  "lines": "117-119",
+  "claim": "Return testing covers Class B and C tools but not Class D machines such as mitre saws and generators.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C003"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "VAR-1",
+  "lines": "32-33, 65-66",
+  "claim": "Household membership does not say whether limits, member numbers and suspensions apply to each adult or to the household.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C004"
+ },
+ {
+  "run": "opus-3",
+  "fid": "NAM-3",
+  "lines": "40-41",
+  "claim": "The statement that no accounts are kept overnight has no single clear meaning.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Low",
+  "c": "C005"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "TRU-4",
+  "lines": "45-47, 50",
+  "claim": "The Duty Volunteer may waive fees without the limits placed on the Coordinator.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C006"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "VAR-13",
+  "lines": "69-70",
+  "claim": "The 2-open-day reservation hold has no stated starting point.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C007"
+ },
+ {
+  "run": "opus-1",
+  "fid": "NAM-2",
+  "lines": "27-28, 130-132",
+  "claim": "Rule 9.4 suspends a member with an unpaid tool, a term defined nowhere, so a member owing $20 or less is in good standing under Definition 2.9 and possibly suspended under Rule 9.4.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C008"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "W5H-1",
+  "lines": "103, 109-110",
+  "claim": "The Treasurer places the card hold and the Safety Officer tags failed items, but nothing says what happens at a session where either is absent.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C009"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "TRU-3",
+  "lines": "125, 23-24, 89-91",
+  "claim": "Rule 9.1 starts late fees the day after the due date, while Definition 2.6 and the fee schedule start them after the grace deadline.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C010"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "VAR-6",
+  "lines": "128-132",
+  "claim": "Nothing says what happens to the replacement charge, late fees or suspension when a tool declared lost comes back.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C011"
+ },
+ {
+  "run": "opus-2",
+  "fid": "W5H-3",
+  "lines": "135-137",
+  "claim": "Rule 9.6 does not say from when its 1 day runs or what happens to later reports.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C012"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "TRU-3",
+  "lines": "125, 23-25, 89",
+  "claim": "Rule 9.1 starts late fees the day after the due date, while Definition 2.6 and the fee schedule start them after grace.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C013"
+ },
+ {
+  "run": "opus-2",
+  "fid": "NAM-2",
+  "lines": "103-104, 121-122, 192-193",
+  "claim": "The text does not say whether the loan slip and the due slip are one paper or two.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C014"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "VAR-3",
+  "lines": "120-121",
+  "claim": "Rule 8.6 requires the fee to be told before the member leaves, which cannot be done for a drop-box return or a repair not yet priced.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C015"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "NAM-4",
+  "lines": "103-104, 121-122",
+  "claim": "Rule 8.7 relies on a due slip that no borrowing step creates, so a volunteer cannot tell whether it is the signed loan slip or a second paper.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Low",
+  "c": "C016"
+ },
+ {
+  "run": "opus-1",
+  "fid": "TRU-11",
+  "lines": "160",
+  "claim": "Case one compares the $16 total for two items with the $20 per-item cap, although each item accrued only $8.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C017"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "VAR-8",
+  "lines": "135-137",
+  "claim": "Rule 9.6 does not say what 'within 1 day' is counted from or whether the failed tool attracts a repair charge.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C018"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "VAR-9",
+  "lines": "141-142",
+  "claim": "Rule 10.1 does not say whether every due time moves or only affected ones, or whether grace collapses onto the new due day.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C019"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "TRU-1",
+  "lines": "31, 88",
+  "claim": "The adult membership fee is given as both $35 and $30.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C020"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "W5H-3",
+  "lines": "199",
+  "claim": "Disputes other than fees have no deadline or independent decision-maker.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C021"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "TRU-8",
+  "lines": "76-78",
+  "claim": "The worked deposit adds $40, $60 and $180 to $290 instead of $280, then calls 25 percent of it $70.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C022"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "VAR-14",
+  "lines": "37",
+  "claim": "Rule 3.4 requires good standing at every return but gives no outcome for a member who lacks it, so one volunteer may refuse the return.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C023"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "VAR-7",
+  "lines": "39-40",
+  "claim": "Membership can be refused or ended with no grounds or decision-maker.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C024"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "OBS-2",
+  "lines": "137-138",
+  "claim": "Rule 9.7 counts late returns that no step records and does not say whether late means after the due time or after grace.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C025"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "VAR-14",
+  "lines": "33-34",
+  "claim": "The address check cannot be applied to photo ID that shows no address.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C026"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "TRU-8",
+  "lines": "157-158, 161-162",
+  "claim": "Case one treats Class B as a 3-day loan, so its due date, late days, total fee and $19 refund are wrong; the correct refund is $34.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C027"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "TRU-11",
+  "lines": "170-171",
+  "claim": "Case two says a return at 19:00 on the last grace day is 'after grace' and then charges no late fee.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C028"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "TRU-2",
+  "lines": "62-63, 90",
+  "claim": "The Class B and C late fee is $5 per day in the Section 5 table and $10 in the Fee schedule.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C029"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "NAM-3",
+  "lines": "66-67, 27-28",
+  "claim": "Class D eligibility depends on 'a Class A loan in good standing', a phrase Definition 2.9 does not cover because it describes a member and not a loan.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C030"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "NAM-2",
+  "lines": "19-20, 51-52, 109-110",
+  "claim": "The word tag has several meanings, so the rule on returning a tagged tool can be misapplied.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C031"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "VAR-12",
+  "lines": "120-121",
+  "claim": "Rule 8.6 requires the member to be told the fee before leaving, which cannot happen when a drop-box return is inspected later.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C032"
+ },
+ {
+  "run": "opus-1",
+  "fid": "W5H-5",
+  "lines": "46-47, 199",
+  "claim": "Disputes go to the Coordinator, who also makes the waiver and suspension decisions being disputed.",
+  "verdict": "Skip:Compass",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C033"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "VAR-12",
+  "lines": "66-67",
+  "claim": "The Class D condition does not say whether the earlier Class A loan must have been returned, or returned on time.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C034"
+ },
+ {
+  "run": "opus-3",
+  "fid": "BOU-1",
+  "lines": "44-51, 106-107",
+  "claim": "Rule 4.2 gives the Duty Volunteer extension, waiver and admission powers that conflict with Rules 4.1 and 7.6 and Section 3.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C035"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "SHI-1",
+  "lines": "50-51, 44-48",
+  "claim": "Rule 4.2 lets a Duty Volunteer approve extensions, waive fees and admit non-members without limit, overriding the limits set elsewhere.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C036"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "TRU-7",
+  "lines": "170-171",
+  "claim": "Case 11.2 says a 19:00 return on the grace day is 'after grace' and free, although grace runs to 20:00.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C037"
+ },
+ {
+  "run": "opus-2",
+  "fid": "VAR-4",
+  "lines": "137-138",
+  "claim": "The late returns that trigger a suspension are not defined.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C038"
+ },
+ {
+  "run": "opus-3",
+  "fid": "TRU-8",
+  "lines": "21",
+  "claim": "Definition 2.3 points to Section 4 for loan periods that are in Section 5.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C039"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "VAR-15",
+  "lines": "34",
+  "claim": "The second item naming the same address has no reference address when the photo ID shows none.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C040"
+ },
+ {
+  "run": "opus-1",
+  "fid": "NAM-3",
+  "lines": "137-138",
+  "claim": "Rule 9.7 counts late returns without saying whether a return after the due date but within grace counts, or whether items or loans are counted.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C041"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "SHI-3",
+  "lines": "98, 109-110",
+  "claim": "The pre-loan check is undefined and is ordered after checkout.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C042"
+ },
+ {
+  "run": "opus-1",
+  "fid": "W5H-3",
+  "lines": "39-40",
+  "claim": "Rule 3.7 lets the Library refuse or end membership without naming who decides or on what grounds.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C043"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "NAM-6",
+  "lines": "148-149",
+  "claim": "Rule 10.7 pauses an undefined loan clock, so volunteers cannot tell whether late days, the lost deadline or the refund period stops.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C044"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "TRU-10",
+  "lines": "157-163",
+  "claim": "Case one makes the Class B item due 4 March using a 3-day period, so it charges $35 and refunds $19 where the Section 5 rates give $20 and $34.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C045"
+ },
+ {
+  "run": "opus-3",
+  "fid": "VAR-6",
+  "lines": "137-138",
+  "claim": "Rule 9.7 does not say whether a late return means after the due time or after grace.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C046"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "TRU-10",
+  "lines": "169-171",
+  "claim": "Case two calls a return inside grace a return after grace.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C047"
+ },
+ {
+  "run": "opus-3",
+  "fid": "VAR-4",
+  "lines": "37",
+  "claim": "Rule 3.4 requires good standing at a return without saying what happens when it is missing.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C048"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "W5H-4",
+  "lines": "12-13",
+  "claim": "Section 1 allows any tool to be recalled under Sections 4 and 10, but neither section gives a recall procedure or says what fees apply.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C049"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "TRU-3",
+  "lines": "23-25, 125",
+  "claim": "Late fees start after grace in 2.6 but after the due date in 9.1.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C050"
+ },
+ {
+  "run": "opus-1",
+  "fid": "PRO-1",
+  "lines": "20-21",
+  "claim": "No rule says who sets or updates the catalogue value on the tag, although deposits, repair caps and lost-tool charges all depend on it.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C051"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "W5H-5",
+  "lines": "105-106, 165-166",
+  "claim": "No rule says how or to whom an extension is requested when the Library is closed, although case two has a Monday request.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C052"
+ },
+ {
+  "run": "opus-3",
+  "fid": "NAM-1",
+  "lines": "103-104, 121-122, 192",
+  "claim": "The loan slip and the due slip are not identified as one document or two.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C053"
+ },
+ {
+  "run": "opus-2",
+  "fid": "SUB-1",
+  "lines": "143-144",
+  "claim": "Rule 10.3 repeats the reserved-item bar of Rule 7.6 and adds nothing.",
+  "verdict": "Skip:Compass",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C054"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "SHI-3",
+  "lines": "99-100, 27-28, 31",
+  "claim": "Neither good standing nor Rule 7.1 requires an unexpired membership, so a lapsed member passes the checkout check.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C055"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "NAM-1",
+  "lines": "51-52, 19, 109-110",
+  "claim": "The word tag means both the item's label and the Safety Officer's unsafe mark, so 'no other role may return a tagged tool' can be read to cover every tool.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C056"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "VAR-4",
+  "lines": "128-130",
+  "claim": "No rule covers a tool returned after it was declared and charged as lost, or one reported lost or stolen before day 14.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C057"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "TRU-2",
+  "lines": "62-63, 90",
+  "claim": "The Class B and C late fee is $5 per day in the Section 5 table and $10 in the fee schedule.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C058"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "SHI-5",
+  "lines": "113",
+  "claim": "Rule 8.1 allows any item, including fuelled Class D machines, to be left in the drop box.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Low",
+  "c": "C059"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "TRU-10",
+  "lines": "169-171",
+  "claim": "Case two calls a 19:00 return on the grace day after grace, although grace runs to 20:00.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C060"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "NAM-3",
+  "lines": "145-146",
+  "claim": "Rule 10.5 calls for a one-off same-day payment plan without saying whether the money or only the agreement is due that day, or what one-off counts.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C061"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "NAM-2",
+  "lines": "51-52, 110",
+  "claim": "'Tag' means both the label on every item and the Safety Officer's unsafe mark, so Rule 4.3 can be read as barring others from accepting the return of any tagged tool.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C062"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "W5H-7",
+  "lines": "133-135",
+  "claim": "Rule 9.5 allows private repair without saying how the tool leaves, what happens to the deposit or what follows a failed repair.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C063"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "VAR-9",
+  "lines": "69-70",
+  "claim": "The reservation hold period has no starting point.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C064"
+ },
+ {
+  "run": "opus-1",
+  "fid": "W5H-4",
+  "lines": "105-106, 165-166",
+  "claim": "Rule 7.6 does not say how an extension is requested outside open hours or what applies if the Coordinator answers after the due time, although Case two has a request on a closed Monday.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C065"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "VAR-17",
+  "lines": "40-41",
+  "claim": "The statement that no accounts are kept overnight is unclear beside carried balances.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Low",
+  "c": "C066"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "TRU-6",
+  "lines": "76-78",
+  "claim": "The worked deposit in Rule 6.2 adds $40, $60 and $180 to $290 instead of $280.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C067"
+ },
+ {
+  "run": "opus-2",
+  "fid": "VAR-3",
+  "lines": "106-107, 114-116",
+  "claim": "Rule 7.6 does not say whether extra days count from the original or the moved due date.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C068"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "VAR-3",
+  "lines": "78-80, 120-121",
+  "claim": "No rule says when the rest of the deposit is released after a failed inspection, or how a fee above the deposit is collected on a returned tool.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C069"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "NAM-3",
+  "lines": "121-122, 103",
+  "claim": "Rule 8.7 calls the member's paper a 'due slip' while Rule 7.4 calls it a 'loan slip'.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C070"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "SIM-1",
+  "lines": "59-64",
+  "claim": "The Grace column holds the same value in all four rows and repeats Definition 2.5 and Rule 8.3.",
+  "verdict": "Skip:Compass",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C071"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "VAR-4",
+  "lines": "120-121, 133-135",
+  "claim": "Settlement after a failed inspection is left open.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C072"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "NAM-3",
+  "lines": "119-120, 53, 78-79",
+  "claim": "Rules 4.4 and 8.5 say the deposit is refunded although Rule 6.3 takes it as a card hold that is released, so a volunteer could pay out money never collected.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C073"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "VAR-13",
+  "lines": "141-142",
+  "claim": "Rule 10.1 moves due times and grace to the next open day, which can put both on the same day and remove the grace.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C074"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "W5H-3",
+  "lines": "69-70",
+  "claim": "Rule 5.4 does not say when the 2 open days of a reservation hold begin.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C075"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "SHI-1",
+  "lines": "98, 104-105, 109-110",
+  "claim": "In steps that must be done in order, the only handling of a failed pre-loan check comes after items are checked out, and no earlier step performs the check.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C076"
+ },
+ {
+  "run": "opus-1",
+  "fid": "VAR-9",
+  "lines": "59, 65",
+  "claim": "The Max items column does not say whether it limits one loan or everything a member holds at once.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C077"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "TRU-9",
+  "lines": "107-108",
+  "claim": "Rule 7.6 gives Class B 1 extra day and Class D 1 extra day, but half the standard period rounded down is 2 and 0.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C078"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "TRU-11",
+  "lines": "27-28, 40-41, 130-132",
+  "claim": "Rule 3.8 says no accounts are kept overnight, while Definition 2.9 and Rules 9.4 and 10.5 assume balances are carried.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C079"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "VAR-11",
+  "lines": "137-138",
+  "claim": "A late return and the start of the resulting suspension are undefined.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C080"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "TRU-8",
+  "lines": "107-108, 62, 64",
+  "claim": "The half-period formula in Rule 7.6 gives Class B 2 extra days and Class D none, but the rule states 1 for each.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C081"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "SHI-4",
+  "lines": "117-118",
+  "claim": "Return inspection does not test Class D machines.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C082"
+ },
+ {
+  "run": "opus-1",
+  "fid": "NAM-1",
+  "lines": "19, 51-52, 109-110",
+  "claim": "The word tag means the catalogue label, the safety-test mark and the unsafe mark, so Rule 4.3 does not tell a volunteer whether a tagged tool may be lent.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C083"
+ },
+ {
+  "run": "opus-1",
+  "fid": "TRU-1",
+  "lines": "31, 88",
+  "claim": "Adult membership costs $35 in Rule 3.1 and $30 in the fee schedule.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C084"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "VAR-6",
+  "lines": "75, 84, 106, 128",
+  "claim": "Loan is never defined, so volunteers can differ on whether extensions, partial returns, deposit release and lost status apply to one item or the whole slip.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C085"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "W5H-1",
+  "lines": "39-40",
+  "claim": "Rule 3.7 lets 'the Library' refuse or end membership without naming who decides or on what grounds.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C086"
+ },
+ {
+  "run": "opus-1",
+  "fid": "TRU-2",
+  "lines": "62-63, 90",
+  "claim": "The Class B and C late fee is $5 per day in the Section 5 table and $10 per day in the fee schedule.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C087"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "VAR-9",
+  "lines": "34",
+  "claim": "Rule 3.2 gives no outcome for an applicant whose photo ID shows no address.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C088"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "SUB-3",
+  "lines": "148-149, 23-25",
+  "claim": "Rule 10.7 pauses a loan clock during inspection, when the item is already back and Definition 2.6 counts late days only through the return date.",
+  "verdict": "Skip:Compass",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C089"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "VAR-10",
+  "lines": "141-142",
+  "claim": "The closure rule does not say which loans move or whether grace still follows a moved due time.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C090"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "TRU-4",
+  "lines": "144-145, 27-28, 130-132",
+  "claim": "Rule 10.4 lets a suspended member borrow, against Definition 2.9 and Rules 3.4 and 9.4.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C091"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "VAR-1",
+  "lines": "113-114",
+  "claim": "A tool put in the drop box on its grace day can be logged on a later open day and charged as late, and no rule credits the time of the drop.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C092"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "TRU-9",
+  "lines": "157-163",
+  "claim": "Case one sets the Class B due date 3 days after the loan instead of 4, which overstates the late fee by $15 and understates the refund by $15.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C093"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "TRU-9",
+  "lines": "130-132, 27-28",
+  "claim": "Definition 2.9 lets a member owing $20 or less borrow, but Rule 9.4 bars a member with an 'unpaid tool' until the balance is paid.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C094"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "VAR-12",
+  "lines": "70-71",
+  "claim": "Rule 5.5 reclassifies an item 'for limits' without saying whether its loan period and late fee change too.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C095"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "TRU-12",
+  "lines": "193-195",
+  "claim": "Records are limited to three roles although members may inspect their own.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C096"
+ },
+ {
+  "run": "opus-1",
+  "fid": "SHI-1",
+  "lines": "37",
+  "claim": "Rule 3.4 requires good standing at every return, so a volunteer could refuse a tool brought back by a suspended member.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C097"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "VAR-1",
+  "lines": "128-130",
+  "claim": "No rule covers a tool that comes back after it has been declared lost and charged.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C098"
+ },
+ {
+  "run": "opus-1",
+  "fid": "VAR-7",
+  "lines": "53-54, 79-80",
+  "claim": "The 5-open-day refund deadline runs only from a passed inspection, so the rest of a deposit has no release deadline when a tool fails.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C099"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "TRU-1",
+  "lines": "31, 88",
+  "claim": "The adult membership fee is $35 in Rule 3.1 and $30 in the fee schedule.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C100"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "PRO-3",
+  "lines": "195-197",
+  "claim": "Changes to the procedure need no new version or replacement of old copies.",
+  "verdict": "Skip:Compass",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C101"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "SHI-2",
+  "lines": "27-28, 99-100",
+  "claim": "The borrowing steps do not check that membership is unexpired.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C102"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "OBS-1",
+  "lines": "105-107, 137-138, 192",
+  "claim": "No rule records an extension's new due time or counts late returns, so later volunteers cannot apply fees or Rule 9.7 reliably.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C103"
+ },
+ {
+  "run": "opus-1",
+  "fid": "SUB-1",
+  "lines": "85-95",
+  "claim": "The fee schedule in Section 6 restates amounts already set in Rule 3.1, the Section 5 table and Rules 6.4 to 6.8, and two of its copies disagree with them.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C104"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "VAR-14",
+  "lines": "145-146",
+  "claim": "A 'one-off same-day payment plan' does not say what may be deferred or how often it may be used.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C105"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "TRU-5",
+  "lines": "130-132, 144-145",
+  "claim": "Rule 10.4 lets a suspended member borrow, while Definition 2.9 and Rules 3.4 and 9.4 forbid it.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C106"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "TRU-1",
+  "lines": "31, 88",
+  "claim": "Adult membership is $35 in Rule 3.1 and $30 in the fee schedule.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C107"
+ },
+ {
+  "run": "opus-2",
+  "fid": "NAM-3",
+  "lines": "145-146",
+  "claim": "A same-day payment plan can mean agreed that day or fully paid that day.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C108"
+ },
+ {
+  "run": "opus-3",
+  "fid": "VAR-5",
+  "lines": "69-70",
+  "claim": "The 2-day reservation hold has no starting point and no notice to the member.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C109"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "W5H-6",
+  "lines": "165-166, 98",
+  "claim": "Section 7 steps happen at open hours, yet Case 11.2 accepts an extension request on a closed Monday and no rule says how to make one.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C110"
+ },
+ {
+  "run": "opus-2",
+  "fid": "TRU-4",
+  "lines": "106-109",
+  "claim": "Rule 7.6 gives Class D 1 extra day although half of its 1-day period rounded down is 0.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C111"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "NAM-1",
+  "lines": "21",
+  "claim": "Definition 2.3 sends the reader to Section 4 for loan periods, which are in Section 5.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C112"
+ },
+ {
+  "run": "opus-3",
+  "fid": "SUB-1",
+  "lines": "85-95",
+  "claim": "The fee schedule restates amounts already set elsewhere and adds no fee of its own.",
+  "verdict": "Skip:Compass",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C113"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "W5H-2",
+  "lines": "105-106, 165-166",
+  "claim": "No rule says how an extension is requested or granted when the Library is closed or the Coordinator is away, although case two has a request on a Monday.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C114"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "TRU-5",
+  "lines": "44-48, 50-51, 106",
+  "claim": "Rule 4.2 lets a Duty Volunteer approve extensions and waive fees without limit, although Rules 4.1 and 7.6 give extensions and a capped waiver to the Coordinator.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C115"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "TRU-3",
+  "lines": "23-25, 89-91, 125",
+  "claim": "Rule 9.1 starts late fees the day after the due date, while Definition 2.6 and the fee schedule start them after grace.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C116"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "VAR-4",
+  "lines": "133, 79-80",
+  "claim": "When damage or late fees exceed the deposit on a tool that is not lost, no rule says how or when the balance is due.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C117"
+ },
+ {
+  "run": "opus-2",
+  "fid": "VAR-10",
+  "lines": "37",
+  "claim": "Rule 3.4 requires good standing at a return, which a suspended member cannot meet.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C118"
+ },
+ {
+  "run": "opus-2",
+  "fid": "VAR-2",
+  "lines": "80-81, 92-93",
+  "claim": "The cleaning and battery fees do not say whether they apply per item or per loan.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C119"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "W5H-2",
+  "lines": "39-40",
+  "claim": "Rule 3.7 lets 'the Library' refuse or end membership without saying who decides or clearly on what grounds.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C120"
+ },
+ {
+  "run": "opus-3",
+  "fid": "VAR-7",
+  "lines": "27-28, 130-132",
+  "claim": "A member owing $20 or less is in good standing under Definition 2.9 but can be suspended under Rule 9.4.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C121"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "W5H-4",
+  "lines": "78-80",
+  "claim": "The procedure relies on a card hold for loans that can run for weeks and never addresses the hold expiring.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Low",
+  "c": "C122"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "SHI-4",
+  "lines": "99-100, 27-28",
+  "claim": "The checkout check in Rule 7.1 never explicitly requires an unexpired membership, and 'good standing' does not include one.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C123"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "BOU-2",
+  "lines": "51-52, 109-110",
+  "claim": "No step covers an unsafe item when the Safety Officer is absent.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C124"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "TRU-5",
+  "lines": "107-108, 62, 64",
+  "claim": "Rule 7.6 gives one extra day each to Class B and D, but its own half-rounded-down formula gives B two days and D none.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C125"
+ },
+ {
+  "run": "opus-2",
+  "fid": "TRU-9",
+  "lines": "169-171",
+  "claim": "Case 11.2 calls a return one hour before the grace deadline after grace.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C126"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "TRU-3",
+  "lines": "125, 23-25",
+  "claim": "Rule 9.1 starts late fees the day after the due date, but Definition 2.6 starts them only after the grace deadline.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C127"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "OBS-1",
+  "lines": "106-107, 121-122",
+  "claim": "No step records an extension's new due date on the loan slip or checkout record.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C128"
+ },
+ {
+  "run": "opus-1",
+  "fid": "VAR-8",
+  "lines": "12-13",
+  "claim": "Section 1 gives a power to recall tools under Sections 4 and 10, but neither section contains a recall rule.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C129"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "NAM-2",
+  "lines": "121-122, 103-104, 192-193",
+  "claim": "Rule 8.7 has a due slip stay with the member, while Rule 7.4 signs a loan slip and Section 12 keeps loan slips in the drawer, without saying whether these are two copies.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C130"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "TRU-10",
+  "lines": "21",
+  "claim": "Definition 2.3 sends the reader to Section 4 for loan periods, which are in Section 5.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C131"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "BOU-2",
+  "lines": "32-33",
+  "claim": "Rule 3.1 does not say whether item limits apply to each household adult or to the household together.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C132"
+ },
+ {
+  "run": "opus-3",
+  "fid": "TRU-5",
+  "lines": "76-78",
+  "claim": "The worked deposit adds $40, $60 and $180 to $290 instead of $280.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C133"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "PRO-1",
+  "lines": "117-118",
+  "claim": "The inspection checklist is neither included nor identified.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C134"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "VAR-7",
+  "lines": "137-138",
+  "claim": "Rule 9.7 does not say whether a return during grace is late, whether items or loans are counted, or when the 30 days start.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C135"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "W5H-1",
+  "lines": "102-103, 109-110",
+  "claim": "No one is named to act when the Treasurer or Safety Officer is absent for a card hold or a tool tagging.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C136"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "VAR-5",
+  "lines": "27-28",
+  "claim": "Definition 2.9 does not say whether several unpaid fees of $20 or less that total more than $20 break good standing.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C137"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "SHI-2",
+  "lines": "99-100, 27-28",
+  "claim": "Neither Definition 2.9 nor Rule 7.1 requires the membership to be current, so a lapsed member passes every listed check.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C138"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "SHI-3",
+  "lines": "117-118",
+  "claim": "Rule 8.4 requires testing returned Class B and C tools but no test for Class D machines.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C139"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "W5H-2",
+  "lines": "69-70",
+  "claim": "Rule 5.4 holds a reserved item for 2 open days without saying when the count starts.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C140"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "VAR-8",
+  "lines": "66-67",
+  "claim": "Rule 5.2 does not say what counts as having held a Class A loan 'in good standing', such as whether an open or late loan qualifies.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C141"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "SUB-2",
+  "lines": "135-137",
+  "claim": "The late-fee concession in 9.6 adds nothing to the normal grace rule.",
+  "verdict": "Skip:Compass",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C142"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "OBS-2",
+  "lines": "193-194, 192",
+  "claim": "Section 12 bars the Safety Officer from reading any records, including inspection sheets.",
+  "verdict": "Skip:Compass",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C143"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "VAR-10",
+  "lines": "135-137",
+  "claim": "The one-day failure report window has no starting event and ignores closed days.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C144"
+ },
+ {
+  "run": "opus-2",
+  "fid": "VAR-5",
+  "lines": "26-27, 128-130",
+  "claim": "No rule covers a lost tool that is returned later or a loss reported before day 14.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C145"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "W5H-3",
+  "lines": "137-138",
+  "claim": "Rule 9.7 does not say whether a return inside grace counts as late or when the 30-day suspension starts.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C146"
+ },
+ {
+  "run": "opus-1",
+  "fid": "TRU-6",
+  "lines": "76-78",
+  "claim": "The worked deposit in Rule 6.2 adds $40, $60 and $180 to $290 instead of $280, and 25 percent of $290 is not the $70 it states.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C147"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "VAR-13",
+  "lines": "69",
+  "claim": "Rule 5.4 does not say when the 2-open-day reservation hold starts.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C148"
+ },
+ {
+  "run": "opus-2",
+  "fid": "PRO-4",
+  "lines": "21",
+  "claim": "Definition 2.3 refers to Section 4 for the loan period, which is in Section 5.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C149"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "W5H-1",
+  "lines": "103, 106, 109-110",
+  "claim": "No rule says who acts when the Treasurer, Safety Officer or Coordinator is not present for a step that requires them.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C150"
+ },
+ {
+  "run": "opus-2",
+  "fid": "PRO-2",
+  "lines": "12-13",
+  "claim": "Section 1 cites Sections 4 and 10 for a recall power that neither section contains.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C151"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "TRU-2",
+  "lines": "62-63, 90",
+  "claim": "The Class B and C daily late fee is given as both $5 and $10.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C152"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "TRU-7",
+  "lines": "106-108",
+  "claim": "Rule 7.6 gives Class B 1 extra day and Class D 1 extra day, but its own half-rounded-down formula gives 2 and 0.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C153"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "VAR-8",
+  "lines": "141-142",
+  "claim": "Rule 10.1 moves all due times and grace to the next open day without saying whether grace still follows the new due date.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C154"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "VAR-1",
+  "lines": "37",
+  "claim": "No rule covers a return by a member who is not in good standing.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C155"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "BOU-3",
+  "lines": "70-71",
+  "claim": "Reclassifying an item does not say which class-based rules change with it.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C156"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "TRU-6",
+  "lines": "27-28, 131-132, 144-145",
+  "claim": "Rule 10.4 lets suspended members borrow although other rules forbid it.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C157"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "TRU-4",
+  "lines": "50-51, 44-46, 106-107",
+  "claim": "Rule 4.2 lets a Duty Volunteer approve extensions and waive fees with no limit, while Rules 4.1 and 7.6 give extensions and a capped waiver to the Coordinator.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C158"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "VAR-14",
+  "lines": "148-149",
+  "claim": "Rule 10.7 pauses the loan clock during inspection without saying what that clock governs once the tool is back.",
+  "verdict": "Discard:Integrity",
+  "severity": "Minor",
+  "confidence": "Low",
+  "c": "C159"
+ },
+ {
+  "run": "opus-1",
+  "fid": "BOU-1",
+  "lines": "19, 70-71",
+  "claim": "Rule 5.5 lets the Safety Officer raise the class of an item for limits without saying whether its period, late fee and printed tag change too.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C160"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "VAR-9",
+  "lines": "137-138",
+  "claim": "Rule 9.7 does not say whether a late return means after the due time or after grace, or when the 30 days begin.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C161"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "TRU-3",
+  "lines": "23-25, 89-91, 125",
+  "claim": "Rule 9.1 starts late fees the day after the due date, while Definition 2.6 and the Fee schedule start them after grace.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C162"
+ },
+ {
+  "run": "opus-1",
+  "fid": "W5H-1",
+  "lines": "102-103, 106, 109-110, 119-120",
+  "claim": "Loans, refunds, extensions and unsafe-tool tagging each need a named officer, and no rule says who acts when that officer is absent.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C163"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "VAR-11",
+  "lines": "135-137",
+  "claim": "The 1-day deadline for reporting a tool failure does not say what it counts from.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C164"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "VAR-16",
+  "lines": "66-67",
+  "claim": "Rule 5.2 does not say whether a Class A loan returned late counts as held in good standing.",
+  "verdict": "Discard:Integrity",
+  "severity": "Minor",
+  "confidence": "Low",
+  "c": "C165"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "VAR-5",
+  "lines": "75, 103-104",
+  "claim": "A loan is undefined for mixed classes and partial returns.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C166"
+ },
+ {
+  "run": "opus-2",
+  "fid": "TRU-10",
+  "lines": "130-132, 27-28",
+  "claim": "Rule 9.4 suspends for an undefined unpaid tool, while Definition 2.9 tolerates unpaid fees up to $20.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C167"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "NAM-3",
+  "lines": "21",
+  "claim": "Definition 2.3 sends the reader to Section 4 for loan periods, which are in Section 5.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C168"
+ },
+ {
+  "run": "opus-1",
+  "fid": "SUB-2",
+  "lines": "135-137",
+  "claim": "Rule 9.6 grants no late fee for a return by the grace deadline, which every member already has under Definition 2.6.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C169"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "VAR-2",
+  "lines": "32-33, 65-66",
+  "claim": "For households it is unclear whether limits, debts and suspensions apply to each adult or to the household.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C170"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "VAR-4",
+  "lines": "32-33",
+  "claim": "A household's adults borrow 'under the same limits' without saying whether the limits are shared or apply to each adult.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C171"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "PRO-2",
+  "lines": "20, 103-104",
+  "claim": "Catalogue value has no source other than a tag that may be lost with the tool.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C172"
+ },
+ {
+  "run": "opus-2",
+  "fid": "TRU-3",
+  "lines": "62, 107-108, 157, 179-181",
+  "claim": "The Class B period is 4 days in Section 5 but 3 days in the worked cases and in the Rule 7.6 extension.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C173"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "VAR-6",
+  "lines": "128-132",
+  "claim": "No rule covers a tool that comes back after it has been declared lost and charged.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C174"
+ },
+ {
+  "run": "opus-1",
+  "fid": "VAR-6",
+  "lines": "28, 69-70",
+  "claim": "Rule 5.4 returns an uncollected reserved item to the shelf, although Definition 2.10 queues reservations and the next person in the queue may be waiting.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C175"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "VAR-8",
+  "lines": "32-33",
+  "claim": "Rule 3.1 does not say whether household adults share one set of item and value limits or each get their own.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C176"
+ },
+ {
+  "run": "opus-1",
+  "fid": "OBS-1",
+  "lines": "113-114, 120-121",
+  "claim": "Rule 8.6 has the member told the fee before leaving, which cannot happen for a drop-box return, and no other way of telling them is given.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C177"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "NAM-2",
+  "lines": "121-122, 103-104, 192-193",
+  "claim": "Rule 8.7 lets the member keep the 'due slip' while Section 12 keeps 'loan slips' for 3 years, and the text never says whether these are one document or two.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Low",
+  "c": "C178"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "NAM-1",
+  "lines": "21",
+  "claim": "Definition 2.3 sends the reader to Section 4 for loan periods, which are in Section 5.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C179"
+ },
+ {
+  "run": "opus-2",
+  "fid": "OBS-2",
+  "lines": "113-114, 120-121",
+  "claim": "No rule says how a member who used the drop box is told of a fee.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C180"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "VAR-3",
+  "lines": "75, 84",
+  "claim": "'Loan' is undefined, so deposit, late-fee cap, single extension and partial return can be applied per visit or per item.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C181"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "SUB-1",
+  "lines": "143-144, 108-109",
+  "claim": "Rule 10.3 repeats the ban on extending a reserved item already stated in Rule 7.6.",
+  "verdict": "Skip:Compass",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C182"
+ },
+ {
+  "run": "opus-1",
+  "fid": "VAR-3",
+  "lines": "26-27, 128-130",
+  "claim": "No rule covers a member who reports a tool lost or stolen before day 14, or a lost tool that is returned after it has been charged.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C183"
+ },
+ {
+  "run": "opus-2",
+  "fid": "TRU-2",
+  "lines": "62-63, 90",
+  "claim": "The Class B and C late fee is $5 per day in Section 5 and $10 in the fee schedule.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C184"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "W5H-6",
+  "lines": "39-40",
+  "claim": "Rule 3.7 lets the Library refuse or end membership without naming who decides or on what grounds.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C185"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "BOU-1",
+  "lines": "53, 102-103",
+  "claim": "No one can place the card hold when the Treasurer is absent.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C186"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "NAM-4",
+  "lines": "119-120, 75-76",
+  "claim": "'Loan' is never defined and means a whole checkout in Rule 6.2 but a single item in Rule 8.5, leaving deposit release on a partial return open.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C187"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "W5H-3",
+  "lines": "39-40",
+  "claim": "Rule 3.7 allows membership to be refused or ended without saying who decides or on what grounds.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C188"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "VAR-3",
+  "lines": "79-80",
+  "claim": "Apart from lost tools, no rule says how to collect fees that exceed the deposit.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C189"
+ },
+ {
+  "run": "opus-2",
+  "fid": "BOU-2",
+  "lines": "19, 70-71",
+  "claim": "No rule says which class sets the period and late fee of an item moved to a higher class.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C190"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "VAR-10",
+  "lines": "113-114, 120-121",
+  "claim": "Rule 8.6 requires telling the member the fee before leaving, which cannot happen for a drop-box return.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C191"
+ },
+ {
+  "run": "opus-2",
+  "fid": "TRU-1",
+  "lines": "31, 88",
+  "claim": "Adult membership costs $35 in Rule 3.1 and $30 in the fee schedule.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C192"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "TRU-8",
+  "lines": "180-181, 62",
+  "claim": "Case 11.4 applies a 3-day period to a Class B grinder whose period is 4 days.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C193"
+ },
+ {
+  "run": "opus-2",
+  "fid": "SHI-1",
+  "lines": "117-119",
+  "claim": "The return inspection does not require testing Class D machines.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C194"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "W5H-2",
+  "lines": "98, 105-106, 165-166",
+  "claim": "No rule says how to request an extension while the Library is closed, yet case two accepts a request on a Monday.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C195"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "TRU-2",
+  "lines": "62-63, 90",
+  "claim": "The Class B and C late fee is $5 in the Section 5 table and $10 in the fee schedule.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C196"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "OBS-1",
+  "lines": "104-105",
+  "claim": "No checkout step records condition, accessories or battery charge, so a return inspection cannot tell whether damage or a missing part predates the loan.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C197"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "OBS-1",
+  "lines": "104-105",
+  "claim": "Checkout does not record condition or accessories.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C198"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "VAR-11",
+  "lines": "19, 70-71",
+  "claim": "A reclassification 'for limits' does not say whether period, late fee and inspection change too, while the tag may still show the old class.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C199"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "TRU-9",
+  "lines": "157-158, 161-162, 180-181",
+  "claim": "Cases one and four use a 3-day Class B period instead of 4, and case one therefore charges $51 and refunds $19 where the rules give $36 and $34.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C200"
+ },
+ {
+  "run": "opus-1",
+  "fid": "TRU-3",
+  "lines": "62, 107-108, 157, 180",
+  "claim": "The Section 5 table sets the Class B period at 4 days, but Rule 7.6 and Cases one and four calculate with 3 days.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C201"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "VAR-7",
+  "lines": "141-142",
+  "claim": "Rule 10.1 does not say whether a closure moves only the deadlines that fall on the closed day or all outstanding ones, or where grace lands.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C202"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "VAR-5",
+  "lines": "120-121, 113-114",
+  "claim": "Rule 8.6 requires the member to be told the fee before leaving, which cannot happen for a drop-box return.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C203"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "VAR-12",
+  "lines": "137-138",
+  "claim": "Rule 9.7 does not say whether a return inside grace counts as late or when the 30-day suspension starts.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C204"
+ },
+ {
+  "run": "opus-3",
+  "fid": "NAM-2",
+  "lines": "19, 51-52, 109-110",
+  "claim": "The word tag means both the label on every item and the unsafe marking.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C205"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "OBS-1",
+  "lines": "24-25, 113-114",
+  "claim": "Late days run to the logged return date, but no step tells a volunteer to log a return made in person.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C206"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "VAR-18",
+  "lines": "148-149",
+  "claim": "The power-failure pause has no clear effect on an item already returned.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Low",
+  "c": "C207"
+ },
+ {
+  "run": "opus-2",
+  "fid": "BOU-1",
+  "lines": "75-76, 103-104, 119-120",
+  "claim": "No rule covers the deposit when only some items of a loan are returned.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C208"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "VAR-13",
+  "lines": "40, 78",
+  "claim": "No rule covers a member who has no card for the deposit hold.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C209"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "TRU-4",
+  "lines": "44-51",
+  "claim": "Rule 4.2 lets the Duty Volunteer approve extensions, waive fees and admit non-members, against the Coordinator's limited powers in Rules 4.1 and 7.6 and the membership rules.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C210"
+ },
+ {
+  "run": "opus-1",
+  "fid": "VAR-5",
+  "lines": "32-33",
+  "claim": "Rule 3.1 lets each listed adult borrow under the same limits without saying whether a household shares one set of limits or each adult has their own.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C211"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "SHI-1",
+  "lines": "50-51",
+  "claim": "Rule 4.2 lets a Duty Volunteer admit non-members, bypassing the age, ID, agreement and fee conditions.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C212"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "TRU-4",
+  "lines": "47-51, 106-107",
+  "claim": "Rule 4.2 lets the Duty Volunteer approve extensions, waive fees and admit non-members, against the Coordinator's powers and limits in Rules 4.1 and 7.6 and the member-only scope of the procedure.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C213"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "VAR-10",
+  "lines": "70-71",
+  "claim": "Moving an item to a higher class for limits does not say whether its loan period, late rate and cap move too, or whether its printed tag changes.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C214"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "SUB-2",
+  "lines": "108-109, 143-144",
+  "claim": "Rule 10.3 repeats the ban on extending a reserved item that Rule 7.6 already states.",
+  "verdict": "Skip:Compass",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C215"
+ },
+ {
+  "run": "opus-2",
+  "fid": "TRU-6",
+  "lines": "144-145, 130-132",
+  "claim": "Rule 10.4 lets a suspended member borrow, which Rule 9.4 forbids.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C216"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "TRU-9",
+  "lines": "157-163",
+  "claim": "Case one uses a 3-day Class B period and so gets the due date, late fee and refund wrong.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C217"
+ },
+ {
+  "run": "opus-3",
+  "fid": "TRU-3",
+  "lines": "62, 106-108, 157, 180",
+  "claim": "The Class B loan period is 4 days in the table but 3 days in Cases one and four and in the extension figures.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C218"
+ },
+ {
+  "run": "opus-2",
+  "fid": "VAR-1",
+  "lines": "78-80, 119-120",
+  "claim": "No rule covers fees that exceed the deposit on a returned tool.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C219"
+ },
+ {
+  "run": "opus-3",
+  "fid": "TRU-6",
+  "lines": "64, 106-108",
+  "claim": "Rule 7.6 grants Class D 1 extra day although half of its 1-day period rounded down is 0.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C220"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "W5H-4",
+  "lines": "135-137",
+  "claim": "Rule 9.6 does not say what the 1-day reporting limit runs from or what happens when a failure is reported later.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C221"
+ },
+ {
+  "run": "opus-1",
+  "fid": "SHI-3",
+  "lines": "27-28, 99-100",
+  "claim": "Rule 7.1 does not check that the 12-month membership is still current, and good standing as defined does not cover expiry.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C222"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "SUB-1",
+  "lines": "143-144, 108-109",
+  "claim": "Rule 10.3 repeats the reserved-item extension ban already stated in Rule 7.6.",
+  "verdict": "Skip:Compass",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C223"
+ },
+ {
+  "run": "opus-2",
+  "fid": "TRU-8",
+  "lines": "76-78",
+  "claim": "The worked deposit totals $40, $60 and $180 as $290 instead of $280.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C224"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "TRU-10",
+  "lines": "170",
+  "claim": "Case two says a 19:00 return on the grace day is after grace, although grace runs until 20:00.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C225"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "PRO-1",
+  "lines": "117-118, 34",
+  "claim": "Rules 3.2 and 8.4 rely on an agreement and a checklist that are never identified by name, version or location.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C226"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "OBS-2",
+  "lines": "45-46, 137-138",
+  "claim": "No step tallies late returns or used waivers.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C227"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "VAR-2",
+  "lines": "119-121, 79-80",
+  "claim": "When a return fails inspection, no rule says whether the loan closes or when the rest of the deposit hold is released.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C228"
+ },
+ {
+  "run": "opus-1",
+  "fid": "W5H-2",
+  "lines": "32",
+  "claim": "No rule says who qualifies for the $15 concession fee or what proof to ask for.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C229"
+ },
+ {
+  "run": "opus-2",
+  "fid": "VAR-6",
+  "lines": "69-70",
+  "claim": "The reservation hold has no stated start and ignores the next member in the queue.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C230"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "TRU-9",
+  "lines": "180-181",
+  "claim": "Case four states a 3-day period for a Class B grinder, whose period is 4 days.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C231"
+ },
+ {
+  "run": "opus-3",
+  "fid": "VAR-2",
+  "lines": "128-130",
+  "claim": "No rule covers a tool that is returned after it has been declared lost.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C232"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "BOU-4",
+  "lines": "12-13",
+  "claim": "The recall power cites sections that describe no recall.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C233"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "TRU-5",
+  "lines": "144-145, 131-132",
+  "claim": "Rule 10.4 lets a suspended member borrow, against Definition 2.9 and Rules 9.4 and 9.7.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C234"
+ },
+ {
+  "run": "opus-2",
+  "fid": "VAR-9",
+  "lines": "40-41, 78-79",
+  "claim": "The case of a member who has no card for the deposit hold appears open.",
+  "verdict": "Discard:Integrity",
+  "severity": "Minor",
+  "confidence": "Low",
+  "c": "C235"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "VAR-3",
+  "lines": "78-80",
+  "claim": "Fees that exceed the deposit have no collection rule unless the tool is lost.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C236"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "OBS-2",
+  "lines": "105-108",
+  "claim": "No step records a granted extension or its new due time, so the volunteer at return may charge from the old date.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C237"
+ },
+ {
+  "run": "opus-3",
+  "fid": "PRO-1",
+  "lines": "20-21, 149-150",
+  "claim": "No rule says who sets or updates the catalogue value used for deposits and charges.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C238"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "TRU-7",
+  "lines": "76-78",
+  "claim": "The worked deposit adds $40, $60 and $180 to $290 instead of $280.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C239"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "BOU-1",
+  "lines": "102-103, 109-110",
+  "claim": "Lending needs the Treasurer for the card hold and the Safety Officer to tag a failed item, but no rule requires either to attend or names a deputy.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C240"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "NAM-1",
+  "lines": "21",
+  "claim": "Definition 2.3 sends the reader to Section 4 for loan periods, which are in Section 5.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C241"
+ },
+ {
+  "run": "opus-1",
+  "fid": "NAM-4",
+  "lines": "27, 40-41",
+  "claim": "Rule 3.8 says no accounts are kept overnight, which contradicts Definition 2.9 letting a member carry an unpaid fee of up to $20.",
+  "verdict": "Discard:Integrity",
+  "severity": "Minor",
+  "confidence": "Low",
+  "c": "C242"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "VAR-3",
+  "lines": "78-80, 119-121",
+  "claim": "No rule covers fees larger than the deposit at an ordinary return, the deposit after a failed inspection, or a member with no card.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C243"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "VAR-5",
+  "lines": "37",
+  "claim": "Rule 3.4 requires good standing at return and gives no action for a member who returns a tool without it.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C244"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "SHI-1",
+  "lines": "50-51",
+  "claim": "Rule 4.2 lets a Duty Volunteer admit non-members with no stated condition, which opens a route around the membership checks of Rules 3.2 and 7.1.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C245"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "OBS-1",
+  "lines": "105-107, 121-122",
+  "claim": "No step records a granted extension on the slip or the Library record, so the volunteer taking the return may not see the new due date.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C246"
+ },
+ {
+  "run": "opus-2",
+  "fid": "SIM-1",
+  "lines": "85-91, 59-64, 31-32",
+  "claim": "The fee schedule restates membership fees and late rates that are already set elsewhere.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C247"
+ },
+ {
+  "run": "opus-3",
+  "fid": "VAR-1",
+  "lines": "32-33, 65-66",
+  "claim": "The document does not say whether borrowing limits apply per household or per listed adult.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C248"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "TRU-5",
+  "lines": "44-45, 50, 106",
+  "claim": "Extension approval is given to the Coordinator and also to the Duty Volunteer.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C249"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "SHI-2",
+  "lines": "117-118",
+  "claim": "The return inspection tests Class B and C tools but not Class D machines.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C250"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "TRU-7",
+  "lines": "107-108",
+  "claim": "Rule 7.6 misapplies its own half-period formula: Class B should get 2 extra days, not 1, and Class D none, not 1.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C251"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "W5H-1",
+  "lines": "128-130",
+  "claim": "No rule covers a tool returned after being declared lost.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C252"
+ },
+ {
+  "run": "opus-2",
+  "fid": "W5H-2",
+  "lines": "105-106, 135-136, 165-166",
+  "claim": "No contact channel is given for requests and reports on closed days.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C253"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "VAR-10",
+  "lines": "135-136",
+  "claim": "Rule 9.6 says 'within 1 day' without saying whether the day runs from the failure or from the start of the loan.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C254"
+ },
+ {
+  "run": "opus-3",
+  "fid": "OBS-1",
+  "lines": "105-109, 121-122",
+  "claim": "No rule requires an approved extension to be recorded where the return volunteer will see it.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C255"
+ },
+ {
+  "run": "opus-2",
+  "fid": "OBS-1",
+  "lines": "105-109, 121-122",
+  "claim": "No rule requires an approved extension to be recorded where the next volunteer will see it.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C256"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "TRU-5",
+  "lines": "144-145, 130-132",
+  "claim": "Rule 10.4 lets a suspended member borrow, which Rule 9.4 and Definition 2.9 with Rule 3.4 forbid.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C257"
+ },
+ {
+  "run": "opus-1",
+  "fid": "TRU-4",
+  "lines": "23-25, 125",
+  "claim": "Rule 9.1 starts late fees the day after the due date, while Definition 2.6 and the fee schedule start them after the grace deadline.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C258"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "VAR-4",
+  "lines": "133-135, 78-80",
+  "claim": "The deposit has a release rule only for a passed inspection, so nothing says what happens to the hold after a failed one or during the private repair window.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C259"
+ },
+ {
+  "run": "opus-3",
+  "fid": "W5H-3",
+  "lines": "12-13",
+  "claim": "Section 1 cites Sections 4 and 10 for a power to recall tools that neither section contains.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C260"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "PRO-1",
+  "lines": "117-118, 82",
+  "claim": "Inspection relies on 'the checklist' and on accessory catalogue prices, and the procedure says where neither is found.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C261"
+ },
+ {
+  "run": "opus-2",
+  "fid": "PRO-1",
+  "lines": "109-110, 117-118",
+  "claim": "The checklist and the pre-loan check are relied on but never given or located.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C262"
+ },
+ {
+  "run": "opus-1",
+  "fid": "VAR-4",
+  "lines": "80-81, 92-93",
+  "claim": "The $10 cleaning fee and $15 battery fee do not say whether they apply per item or per loan.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C263"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "VAR-4",
+  "lines": "78, 102-103",
+  "claim": "The deposit can be taken only by card hold, leaving no path for a member without a card.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C264"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "SHI-3",
+  "lines": "98, 104-105, 109-110",
+  "claim": "The pre-loan check is never described and Rule 7.7 falls after checkout in steps to be done in order, so an unsafe item can be handed out.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C265"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "VAR-6",
+  "lines": "32-33",
+  "claim": "Household limits may be read as per adult or shared.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C266"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "TRU-7",
+  "lines": "77",
+  "claim": "The worked deposit gives $290 as the total of $40, $60 and $180, which is $280.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C267"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "TRU-1",
+  "lines": "31, 88",
+  "claim": "The adult membership fee is $35 in Rule 3.1 and $30 in the fee schedule.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C268"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "VAR-2",
+  "lines": "113-114",
+  "claim": "Logging drop-box returns at the next open day can charge late days on a tool left in the box before its deadline.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C269"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "TRU-11",
+  "lines": "180-182",
+  "claim": "Case four uses a 3-day period for a Class B grinder, whose period is 4 days, and reaches the right due date only because day 3 is a closed day.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C270"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "SHI-1",
+  "lines": "99-100",
+  "claim": "Rule 7.1 does not tell the Duty Volunteer to check that the membership is still within its 12 months.",
+  "verdict": "Discard:Integrity",
+  "severity": "Major",
+  "confidence": "Low",
+  "c": "C271"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "TRU-2",
+  "lines": "62-63, 90",
+  "claim": "The Class B and C late fee is $5 per item per day in Section 5 and $10 in the fee schedule.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C272"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "SUB-2",
+  "lines": "143-144, 108-109",
+  "claim": "Rule 10.3 repeats the reservation bar already stated at the end of Rule 7.6.",
+  "verdict": "Skip:Compass",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C273"
+ },
+ {
+  "run": "opus-1",
+  "fid": "TRU-7",
+  "lines": "64, 106-108",
+  "claim": "Rule 7.6 gives Class D up to 1 extra day, but half of its 1-day period rounded down is 0.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C274"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "VAR-12",
+  "lines": "98, 105-106, 165-166",
+  "claim": "Extension requests on closed days conflict with the open-hours instruction.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C275"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "PRO-1",
+  "lines": "117-118, 34",
+  "claim": "The return checklist and the membership agreement are relied on but are neither included nor located.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C276"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "SUB-1",
+  "lines": "108-109, 143-144",
+  "claim": "Rule 10.3 repeats the reserved-item extension ban in 7.6.",
+  "verdict": "Skip:Compass",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C277"
+ },
+ {
+  "run": "opus-3",
+  "fid": "SHI-1",
+  "lines": "27-28, 37, 130-132, 144-145",
+  "claim": "Rule 10.4 lets a suspended member borrow while Rules 3.4 and 9.4 forbid it.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C278"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "TRU-6",
+  "lines": "40-41, 27-28, 131-132",
+  "claim": "Rule 3.8 says no accounts are kept overnight, while Definition 2.9 and Rule 9.4 assume balances that stay unpaid.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C279"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "TRU-12",
+  "lines": "180",
+  "claim": "Case four applies a 3-day period to a Class B grinder, whose standard period is 4 days.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C280"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "VAR-9",
+  "lines": "69-70",
+  "claim": "The 2-open-day reservation hold has no stated starting point.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C281"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "SHI-2",
+  "lines": "18-19, 113",
+  "claim": "Rule 8.1 allows any tool into the drop box, including bulky or fuelled Class D machines.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C282"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "VAR-5",
+  "lines": "82-83, 113, 120-121",
+  "claim": "Rule 8.6 requires the fee to be told before the member leaves, which cannot be done for an unpriced repair or a drop-box return.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C283"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "TRU-11",
+  "lines": "40-41, 27-28, 130-132",
+  "claim": "Rule 3.8 says no accounts are kept overnight, although Definition 2.9 and Rule 9.4 depend on unpaid balances being carried forward.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Low",
+  "c": "C284"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "TRU-6",
+  "lines": "40-41, 131-132",
+  "claim": "Rule 3.8 says no accounts are kept overnight, while Rules 2.9 and 9.4 depend on unpaid balances carried between open days.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C285"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "SUB-1",
+  "lines": "85-95",
+  "claim": "The fee schedule restates amounts already set in Rules 3.1 and 6.4 to 6.8 and the Section 5 table, and two of its rows already disagree with them.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C286"
+ },
+ {
+  "run": "opus-1",
+  "fid": "TRU-5",
+  "lines": "21",
+  "claim": "Definition 2.3 places the loan period in Section 4, but the periods are in Section 5.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C287"
+ },
+ {
+  "run": "opus-3",
+  "fid": "W5H-2",
+  "lines": "98, 165-166",
+  "claim": "Case two accepts an extension request on a closed day although Section 7 limits its steps to open hours.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C288"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "SIM-1",
+  "lines": "98, 105-110",
+  "claim": "Section 7 says to do its steps in order but puts the pre-loan safety check and the later extension request after checkout.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C289"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "SHI-3",
+  "lines": "117-118",
+  "claim": "Rule 8.4 tests returned Class B and C tools but not Class D mitre saws, pressure washers or generators.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C290"
+ },
+ {
+  "run": "opus-3",
+  "fid": "TRU-4",
+  "lines": "23-25, 89, 125-126",
+  "claim": "Rule 9.1 starts late fees after the due date while Definition 2.6 and the fee schedule start them after grace.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C291"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "VAR-6",
+  "lines": "113-114",
+  "claim": "A tool put in the drop box during open hours is logged at the next open day, which can turn an on-time return into a late one.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C292"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "VAR-15",
+  "lines": "66-67",
+  "claim": "The prior Class A loan needed for Class D is not clearly defined.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C293"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "VAR-8",
+  "lines": "141-142",
+  "claim": "The closure rule can erase grace and can be read to move every loan.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C294"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "TRU-12",
+  "lines": "192-195",
+  "claim": "Section 12 says records are seen only by three roles, while Rule 12.1 lets members inspect their own.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C295"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "SHI-3",
+  "lines": "12-13",
+  "claim": "Section 1 grants a power to recall tools under Sections 4 and 10, but neither section defines a recall or gives the Duty Volunteer a safety power to make one.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C296"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "NAM-5",
+  "lines": "66-67",
+  "claim": "Rule 5.2 requires a Class A loan in good standing, a term Definition 2.9 gives only to members, so Class D eligibility is undecidable.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C297"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "VAR-2",
+  "lines": "133, 76",
+  "claim": "Damage is charged from the deposit, and no rule says how a repair costing more than the deposit is collected or when that loan closes.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C298"
+ },
+ {
+  "run": "opus-3",
+  "fid": "W5H-1",
+  "lines": "53-54, 102-103, 109-110",
+  "claim": "No rule says what to do when the Treasurer or Safety Officer is absent from a shift.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C299"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "SHI-5",
+  "lines": "109-110, 98, 104-105",
+  "claim": "The pre-loan safety check is Rule 7.7, after checkout in Rule 7.5, although Section 7 says to do the steps in order.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C300"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "PRO-1",
+  "lines": "109, 117-118",
+  "claim": "The return checklist and pre-loan check that decide pass or fail are neither included nor identified.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C301"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "VAR-10",
+  "lines": "80-81",
+  "claim": "The cleaning and battery fees do not say whether they apply per item or once per return.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C302"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "TRU-8",
+  "lines": "77",
+  "claim": "The Rule 6.2 worked deposit totals $40, $60 and $180 as $290 instead of $280.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C303"
+ },
+ {
+  "run": "opus-3",
+  "fid": "VAR-3",
+  "lines": "113-114, 120-121",
+  "claim": "Rule 8.6 gives no way to tell a drop-box member about a fee.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C304"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "VAR-7",
+  "lines": "78",
+  "claim": "The deposit is taken only by card hold, so there is no stated outcome for a member who has no card.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C305"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "W5H-5",
+  "lines": "135-136",
+  "claim": "Rule 9.6's 'within 1 day' does not say what the day runs from or how to report while the Library is closed.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C306"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "OBS-2",
+  "lines": "137-138, 113-114",
+  "claim": "No step records an in-person return date or counts late returns, although Definition 2.6 and Rule 9.7 depend on them.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C307"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "TRU-4",
+  "lines": "76-78",
+  "claim": "The worked deposit in Rule 6.2 adds $40, $60 and $180 to $290 when the sum is $280.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C308"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "SUB-2",
+  "lines": "135-137, 23-25",
+  "claim": "Rule 9.6's promise of no late fee for a return by the original grace deadline grants nothing, because Definition 2.6 already charges no late day before then.",
+  "verdict": "Skip:Compass",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C309"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "NAM-1",
+  "lines": "21",
+  "claim": "Rule 2.3 points to Section 4 for loan periods that are in Section 5.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C310"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "W5H-3",
+  "lines": "12-13",
+  "claim": "Section 1 grants a power to recall tools under Sections 4 and 10, but neither section gives a recall procedure.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C311"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "VAR-15",
+  "lines": "148-149",
+  "claim": "Rule 10.7 pauses a 'loan clock' for a tool already returned, without saying what stops or resumes.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C312"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "VAR-9",
+  "lines": "78, 40",
+  "claim": "Deposits are taken by card hold while fees may be paid in cash, and no rule covers a member without a card.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C313"
+ },
+ {
+  "run": "opus-1",
+  "fid": "TRU-9",
+  "lines": "44-48, 50-51, 106",
+  "claim": "Rule 4.2 lets the Duty Volunteer approve extensions, waive fees and admit non-members, while Rules 4.1 and 7.6 give extensions and a limited waiver to the Coordinator and the Library lends only to members.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C314"
+ },
+ {
+  "run": "opus-3",
+  "fid": "TRU-2",
+  "lines": "62-63, 90",
+  "claim": "The Class B and C late fee is $5 per day in Section 5 and $10 per day in the fee schedule.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C315"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "W5H-4",
+  "lines": "39-40",
+  "claim": "Rule 3.7 lets the Library refuse or end membership without naming who decides or on what grounds.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C316"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "W5H-2",
+  "lines": "12-13",
+  "claim": "Section 1 grants a power to recall tools, but no rule says how to recall one or what happens to the loan.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C317"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "PRO-2",
+  "lines": "117-118",
+  "claim": "Inspection relies on 'the checklist', which is not included, identified or located.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C318"
+ },
+ {
+  "run": "opus-1",
+  "fid": "VAR-1",
+  "lines": "79-80, 133",
+  "claim": "When fees or repair costs exceed the deposit on a tool that is not lost, no rule says when the balance is due or how it is collected.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C319"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "TRU-7",
+  "lines": "193-195",
+  "claim": "Section 12 says records are seen only by three volunteer roles, while Rule 12.1 lets members inspect their own.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C320"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "W5H-1",
+  "lines": "102-103, 106, 109-110",
+  "claim": "Steps that require the Treasurer, Safety Officer or Coordinator name no deputy for when that person is absent.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C321"
+ },
+ {
+  "run": "opus-3",
+  "fid": "SHI-2",
+  "lines": "117-118",
+  "claim": "The return inspection does not require Class D machines to be tested.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C322"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "SUB-2",
+  "lines": "135-137",
+  "claim": "Rule 9.6 waives a late fee for a return by the original grace deadline, when no late fee can arise by then.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C323"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "TRU-6",
+  "lines": "40-41, 27-28, 130-132",
+  "claim": "Rule 3.8 says no accounts are kept overnight, but other rules carry unpaid fees and balances forward.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C324"
+ },
+ {
+  "run": "opus-2",
+  "fid": "TRU-7",
+  "lines": "48-51, 44-48, 106",
+  "claim": "Rule 4.2 gives the Duty Volunteer powers over extensions, waivers and non-members that conflict with Rules 4.1 and 7.6 and Section 3.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C325"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "VAR-7",
+  "lines": "133-135",
+  "claim": "The private-repair option does not say what the Safety Officer must approve, what happens to the deposit meanwhile, or what follows a failed or missed repair.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C326"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "W5H-2",
+  "lines": "31-32",
+  "claim": "Eligibility for the concession fee is not defined.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C327"
+ },
+ {
+  "run": "opus-2",
+  "fid": "VAR-8",
+  "lines": "32-33",
+  "claim": "Household limits can be read as shared or as a full limit for each adult.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C328"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "VAR-6",
+  "lines": "78",
+  "claim": "A deposit is taken only by card hold, with no outcome for a member who has no card.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C329"
+ },
+ {
+  "run": "opus-1",
+  "fid": "SHI-2",
+  "lines": "98, 109-110",
+  "claim": "Rule 7.7 relies on a pre-loan check that no step in Section 7 tells anyone to perform, and it is listed after checkout in steps to be done in order.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C330"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "NAM-2",
+  "lines": "103, 121-122",
+  "claim": "Rule 7.4 has a loan slip and Rule 8.7 a due slip, without saying whether they are one paper or who keeps the signed one.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C331"
+ },
+ {
+  "run": "opus-2",
+  "fid": "NAM-1",
+  "lines": "19, 51-52, 109-110",
+  "claim": "The word tag has three meanings, so a tagged tool is not clearly an out-of-service tool.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C332"
+ },
+ {
+  "run": "opus-3",
+  "fid": "TRU-1",
+  "lines": "31, 88",
+  "claim": "The adult membership fee is $35 in Rule 3.1 and $30 in the fee schedule.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C333"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "SUB-1",
+  "lines": "108-109, 143-144",
+  "claim": "Rule 10.3 repeats the reserved-item bar already in Rule 7.6.",
+  "verdict": "Skip:Compass",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C334"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "VAR-8",
+  "lines": "45-46",
+  "claim": "Rule 4.1 does not say whether a late fee above $10 can be waived in part or not at all.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C335"
+ },
+ {
+  "run": "opus-1",
+  "fid": "TRU-8",
+  "lines": "169-171",
+  "claim": "Case two says a return at 19:00 on 18 March is after grace and free of late fees, but grace runs to 20:00 that day, so the return is inside grace.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C336"
+ },
+ {
+  "run": "sonnet-2",
+  "fid": "VAR-5",
+  "lines": "128-130",
+  "claim": "No rule says what happens to the replacement charge when a tool declared lost is later returned.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C337"
+ },
+ {
+  "run": "opus-3",
+  "fid": "TRU-7",
+  "lines": "169-171",
+  "claim": "Case two describes a return one hour before the grace deadline as after grace and charges no fee.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C338"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "SHI-2",
+  "lines": "144-145, 27-28, 37, 130-132, 137-138",
+  "claim": "Rule 10.4 lets a suspended member borrow, contradicting Definition 2.9 and Rules 3.4, 9.4 and 9.7.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C339"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "TRU-1",
+  "lines": "88, 31",
+  "claim": "The adult membership fee is $35 in Rule 3.1 and $30 in the fee schedule.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C340"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "BOU-1",
+  "lines": "149-150",
+  "claim": "The gift-acceptance rule is filed under Exceptions although it is not an exception to any rule.",
+  "verdict": "Skip:Compass",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C341"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "TRU-10",
+  "lines": "169-171",
+  "claim": "Case two calls a 19:00 return on the last grace day 'after grace' and charges no fee, although it is inside grace.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C342"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "PRO-1",
+  "lines": "12-13",
+  "claim": "Section 1 cites Sections 4 and 10 for a power to recall tools and refuse loans for safety, but neither section grants a recall or says what happens to a recalled loan.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C343"
+ },
+ {
+  "run": "opus-2",
+  "fid": "VAR-7",
+  "lines": "141-142",
+  "claim": "Rule 10.1 does not say whether grace follows the moved due date or whether running late days continue.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C344"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "VAR-16",
+  "lines": "145-146",
+  "claim": "The same-day payment plan has no clear terms or scope.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C345"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "SHI-4",
+  "lines": "117-118, 64",
+  "claim": "Rule 8.4 tests returned Class B and C tools but not Class D machines such as generators and mitre saws.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C346"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "SUB-1",
+  "lines": "85-95",
+  "claim": "The Fee schedule restates amounts already set in Rules 3.1, 6.4 to 6.8 and the Section 5 table, and two of its restatements disagree with them.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "High",
+  "c": "C347"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "SHI-2",
+  "lines": "99-100, 27-28",
+  "claim": "Neither Rule 7.1 nor the definition of good standing checks that the 12-month membership is unexpired.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C348"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "VAR-11",
+  "lines": "34",
+  "claim": "Rule 3.2 asks for a second item naming the same address but does not say what to do when the photo ID shows no address.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C349"
+ },
+ {
+  "run": "opus-1",
+  "fid": "TRU-10",
+  "lines": "130-131, 144-145",
+  "claim": "Rule 10.4 says a suspended member may borrow, while Rule 9.4 says a suspended member may not.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C350"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "VAR-11",
+  "lines": "113-114",
+  "claim": "A tool dropped in the box before opening on an open day can be logged that day or at the following open day, which can change the late fee.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C351"
+ },
+ {
+  "run": "opus-1",
+  "fid": "VAR-2",
+  "lines": "119-120",
+  "claim": "Rule 8.5 closes the loan and refunds the deposit when the item passes, but does not say what happens when only some items of a loan come back.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C352"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "TRU-2",
+  "lines": "90, 62-63",
+  "claim": "The Class B and C late fee is $5 per item per day in Section 5 and $10 in the fee schedule.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C353"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "VAR-1",
+  "lines": "37",
+  "claim": "Rule 3.4 requires good standing at return, leaving no permitted way for a suspended or indebted member to hand a tool back.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C354"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "TRU-6",
+  "lines": "157-163",
+  "claim": "Case 11.1 makes the Class B item due 3 days after checkout instead of applying 4 days and the closed-day rule, so it shows a refund of $19 instead of $34.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C355"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "VAR-1",
+  "lines": "37",
+  "claim": "Rule 3.4 requires good standing at every return, leaving a volunteer to decide whether to refuse a tool from a suspended or owing member.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C356"
+ },
+ {
+  "run": "sonnet-1",
+  "fid": "VAR-2",
+  "lines": "37",
+  "claim": "Rule 3.4 requires good standing at every return, leaving no instruction for a return by a member who lacks it.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C357"
+ },
+ {
+  "run": "opus-2",
+  "fid": "W5H-4",
+  "lines": "47, 199",
+  "claim": "Disputes go to the Coordinator even when the Coordinator made the disputed decision.",
+  "verdict": "Skip:Compass",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C358"
+ },
+ {
+  "run": "opus-2",
+  "fid": "W5H-1",
+  "lines": "102-103, 106, 109-110",
+  "claim": "No deputy is named for steps that only the Treasurer, Safety Officer or Coordinator may perform.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C359"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "BOU-3",
+  "lines": "70-71",
+  "claim": "Rule 5.5 raises an item's class for limits without saying whether its loan period, late fee and return testing change too.",
+  "verdict": "Fix",
+  "severity": "Minor",
+  "confidence": "Medium",
+  "c": "C360"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "TRU-8",
+  "lines": "106-108",
+  "claim": "The stated extension days for Class B and D contradict the half-period rule.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C361"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "SHI-1",
+  "lines": "50-51",
+  "claim": "The Duty Volunteer may admit non-members without any conditions.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C362"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "TRU-11",
+  "lines": "180-182",
+  "claim": "Case four uses a 3-day period for a Class B tool that has a 4-day period.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C363"
+ },
+ {
+  "run": "sonnet-nostep-3",
+  "fid": "NAM-1",
+  "lines": "19-20, 51-52",
+  "claim": "'Tag' means both the label every item carries and the Safety Officer's unsafe marking, so the rule on returning a tagged tool can be read as barring volunteers from taking back any tagged item.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C364"
+ },
+ {
+  "run": "opus-2",
+  "fid": "TRU-5",
+  "lines": "125-126, 23-25, 89-91",
+  "claim": "Rule 9.1 starts late fees after the due date, while Definition 2.6 and the fee schedule start them after grace.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "High",
+  "c": "C365"
+ },
+ {
+  "run": "sonnet-nostep-2",
+  "fid": "VAR-7",
+  "lines": "70-71",
+  "claim": "Rule 5.5 moves an item to a 'higher class' without ranking the classes or saying whether period and fees move too.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C366"
+ },
+ {
+  "run": "sonnet-nostep-1",
+  "fid": "VAR-2",
+  "lines": "27-28, 130-132",
+  "claim": "The $20 good-standing threshold conflicts with suspension for any unpaid tool.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C367"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "NAM-2",
+  "lines": "27-28, 130-131",
+  "claim": "Rule 9.4 suspends a member with an undefined unpaid tool, so volunteers cannot tell whether an unpaid fee of $20 or less suspends.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C368"
+ },
+ {
+  "run": "sonnet-3",
+  "fid": "BOU-1",
+  "lines": "75-76, 84, 119-120",
+  "claim": "Loan means a multi-item transaction in Rules 6.2 and 6.9 but a single item in Rule 8.5, so deposit release and extension count on a partial return are undecided.",
+  "verdict": "Fix",
+  "severity": "Major",
+  "confidence": "Medium",
+  "c": "C369"
+ }
+]
