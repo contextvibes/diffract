@@ -111,9 +111,10 @@ folder a coding agent loads when you ask for it by name. Its
 full and follow it, so the protocol is the one you would paste, but for two
 stricter rules: in a chat the agent must wait for your answer before it starts,
 and it must ask you for a missing fact instead of making one up.
-Nothing here has measured whether a review run this way is any better, and
-starting one by name in a signed-in client has not been tried yet. What was
-tried ran on macOS; Windows and Linux are untried.
+Nothing here has measured whether a review run this way is any better. Starting
+one by name in a signed-in client was tried once, in Claude Code on macOS with
+version 0.5.1: it ran to its end, with the yes passed on by another session.
+Windows and Linux are untried.
 
 Clone it into the folder your client reads skills from, and keep the folder's
 name, `diffract`. For Claude Code:
