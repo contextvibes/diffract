@@ -41,7 +41,8 @@ when both can be read:
   ID, and nothing could then tell which of them a quote belonged to (#84). This
   too holds from 0.6.0, or for an older review that has a block;
 - a `Cycle` cell is a whole number from 1. Any text passed (#85). This holds for
-  every review: `PROMPT.md` has always said that the column holds the cycle.
+  every review: `PROMPT.md` has said since 0.2.4, when the column came, that it
+  holds the cycle.
 
 `PROMPT.md` also asks for a blank line under the Findings Index and the Scorecard.
 Without one the next line of text is a row of the table, on GitHub and, since
