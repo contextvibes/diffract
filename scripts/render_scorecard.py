@@ -39,6 +39,11 @@ as one table, a metric written twice or not in the template, a `Lenses run`
 claim higher than the lens sections present, or a `Lenses run` value not in
 PROMPT.md's `X of 10` form.
 
+With `--index-block` it also writes the index block below the Findings Index, if
+the review has none, and exits 1. It refuses where it would have to choose for
+the reviewer: a block that disagrees with the table in more than `Line(s)` or
+cannot be read, and a `Line(s)` cell that it cannot read as places.
+
 `Lenses run` is corrected in one direction only. A number lower than the
 sections present is a counting slip and is corrected like any count. A number
 higher is a coverage claim the review body contradicts: a skipped lens fails,
@@ -46,6 +51,7 @@ and is never corrected away (issue #50).
 """
 
 import argparse
+import json
 import re
 import sys
 
@@ -230,16 +236,77 @@ def render(review, prompt_path=None):
     return '\n'.join(prefix + body + suffix), changes, notes, refused
 
 
+def cell_places(cell):
+    """The places of a raw `Line(s)` cell, its names as GitHub shows them."""
+    shown = re.sub(r'`([^`]*)`|\\([*`])|(\*+)([^*`]+)\3',
+                   lambda m: next(g for g in (m[1], m[2], m[4]) if g is not None), cell)
+    return check_review.read_places(shown)
+
+
+def add_index_block(review, prompt_path=None):
+    """(review, changes, notes, refused) with the index block written from the
+    table, if the review has none (issue #43)."""
+    failures, notes = [], []
+    vocab = check_review.normative_vocabulary(
+        prompt_path or check_review.default_prompt(), failures)
+    blocks, fault = check_review.find_index_block(review)
+    if blocks:
+        check_review.check_index_block(review, vocab, failures, notes)
+        return review, [], notes, failures
+    if fault:
+        return review, [], [], [f'no index block written: {fault}']
+
+    findings = []
+    ids = [row[0] for row in check_review.index_rows(review, vocab, failures)]
+    refused = [f'{fid}: in the index table twice' for fid in dict.fromkeys(ids) if ids.count(fid) > 1]
+    for fid, entry in check_review.table_entries(review, vocab).items():
+        cell = entry['lines']
+        places = cell_places(cell)
+        if not places:
+            refused.append(f'{fid}: Line(s) is not read as places, so write the index block by '
+                           f'hand: {cell[:40]!r}; {check_review.MISSING}')
+            continue
+        if any(map(check_review.holds_a_place, places)):
+            notes.append(f'{fid}: check its places in the index block: a heading there holds what '
+                         f'can also separate places: {check_review.show_places(places)[:80]!r}')
+        entry['lines'] = [
+            {**({'file': file} if file else {}),
+             **({'heading': where[0]} if len(where) == 1 else {'from': where[0], 'to': where[1]})}
+            for file, *where in places]
+        findings.append(entry)
+    if refused or failures:
+        return review, [], [], refused + failures
+
+    rows = ',\n'.join('    ' + json.dumps(entry, ensure_ascii=False) for entry in findings)
+    block = [check_review.INDEX_BLOCK, '{', f'  "format": {vocab["index_format"]},',
+             *(['  "findings": [', rows, '  ]'] if rows else ['  "findings": []']), '}', '```']
+    lines = review.split('\n')
+    start = check_review.heading_span(lines, 'FINDINGS INDEX', level=2, prefix=True)[0] + 1
+    table = check_review.row_cells(check_review.index_table(review).split('\n'))
+    below = start + max(at for at, cells in enumerate(table) if cells) + 1
+    rest = lines[below:]
+    if not rest or rest[0].strip():
+        rest = ['', *rest]
+    return ('\n'.join([*lines[:below], '', *block, *rest]),
+            [f'index block: none, written with {len(findings)} findings'], notes, [])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('review')
     ap.add_argument('--prompt', default=check_review.default_prompt())
     ap.add_argument('--write', action='store_true',
                     help='rewrite the review in place instead of printing it')
+    ap.add_argument('--index-block', action='store_true',
+                    help='write the index block below the Findings Index, if there is none')
     args = ap.parse_args()
 
     review = open(args.review).read()
     rendered, changes, notes, refused = render(review, args.prompt)
+    if args.index_block and not refused:
+        rendered, *said = add_index_block(rendered, args.prompt)
+        for told, more in zip((changes, notes, refused), said):
+            told.extend(more)
 
     if args.write:
         open(args.review, 'w').write(rendered)

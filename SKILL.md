@@ -79,7 +79,7 @@ Two scripts in this folder check the finished review. They need Python 3 and
 nothing else.
 
 ```bash
-python3 -X utf8 <this folder>/scripts/render_scorecard.py REVIEW.md --write
+python3 -X utf8 <this folder>/scripts/render_scorecard.py REVIEW.md --write --index-block
 python3 -X utf8 <this folder>/scripts/check_review.py REVIEW.md --artifact COPY
 ```
 
@@ -93,8 +93,8 @@ python3 -X utf8 <this folder>/scripts/check_review.py REVIEW.md --artifact COPY
   file, not a folder.
 - Save the review as a file. Keep it and the copies in a new folder for each
   review, outside what is reviewed, and tell the person where they are.
-- `render_scorecard.py` exits 1 when it corrected a count and 2 when it refused
-  to. It says which.
+- `render_scorecard.py` exits 1 when it corrected a count or wrote the index
+  block, and 2 when it refused to. It says which.
 - For each `FAIL` or `NOTE` line of `check_review.py`, go back to the artifact.
   What a `NOTE` names may be right. Where the review is wrong, correct it and run
   both scripts again. Never change a finding or a quote only to make a script

@@ -24,6 +24,12 @@ differ, and names the row and the field; only a difference in `Line(s)` is a not
 Neither side is right by rule, because a script cannot know which one the reviewer
 meant.
 
+`render_scorecard.py --index-block` writes the block from the finished table, if the
+review has none, and exits 1 as for any change. It refuses, with exit 2, where it
+would have to choose for the reviewer: a block that differs from the table in
+more than `Line(s)` or cannot be read, and a `Line(s)` cell that it cannot read as
+places.
+
 The block is asked for from 0.6.0. An older review passes without one, so the two
 frozen 0.3.0 reviews stay as they are: they are evidence of what that version
 produced, and editing them would destroy it. `examples/web-service.md` carries a
@@ -38,7 +44,8 @@ when both can be read:
   heading can hold what separates two places, so where a script cannot tell that
   both sides name the same places, a `NOTE:` shows them, for a person to judge.
   A cell that names other places, or reads `banana`, gets that note too. PLAN no
-  longer offers paragraph references, which no script can read. The newline that
+  longer offers paragraph references, which no script can read. A finding about
+  something that is missing cites where it belongs, or line 1. The newline that
   ends a file no longer counts as a line of its own;
 - an ID is used once in a review. `check_review.py` passed two findings under one
   ID, and nothing could then tell which of them a quote belonged to (#84). This
