@@ -19,7 +19,7 @@ starting points, not exhaustive lists — when a finding matches no written
 rule, state the invariant it violates (PROMPT.md, Rule 4) and consider
 adding the rule here. Because linters are rule engines, these rules are also
 the substrate for mapping existing tool output onto lenses
-([ROADMAP](../ROADMAP.md) v0.3).
+([ROADMAP](../ROADMAP.md)).
 
 ## Ordering Rationale
 
