@@ -41,6 +41,7 @@ Exit code 0 = all checks pass; 1 = at least one failure (each is printed).
 """
 
 import argparse
+import collections
 import hashlib
 import html
 import json
@@ -1517,6 +1518,23 @@ def block_place(place, fields):
     return None
 
 
+def places_apart(cell, places):
+    """(only in the cell, only in the block): the places that one side lacks, or
+    None for a cell that is not read as places."""
+    def key(place):
+        return (place[0], same_text(place[1])) if len(place) == 2 else place
+    def only(ours, theirs):
+        left, out = collections.Counter(map(key, theirs)), []
+        for place in ours:
+            if left[key(place)]:
+                left[key(place)] -= 1
+            else:
+                out.append(place)
+        return out
+    read = read_places(cell.replace('`', ''))
+    return read and (only(read, places), only(places, read))
+
+
 def show_places(places):
     """Each place in quotes of its own, so that `'a.md § A; b.md:4'` is one."""
     return ', '.join(repr(
@@ -1677,9 +1695,14 @@ def check_index_block(review, vocab, failures, notes):
             if key == 'lines':
                 # An empty cell fails in check_places().
                 if told.strip() and not same_places(told, said):
+                    sides = f'table {told!r}, block {show_places(said)}'
+                    apart = places_apart(told, said) if len(sides) > 400 else None
+                    if apart and any(apart):
+                        # In a long cell nobody finds the one place that differs.
+                        sides = '; '.join(f'only in the {side}, {show_places(places)}' for side, places
+                                          in zip(('table', 'block'), apart) if places)
                     notes.append(f'{fid}: compare Line(s) with the index block, a script cannot '
-                                 f'tell that they name the same places: table {told[:400]!r}, block '
-                                 f'{show_places(said)[:400]}')
+                                 f'tell that they name the same places: {sides}')
                 continue
             if key == 'claim':
                 told, said = near(told, said)

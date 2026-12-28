@@ -1595,8 +1595,24 @@ class Fixtures(unittest.TestCase):
                 self.assertEqual(self.lines_43(cell, *places), [
                     'NOTE: SUB-1: compare Line(s) with the index block, a script cannot tell that they name the same places: '
                     f'table {cell!r}, block {shown}'])
-        (note,) = self.lines_43('banana ' * 200, *[a3] * 200)
-        self.assertLess(len(note), 1000)
+        # A long cell: what differs, wherever it stands, and nothing else.
+        many = [('a.md', n, n) for n in range(1, 200)]
+        cell = 'a.md:' + ', '.join(str(n) for _, n, _ in many)
+        for places, sides in (
+                ([*many[:-1], ('a.md', 999, 999)], "only in the table, 'a.md:199'; only in the block, 'a.md:999'"),
+                (many[::-1][:-1], "only in the table, 'a.md:1'"), ([*many, a3], "only in the block, 'a.md:3'")):
+            with self.subTest(sides):
+                (note,) = self.lines_43(cell, *places)
+                self.assertTrue(note.endswith(f'name the same places: {sides}'), note)
+        self.assertEqual(self.lines_43(cell, *many[::-1]), [])
+        (note,) = self.lines_43(f'{cell}; § The *end*', *many, ('a.md', 'The end'), a9)
+        self.assertTrue(note.endswith("same places: only in the block, 'a.md:9'"), note)
+        # Where a script cannot say what differs, both sides are shown whole.
+        for cell, places in (('banana ' * 200, [a3] * 200),
+                             (f'{cell}; § A;B', [*many, ('a.md', 'A;B')])):
+            (note,) = self.lines_43(cell, *places)
+            for file, *where in places:
+                self.assertIn(f"'{file}:{where[0]}'" if len(where) == 2 else where[0], note)
 
     def test_43_from_060_the_lines_of_the_block_are_checked(self):
         cite, spec = '| SUB-2 | Subtract | 1 | semver-2.0.0-seeded.md:84-85 |', 'semver-2.0.0-seeded.md'
