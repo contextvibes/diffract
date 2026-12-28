@@ -5,7 +5,8 @@
 > model also proposed which findings match which planted defect, and the author of
 > the instrument accepted its proposal. Two models from other vendors then did that
 > matching again, blind; their results stand next to the author's. Both reviewers
-> are Claude models. Issue #26 stays open.
+> are Claude models. What counts as independent grading since this run is in
+> [calibration](../calibration.md#who-may-grade) (issue #26).
 
 ## Research Questions
 
@@ -77,7 +78,7 @@ The analysts, the judge and the blind matchers ran at medium effort.
 **The grouping.** All 369 findings were shuffled and stripped of names. Each
 analyst grouped them separately under the
 [equivalence rule](../calibration.md#clustering-claims), with two sentences added
-that are not in the rule: "A contradiction between two places is one claim, whichever
+that were not in the rule then, and are since: "A contradiction between two places is one claim, whichever
 of the two places is cited. If a claim asserts two defects, group it by the main
 one." The first lets claims share a group although their lines do not overlap.
 

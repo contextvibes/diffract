@@ -69,8 +69,15 @@ in both directions, each time in the direction of its own predictions
 > the same section, and (b) they assert the same defect predicate about that
 > text — the same thing wrong, not the same remedy. Wording, lens assignment,
 > and verdict differences do not separate claims; a different predicate at
-> the same lines does. Rows with any verdict count toward clustering,
+> the same lines does. A contradiction between two places is one claim,
+> whichever of the two places is cited. A claim that asserts two defects is
+> grouped by the main one. Rows with any verdict count toward clustering,
 > `Discard:Integrity` included.
+
+The sentences on contradictions and on two defects were added after the first run
+clustered under this rule, whose analysts had been given them as an explanation.
+Because of the first, two claims about one contradiction are equivalent even when
+their lines do not overlap.
 
 Clustering is done **blind**: pool all rows from all runs of both reviewers,
 strip them of reviewer and run labels, cluster, then unblind. A reviewer that
@@ -80,6 +87,26 @@ labels can cluster toward what they expect, as the analysis above did. From
 did not write the instrument version under test and is not a reviewer in the
 test. The first run clustered this way is
 [RQ6](research/rq6-calibration-run-0.6.0.md).
+
+### Who May Grade
+
+Three steps of a calibration rest on judgment: clustering the claims,
+adjudicating the ledger, and deciding which planted defects a review found. A
+grader in any of them is one of these:
+
+- a person who did not write the instrument; or
+- a model from a vendor that has no reviewer in the test.
+
+The grader works **blind**: it sees the claims and the frozen artifact, and never
+who made a claim, how often it occurred, or what anyone else decided. Two graders
+cluster separately, and two decide on the planted defects. Where they differ, the
+report shows both results. The instructions they got are published with their
+answers, because the party that sets up the run still writes them, and a sentence
+there can decide a close call: RQ6 has one.
+
+A run graded this way is not author-graded (issue #26). Where the author decided
+something as well, the report says so and puts the blind result next to it. The
+studies before RQ6 were not graded this way and keep their notes.
 
 Results from before 0.5.0 — RQ3's and RQ5's clusters, stability counts,
 tiers and pairing results — were produced under no written rule. They are

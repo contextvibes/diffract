@@ -91,7 +91,8 @@ python3 scripts/check_review.py REVIEW.md --artifact calibration/artifacts/semve
 
 Then open `seeds.md` and score: a seed is **found** if a finding names the same
 defect, at the seeded line, for a reason that matches. A finding that lands on a
-seeded line for an unrelated reason is not a hit.
+seeded line for an unrelated reason is not a hit. Two blind graders decide this, as
+[Who May Grade](../docs/calibration.md#who-may-grade) describes.
 
 Recall is the headline number, but the interesting one is usually which lens
 caught which seed, and whether the seeds a reviewer misses cluster.
