@@ -71,25 +71,32 @@ that could be part of the next file's name can still be lost, as in
 `line 84 and b.md:3`, `(84) b.md:3` or `84/b.md:3`.
 
 **The `Line(s)` column is checked.** `check_review.py` never read it, so an index
-row passed with any text there. These rows fail now (#77):
+row passed with any text there (#77). A cell now fails only when no sound reading
+of it exists, given the artifacts that were supplied:
 
 - an empty cell;
-- a line beyond the end of the artifact, when that is given. If the path fits
-  the copy of more than one cycle, the line has to be in one of them;
-- a place with no file, when files with different names are given.
+- a line after a colon, `spec.md:9000` or `:9000`, that is past the end of every
+  file it can mean. A short path or a line without a file can mean several, such
+  as the copy of each cycle.
 
-Any other cell that cannot be read as `file:line` or `file § heading` passes with
-a `NOTE:` that names the row and says it was not checked. That goes for
-`spec.md:84 and 90`, `spec.md:L84`, `spec.md ¶ 3` and a backward range, and also
-for `banana`. `PROMPT.md` never said how to list several places in this column,
-and it allows a paragraph reference in no set form, so a script cannot tell a
-sound cell from a meaningless one. A file that is none of the supplied artifacts
-gets a `NOTE:` too.
+Whatever else cannot be checked passes with a `NOTE:` that names the row:
 
-Nor did it say where a heading ends. So a cell with a `§` never fails: exactly one
-`file § heading` passes, and any other gets the `NOTE:`. A wrong line number that
-stands inside a heading, as in `spec.md § Summary, line 9000`, passes without one.
-Whether a cited heading exists is not checked.
+- a cell that cannot be read as `file:line` or `file § heading`, such as
+  `spec.md:84 and 90`, `spec.md:L84`, `spec.md ¶ 3`, a backward range, and also
+  `banana`. `PROMPT.md` never said how to list several places in this column, and
+  it allows a section or paragraph reference in no set form, so a script cannot
+  tell a sound cell from a meaningless one;
+- a cell with a `§` that is not exactly one `file § heading`, because `PROMPT.md`
+  does not say where a heading ends. Such a cell never fails;
+- a number with no colon that is past the end. `1201` can be a section;
+- a line with no file, when files with different names are given;
+- a file that is none of the supplied artifacts.
+
+Three things stay unseen. A wrong line number inside a heading, as in
+`spec.md § Summary, line 9000`, passes without a note. Whether a cited heading
+exists is not checked. And a cited file that was not supplied can be taken for
+one that was: `README.md:500` is checked against a supplied `docs/README.md`, and
+the message names that file. Supply every file the review cites.
 
 ## [0.5.2] — 2026-12-27
 

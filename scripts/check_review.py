@@ -1188,22 +1188,23 @@ def read_place(text):
 # 84 is lost without a word. A file that is really called `1 intro.md` can be
 # cited as `./1 intro.md`.
 CELL_FILE = r'(?P<file>(?!\d+(?:[-–]\d+)?[\s:])[^\s§:,;](?:(?! § |:\d)[^,;])*?(?<![\s:/\\]))'
-CELL_LINES = re.compile(r'(?:' + CELL_FILE + r'?:)?(?P<a>\d{1,9})(?:[-–](?P<b>\d{1,9}))?\s*(?:[,;]\s*|$)')
+CELL_LINES = re.compile(r'(?P<colon>' + CELL_FILE + r'?:)?(?P<a>\d{1,9})(?:[-–](?P<b>\d{1,9}))?\s*(?:[,;]\s*|$)')
 CELL_HEADING = re.compile(r'(?:' + CELL_FILE + r' )?§ \s*(?P<heading>\S(?:.*?\S)??)\s*(?:;\s+|$)')
 
 
-def read_places(cell):
-    """Every place in a `Line(s)` cell, as read_place() gives them, or None.
+def cell_places(cell):
+    """(place, has a colon) of every place in a `Line(s)` cell, or None.
 
     `a.md:12-14, 40; b.md:4` is three places and `a.md § Goals; § Scope` two. A
     place with no file has the file before it, and None if there is none. A
     comma does not end a heading. None means that some part of the cell is not
     a place: a caller names such a cell, because reading the rest of it would
-    drop that part silently (issue #78).
+    drop that part silently (issue #78). The `40` above has no colon.
     """
     out, at, file, cell = [], 0, None, cell.strip()
     while at < len(cell):
         m = CELL_LINES.match(cell, at)
+        colon = bool(m and m['colon'])
         if m:
             where = int(m['a']), int(m['b'] or m['a'])
             if not 1 <= where[0] <= where[1]:
@@ -1214,9 +1215,15 @@ def read_places(cell):
                 return None
             where = (m['heading'],)
         file = m['file'] or file
-        out.append((file, *where))
+        out.append(((file, *where), colon))
         at = m.end()
     return out or None
+
+
+def read_places(cell):
+    """Every place in a `Line(s)` cell, as read_place() gives them, or None."""
+    places = cell_places(cell)
+    return places and [place for place, _ in places]
 
 
 def citations(review):
@@ -1356,23 +1363,26 @@ def check_evidence(review, rows, artifacts, require, failures):
 
 
 def check_places(rows, artifacts, failures):
-    """No `Line(s)` cell is empty, and none cites a line outside its artifact.
+    """The `Line(s)` cells that cannot be right. Returns the notes (#77).
 
     PROMPT.md gives two forms, `file:line` and `file § heading`. Up to 0.5.2 it
-    does not say how to list several places or write a range, and PLAN also
-    allows a paragraph reference in no set form. Nothing here can tell a sound
-    cell in a form of its own from a meaningless one, nor where a heading ends.
-    So a cell with a `§` is read only as one `file § heading`, and each cell that
-    is not read passes with a note that it was not checked. Only an empty one
-    fails for its form. Returns the notes (#77).
+    does not say how to list several places, write a range or end a heading, and
+    PLAN allows a section or paragraph reference in no set form. So a cell fails
+    only when no sound reading of it exists, given the supplied artifacts: it is
+    empty, or a line after a colon is past the end of every file it can mean.
+    Whatever else cannot be checked passes with a note that says so. A cell with
+    a `§` is read only as one `file § heading`, and never fails.
     """
     notes, absent = [], {}
-    files = {os.path.basename(name) for name in artifacts}
+    several = len({os.path.basename(name) for name in artifacts}) > 1
+    # The most lines an editor could count: a lone carriage return ends one too.
+    last = {name: max(len(lines), len('\n'.join(lines).splitlines()))
+            for name, (_, lines) in artifacts.items()}
     for row in rows:
         fid, cell = row[0], row[3]
-        places = read_places(cell)
-        if '§' in cell and not (places and len(places) == 1 and len(places[0]) == 2
-                                and places[0][0]):
+        places = cell_places(cell)
+        if '§' in cell and not (places and len(places) == 1 and len(places[0][0]) == 2
+                                and places[0][0][0]):
             places = None
         if places is None:
             if not cell.strip():
@@ -1383,21 +1393,28 @@ def check_places(rows, artifacts, failures):
             continue
         if not artifacts:
             continue
-        for file, *where in places:
-            if file is None and len(files) > 1:
-                failures.append(f'{fid}: Line(s) names no file, and more than one '
-                                f'was supplied: {cell[:40]!r}')
-                break
-            # A short path can name the copy of each cycle. The place has to be
-            # in one of them; which one, the cell does not say.
-            named = (named_artifacts(file, artifacts) if file else
-                     [(name, lines) for name, (_, lines) in artifacts.items()])
+        nameless = False
+        for (file, *where), colon in places:
+            # A short path can name the copy of each cycle, and a line with no
+            # file any of the artifacts. The place has to be in one of them;
+            # which one, the cell does not say.
+            named = [name for name, _ in named_artifacts(file, artifacts)] if file else list(last)
             if not named:
                 absent.setdefault(file, {})[fid] = None
-            elif len(where) == 2 and all(where[1] > len(lines) for _, lines in named):
+            elif len(where) == 2 and all(where[1] > last[name] for name in named):
                 cited = '-'.join(map(str, dict.fromkeys(where)))
-                failures.append(f'{fid}: Line(s) cites {cited}, outside ' + ' and '.join(
-                    f'{name} (1-{len(lines)})' for name, lines in named))
+                ends = ' and '.join(f'{name} (1-{last[name]})' for name in named)
+                if colon:
+                    failures.append(f'{fid}: Line(s) cites {cited}, outside {ends}')
+                else:
+                    # It can be the number of a section.
+                    notes.append(f'{fid}: Line(s) has {cited} with no colon, which is no line of '
+                                 f'{ends}, so it was not checked')
+            elif not file and several:
+                nameless = True
+        if nameless:
+            notes.append(f'{fid}: Line(s) names no file, and more than one was supplied, '
+                         f'so it was not checked: {cell[:40]!r}')
     return notes + [f'Line(s) cites {file}, not among the supplied artifacts, '
                     f'so it was not checked: {", ".join(fids)}' for file, fids in absent.items()]
 

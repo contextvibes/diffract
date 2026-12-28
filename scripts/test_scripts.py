@@ -1160,8 +1160,8 @@ class Fixtures(unittest.TestCase):
     def test_77_a_line_outside_the_artifact_is_named(self):
         lines = len(read(SEEDED_ARTIFACT).split('\n'))
         spec = 'semver-2.0.0-seeded.md'
-        for cell, cited in ((f'{spec}:8400-8500', '8400-8500'), (f'{spec}:84, {lines + 1}', f'{lines + 1}'),
-                            (f'{spec}:84-{lines + 1}', f'84-{lines + 1}'), ('9000', '9000')):
+        for cell, cited in ((f'{spec}:8400-8500', '8400-8500'), (f'{spec}:84, :{lines + 1}', f'{lines + 1}'),
+                            (f'{spec}:84-{lines + 1}', f'84-{lines + 1}'), (':9000', '9000')):
             with self.subTest(cell):
                 code, out = self.cell_77(cell)
                 self.assertEqual(code, 1, out)
@@ -1196,6 +1196,40 @@ class Fixtures(unittest.TestCase):
                 self.assertEqual(code, 0, out)
                 self.assertIn('NOTE: SUB-2: Line(s) could not be read as places, so it was '
                               f'not checked: {cell[:40]!r}', out)
+
+    def test_77_a_number_with_no_colon_passes_with_a_note(self):
+        lines, spec = len(read(SEEDED_ARTIFACT).split('\n')), 'semver-2.0.0-seeded.md'
+        for cell, cited in (('1201', '1201'), ('1201-1210', '1201-1210'), (f'{spec}:84, 1201', '1201')):
+            with self.subTest(cell):
+                code, out = self.cell_77(cell)
+                self.assertEqual(code, 0, out)
+                self.assertEqual(out.count('NOTE: '), 1, out)
+                self.assertRegex(out, rf'NOTE: SUB-2: Line\(s\) has {cited} with no colon, which is no line of '
+                                      rf'.*{spec} \(1-{lines}\), so it was not checked')
+
+    def test_77_a_short_path_names_the_file_it_was_checked_against(self):
+        docs = os.path.join(self.tmp.name, 'docs', 'README.md')
+        os.makedirs(os.path.dirname(docs))
+        with open(docs, 'w') as handle:
+            handle.write('one\ntwo')
+        text = read(SEEDED).replace(self.CITE_77, '| SUB-2 | Subtract | 1 | README.md:500 |', 1)
+        code, out = run('check_review.py', self.write('readme.md', text), '--artifact', SEEDED_ARTIFACT,
+                        '--artifact', docs)
+        self.assertEqual(code, 1, out)
+        self.assertIn(f'FAIL: SUB-2: Line(s) cites 500, outside {docs} (1-2)', out)
+
+    def test_77_a_lone_carriage_return_ends_a_line(self):
+        sys.path.insert(0, SCRIPTS)
+        try:
+            import check_review
+        finally:
+            sys.path.pop(0)
+        for text, last in (('a\rb\rc', 3), ('a\r\nb\r\nc', 3), ('a\nb\n', 3)):
+            artifacts = {'a.md': (['a.md'], text.split('\n'))}
+            for line, count in ((last, 0), (last + 1, 1)):
+                failures = []
+                check_review.check_places([['SUB-1', '', '1', f'a.md:{line}']], artifacts, failures)
+                self.assertEqual(len(failures), count, (text, line, failures))
 
     def test_77_a_cell_with_a_heading_never_fails(self):
         # Every row of up to four parts with a `§` in it, whatever it says.
@@ -1277,23 +1311,28 @@ class Fixtures(unittest.TestCase):
         text = read(SEEDED).replace('| semver-2.0.0-seeded.md:', '| artifacts/semver-2.0.0-seeded.md:')
         cite = self.CITE_77.replace('semver', 'artifacts/semver')
         self.assertIn(cite, text)
+        nameless = 'names no file, and more than one was supplied, so it was not checked: '
         for second, cell, want in (
                 (short, 'semver-2.0.0-seeded.md:84', None), (short, ':84', None),
                 (short, 'cycle-2/semver-2.0.0-seeded.md:84', 'cites 84, outside '),
                 (short, 'semver-2.0.0-seeded.md:9000', 'cites 9000, outside '),
                 (other, 'semver-2.0.0-seeded.md:84', None),
-                (other, ':84', "names no file, and more than one was supplied: ':84'"),
-                (other, ':84, 85', "names no file, and more than one was supplied: ':84, 85'")):
+                (other, ':84', nameless + "':84'"), (other, '84-85', nameless + "'84-85'"),
+                (other, ':84, 85; :90', nameless + "':84, 85; :90'"),
+                (other, ':9000', 'cites 9000, outside ')):
             with self.subTest(cell, second=second):
                 review = self.write('several.md', text.replace(cite, f'| SUB-2 | Subtract | 1 | {cell} |'))
                 # The longer copy may stand first or last.
                 for first, last in ((SEEDED_ARTIFACT, second), (second, SEEDED_ARTIFACT)):
                     code, out = run('check_review.py', review, '--artifact', first, '--artifact', last)
-                    self.assertEqual(code, 1 if want else 0, out)
-                    self.assertIn(f'FAIL: SUB-2: Line(s) {want}' if want else 'all checks pass', out)
-                    self.assertEqual(out.count('FAIL: '), 1 if want else 0, out)
-                    if cell == 'semver-2.0.0-seeded.md:9000':
-                        self.assertRegex(out, r'outside .*seeded\.md \(1-\d+\) and .*seeded\.md \(1-\d+\)')
+                    fails = bool(want) and want.startswith('cites')
+                    self.assertEqual(code, int(fails), out)
+                    self.assertEqual(out.count('FAIL: '), int(fails), out)
+                    self.assertEqual(out.count('NOTE: '), int(bool(want) and not fails), out)
+                    if want:
+                        self.assertIn(f'{"FAIL" if fails else "NOTE"}: SUB-2: Line(s) {want}', out)
+                    if cell in ('semver-2.0.0-seeded.md:9000', ':9000'):
+                        self.assertRegex(out, r'outside .*\.md \(1-\d+\) and .*\.md \(1-\d+\)')
 
     # -- issue #47: no failure state survives between calls ----------------
 
