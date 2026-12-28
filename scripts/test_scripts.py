@@ -1110,6 +1110,8 @@ class Fixtures(unittest.TestCase):
                 ('84 and a.md:90', None), ('84-90 to a.md:3', None), ('1 intro.md:12', None),
                 ('./1 intro.md:12', [('./1 intro.md', 12, 12)]), ('2024-01 notes.md:12', None),
                 ('2024-01-02 notes.md:12', [('2024-01-02 notes.md', 12, 12)]),
+                ('a.md § Q &amp; A; b.md § x &lt; &#121; 7', [('a.md', 'Q &amp; A'), ('b.md', 'x &lt; &#121; 7')]),
+                ('a.md § R &D; b.md:3', [('a.md', 'R &D'), ('b.md', 3, 3)]), ('a&amp;b.md:3', None),
                 ('a.md § A;B', [('a.md', 'A;B')]), ('a.md :12', None), ('a.md::12', None),
                 (', a.md:12', None), ('a.md:' + '1' * 5000, None), ('a.md:12:5', None)):
             with self.subTest(cell):
@@ -1160,7 +1162,7 @@ class Fixtures(unittest.TestCase):
             self.assertEqual(failures, [])
 
     def test_77_what_a_cell_is_told(self):
-        spec, lines = 'semver-2.0.0-seeded.md', len(read(SEEDED_ARTIFACT).split('\n'))
+        spec, lines = 'semver-2.0.0-seeded.md', len(read(SEEDED_ARTIFACT).splitlines())
         for cell in (f'{spec}:84', f'{spec}:1-{lines}', f'{spec}:84, 90; {spec}:7', '84', ':84-85', f'`{spec}:84`',
                      f'{spec} § Summary', f'{spec} § Summary; § Goals', '§ Summary'):
             with self.subTest(cell):
@@ -1184,6 +1186,20 @@ class Fixtures(unittest.TestCase):
                 (note,) = re.findall('NOTE: .*', out)
                 self.assertTrue(note.startswith(f'NOTE: SUB-2: Line(s) is read as line {cited}, past the end of '), note)
                 self.assertTrue(note.endswith(f'{spec} (1-{lines}): {cell[:40]!r}'), note)
+
+    def test_77_a_file_ends_at_its_last_line(self):
+        # With and without a newline at the end, and with Windows line ends.
+        check_review = self.module_77()
+        for text, last in (('a\nb\n', 2), ('a\nb', 2), ('a\n\n', 2), ('a\r\nb\r\n', 2), ('a', 1)):
+            for exact in (False, True):
+                with self.subTest(text, exact=exact):
+                    failures, artifacts = [], {'a.md': (['a.md'], text.split('\n'))}
+                    def told(line):
+                        rows = [['SUB-1', 'Subtract', '1', f'a.md:{line}']]
+                        return check_review.check_places(rows, artifacts, exact, failures) + failures
+                    self.assertEqual(told(last), [])
+                    self.assertEqual(told(last + 1), [f"SUB-1: Line(s) is read as line {last + 1}, past the end of "
+                                                      f"a.md (1-{last}): 'a.md:{last + 1}'"])
 
     def test_77_with_more_than_one_artifact(self):
         # In a folder of its own: the other rows and quotes name the published
@@ -1315,6 +1331,27 @@ class Fixtures(unittest.TestCase):
             del out[at][key]
         return self.block_43(out)
 
+    def test_43_the_template_is_a_block_the_script_reads(self):
+        block = read(os.path.join(ROOT, 'PROMPT.md')).split('```json diffract-index\n')[1].split('```')[0]
+        row = ('SUB-1', 'Subtract', 1, 'src/app.py:12-14', 'Minor', 'Fix', 'The claim, word for word as in the table.', 'High')
+        self.assertEqual(self.faults_43(f'```json diffract-index\n{block}```\n', rows=(row,)), [])
+
+    def test_43_a_row_of_the_wrong_width_is_not_called_missing(self):
+        row = ('SUB-1', 'Subtract', 1, 'a.md:3', 'Minor', 'Fix', 'One | two.', 'High')
+        entry = dict(id='SUB-1', lens='Subtract', cycle=1, lines=[{'file': 'a.md', 'from': 3, 'to': 3}],
+                     severity='Minor', verdict='Fix', claim='One | two.', confidence='High')
+        self.assertEqual(self.faults_43(self.block_43([entry]), rows=(row,)), [])
+        # Nor is a row of another table below the block a finding.
+        block = self.block_43(self.ENTRIES_43)
+        self.assertEqual(self.faults_43(block, below='\n| a | b |\n|---|---|\n| 1 | 2 |\n'), [])
+
+    def test_43_a_mark_escaped_in_a_file_name_and_a_space_after_the_opener(self):
+        row = ('SUB-1', 'Subtract', 1, 'src/\\*.md:3', 'Minor', 'Fix', 'One.', 'High')
+        entry = dict(id='SUB-1', lens='Subtract', cycle=1, lines=[{'file': 'src/*.md', 'from': 3, 'to': 3}],
+                     severity='Minor', verdict='Fix', claim='One.', confidence='High')
+        block = self.block_43([entry]).replace('diffract-index\n', 'diffract-index  \n', 1)
+        self.assertEqual(self.faults_43(block, rows=(row,)), [])
+
     def test_43_a_block_that_agrees_passes(self):
         self.assertEqual(self.faults_43(self.block_43(self.ENTRIES_43)), [])
         self.assertEqual(self.faults_43(self.block_43([]), rows=()), [])
@@ -1339,12 +1376,12 @@ class Fixtures(unittest.TestCase):
 
     def test_43_what_follows_prompt_to_the_letter_passes(self):
         # File names, headings and claims that PROMPT.md allows, however odd.
-        files = ('a.md', 'my docs/c d.md', './1 intro.md', './2026-10 plan.md', './84', './§1.md', './1: x.md',
+        files = ('a.md', 'my docs/c d.md', './1 intro.md', './2026-10 plan.md', './84', './§1.md', './1: x.md', './:x.md',
                  '2026-10-05-plan.md', '2026-10-05 plan.md', '12a.md', '1.md', '#1.md', 'C:\\x\\e.md', 'a:b.md', 'a(1).md',
                  'R&D.md', '_x_.md', '[id].tsx', '*.md', '.env', 'a§b.md', '文档.md', 'a|b.md', '../up.md', 'LICENSE',
                  'a.md and b.md')
         headings = ('Goals', '1.2 Scope', 'Step 3:12', 'A, B and 4', '`run` *now*', 'C:\\new', 'A § B', '&lt;x&gt;', 'a|b', '40',
-                    'A;B', 'b.md:4', '\\_init\\_', 'end;', '🛡️ Shield')
+                    'A;B', 'Q &amp; A', 'b.md:4', '\\_init\\_', 'end;', '🛡️ Shield')
         claims = ('`<x>` *is* **2** \\* 3', 'a|b and `c|d`', 'C:\\new "q" “q”', '&lt; &amp;lt; <br>', '\\ \\\\ \\| \\n \\u0041',
                   '[a](b.md) ~~x~~ {} 5 < 6', 'é — 🛡️\u00a0x')
         rows, entries = [], []
@@ -1414,8 +1451,9 @@ class Fixtures(unittest.TestCase):
                 ('```json diffract-index\n```\n', 'index block is not valid JSON: '),
                 (self.block_43(self.ENTRIES_43, made_by='x'), shape),
                 (self.block_43(self.ENTRIES_43, findings={}), shape),
+                (self.block_43(self.ENTRIES_43, format='1'), 'index block: format "1" is not one this script knows (1)'),
                 (self.block_43(self.ENTRIES_43, format=2), 'index block: format 2 is not one this script knows (1)'),
-                (self.block_43(self.ENTRIES_43, format=True), 'index block: format True is not one'),
+                (self.block_43(self.ENTRIES_43, format=True), 'index block: format true is not one'),
                 (good[:-4], 'the index block is never closed')):
             with self.subTest(fault):
                 (found,) = self.faults_43(block)
@@ -1448,10 +1486,11 @@ class Fixtures(unittest.TestCase):
         for block, above, below, fault in (
                 ('', '', '', none + 'write one below the table'),
                 (good.replace('json diffract-index', 'json'), '', '',
-                 none + "a fence opens with '```json', and its first line must be ```json diffract-index"),
+                 none + "a fence opens with '```json', and its first line must be ```json diffract-index, with nothing before it"),
                 (good.replace('json diffract-index', 'JSON diffract-index'), '', '',
                  none + "a fence opens with '```JSON diffract-index', and its first line must be"),
                 (good.replace('```json diffract-index', '```'), '', '', none + "a fence opens with '```', and"),
+                ('  ' + good, '', '', none + "a fence opens with '  ```json diffract-index', and"),
                 ('````markdown\n' + good + '````\n', '', '',
                  none + 'there is one inside another fence, which GitHub shows as text'),
                 ('## APPENDIX\n\n' + good, '', '', none + 'there is one under another heading'),
@@ -1559,6 +1598,7 @@ class Fixtures(unittest.TestCase):
                 code, out = run('check_review.py', review, '--no-artifact')
                 self.assertEqual(code, 0, out)
                 self.assertIn('NOTE: SUB-1: Line(s) is not read as', out)
+                self.assertIn('as the table, except the places of a row whose Line(s) cell a NOTE says is not read; ', out)
         review = self.write('web.md', text.replace(cite, 'Subtract | 1 | accesslog.go:18 |'))
         code, out = run('check_review.py', review, '--no-artifact')
         self.assertEqual(code, 1, out)

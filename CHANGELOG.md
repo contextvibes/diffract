@@ -36,7 +36,7 @@ when both can be read:
   any other form fails, `banana` as well as a paragraph reference, which PLAN no
   longer offers, and so does a line past the end of its file. A line with no file
   beside a second supplied file still gets a `NOTE:`, because that file can be a
-  source;
+  source. The newline that ends a file no longer counts as a line of its own;
 - an ID is used once in a review. `check_review.py` passed two findings under one
   ID, and nothing could then tell which of them a quote belonged to (#84). This
   too holds from 0.6.0, or for an older review that has a block;

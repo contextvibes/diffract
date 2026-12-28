@@ -655,7 +655,7 @@ In this column a file's name holds no comma, no semicolon, no ` § ` and no
 colon before a digit, and does not end in a slash, a backslash or a colon. A
 script could not tell such a name from a list of places. For the same reason,
 write `./` before a name that is only a number or a range, begins with one and
-then a space or a colon, or begins with `§`: `./1 intro.md`,
+then a space or a colon, or begins with `§` or a colon: `./1 intro.md`,
 `./2026-10 plan.md`. A heading that holds `; ` cannot be cited here; cite its
 lines.
 
@@ -665,21 +665,23 @@ written as shown, and it stands inside no other fence. `format` is always 1.
 `findings` holds one entry per row, with the eight fields shown and no
 others; it is `[]` when nothing was raised.
 
-- `lens` is the name without its icon; `cycle` is a number. No field but
-  `claim` and `lines` carries bold or backticks.
+- `lens` is the name without its icon; `cycle` is a number. In the block, only
+  `claim` and `lines` may hold bold or backticks.
 - `lines` has one object per place: `file`, `from` and `to`, or `file` and
   `heading`. `from` and `to` are numbers, equal for a single line. `file` is
-  written in every object, as the table writes it; it is left out only if the
-  table's row names no file.
-- `claim` is the table's sentence, word for word, backticks included. Inside
-  JSON a `"` is written `\"` and a `\` is written `\\`. A `\|` in the table is
-  a plain `|` here.
+  spelled as in the table and written in every object, also where the table
+  leaves it out: `a.md:1, 3` gives two objects with `"file": "a.md"`. Only when
+  the table's row names no file at all, it is left out.
+- `claim` is the table's sentence, word for word, backticks included.
+- In every field, a `\|` in the table is a plain `|` here. Inside JSON a `"`
+  is written `\"` and a `\` is written `\\`.
 
 The table and the block must say the same. When they differ the review fails,
 and neither is right by rule: look at the finding again and correct the one
 that is wrong. Not compared are the order of rows and of places, a lens's
-icon, and in a claim or heading `*`, backticks, a backslash before
-punctuation, HTML codes such as `&lt;`, and repeated spaces.
+icon, `*` and backticks in a claim, heading or file name, and in a claim or
+heading a backslash before punctuation, HTML codes such as `&lt;`, and
+repeated spaces.
 
 A literal `|` inside a cell of any table in the review — this index, the
 Scorecard, a lens table — is written `\|`, as Markdown table syntax requires;

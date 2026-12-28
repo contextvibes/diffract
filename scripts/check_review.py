@@ -6,7 +6,8 @@ missing or misordered lens sections, nothing-found lenses without cognitive
 anchoring, a missing CHECK table or competing-hypotheses block, missing
 mandated sections, illegal verdict or severity values, Scorecard rows that
 are absent, repeated, not in the template or in disagreement with the
-Findings Index, index rows with an empty `Line(s)` cell or a line outside the artifact,
+Findings Index, index rows with an empty `Line(s)` cell or, from 0.6.0, one that
+holds anything but places in the artifact,
 an index block that is missing or says something else than the table,
 and Evidence quotes that do not appear verbatim at the place they cite.
 
@@ -1208,7 +1209,7 @@ def read_place(text):
 # `84 and a.md:90` each give the last line of a file with an odd name, and line
 # 84 is lost without a word. A file that is really called `1 intro.md` can be
 # cited as `./1 intro.md`.
-CELL_FILE = r'(?P<file>(?!\d+(?:[-–]\d+)?[\s:])[^\s§:,;](?:(?! § |:\d)[^,;])*?(?<![\s:/\\]))'
+CELL_FILE = r'(?P<file>(?!\d+(?:[-–]\d+)?[\s:])[^\s§:,;](?:(?! § |:\d)[^,;\0])*?(?<![\s:/\\]))'
 CELL_LINES = re.compile(r'(?:' + CELL_FILE + r'?:)?(?P<a>\d{1,9})(?:[-–](?P<b>\d{1,9}))?\s*(?:[,;]\s*|$)')
 CELL_HEADING = re.compile(r'(?:' + CELL_FILE + r' )?§ \s*(?P<heading>\S(?:.*?\S)??)\s*(?:;\s+|$)')
 
@@ -1222,7 +1223,10 @@ def read_places(cell):
     a place: a caller names such a cell, because reading the rest of it would
     drop that part silently (issue #78).
     """
-    out, at, file, cell = [], 0, None, cell.strip()
+    # The `;` of an HTML code such as `&amp;` ends no heading.
+    cell = re.sub(r'&#?\w+;', lambda m: m[0] if html.unescape(m[0]) == m[0]
+                  else m[0][:-1] + '\0', cell.strip())
+    out, at, file = [], 0, None
     while at < len(cell):
         m = CELL_LINES.match(cell, at)
         if m:
@@ -1233,7 +1237,7 @@ def read_places(cell):
             m = CELL_HEADING.match(cell, at)
             if not m:
                 return None
-            where = (m['heading'],)
+            where = (m['heading'].replace('\0', ';'),)
         file = m['file'] or file
         out.append((file, *where))
         at = m.end()
@@ -1394,6 +1398,8 @@ def check_places(rows, artifacts, exact, failures):
     notes, absent = [], {}
     doubts = failures if exact else notes
     several = len({os.path.basename(name) for name in artifacts}) > 1
+    # The newline that ends a file starts no line of its own.
+    ends_at = {name: len(lines) - (lines[-1] == '') for name, (_, lines) in artifacts.items()}
     for row in rows:
         fid, cell = row[0], row[3]
         places = read_places(cell)
@@ -1410,13 +1416,13 @@ def check_places(rows, artifacts, exact, failures):
         for file, *where in dict.fromkeys(places):
             # A short path can name the copy of each cycle, and a line with no
             # file can be in any artifact.
-            named = (named_artifacts(file, artifacts) if file else
-                     [(name, lines) for name, (_, lines) in artifacts.items()])
+            named = ([name for name, _ in named_artifacts(file, artifacts)] if file else
+                     list(artifacts))
             if not named:
                 absent.setdefault(file, {})[fid] = None
-            elif len(where) == 2 and all(where[1] > len(lines) for _, lines in named):
+            elif len(where) == 2 and all(where[1] > ends_at[name] for name in named):
                 cited = '-'.join(map(str, dict.fromkeys(where)))
-                ends = ' and '.join(f'{name} (1-{len(lines)})' for name, lines in named)
+                ends = ' and '.join(f'{name} (1-{ends_at[name]})' for name in named)
                 doubts.append(f'{fid}: Line(s) is read as line {cited}, past the end of '
                               f'{ends}: {cell[:40]!r}')
     return notes + [f'Line(s) cites {file[:80]!r}, not among the supplied artifacts, '
@@ -1453,10 +1459,10 @@ def find_index_block(review):
         if any(line.strip() == INDEX_BLOCK for line in lines[first + 1:last]):
             return [], 'there is one inside another fence, which GitHub shows as text'
     for first, last in here:
-        opener, inner = lines[first].strip(), '\n'.join(lines[first + 1:last])
+        opener, inner = lines[first].rstrip(), '\n'.join(lines[first + 1:last])
         if re.search('json|diffract', opener, re.I) or inner.lstrip().startswith('{'):
             return [], (f'a fence opens with {opener[:40]!r}, and its first line '
-                        f'must be {INDEX_BLOCK}')
+                        f'must be {INDEX_BLOCK}, with nothing before it')
     return [], 'there is one under another heading' if exact else None
 
 
@@ -1535,7 +1541,7 @@ def block_entries(review, block, vocab, failures):
         return None
     span = heading_span(lines, 'FINDINGS INDEX', level=2, prefix=True)
     table = row_cells(index_table(review).split('\n'))
-    if any(cells for at, cells in enumerate(table, span[0] + 1) if at > last):
+    if not any(cells for at, cells in enumerate(table, span[0] + 1) if at < first):
         failures.append('the index block is above the table, expected below it')
         return None
     try:
@@ -1556,7 +1562,7 @@ def block_entries(review, block, vocab, failures):
                         'and nothing else')
         return None
     if type(data['format']) is not int or data['format'] != vocab['index_format']:
-        failures.append(f'index block: format {str(data["format"])[:20]} is not one this '
+        failures.append(f'index block: format {json.dumps(data["format"])[:20]} is not one this '
                         f'script knows ({vocab["index_format"]})')
         return None
 
@@ -1604,7 +1610,11 @@ def table_entries(review, vocab):
     rows, _, _, heads, _ = table_parts(index_table(review))
     entries = {}
     for cells in rows:
-        if is_header(cells, heads) or len(cells) != 8 or unescape(cells[0]) == 'ID':
+        if is_header(cells, heads) or unescape(cells[0]) == 'ID':
+            continue
+        if len(cells) != 8:
+            # index_rows() names it. Its values are in the wrong columns.
+            entries.setdefault(plain(cells[0]), None)
             continue
         # Read from the raw cell: unescape() would leave the backslash of `\*`.
         raw = [cell.replace('\\|', '|') for cell in cells]
@@ -1638,12 +1648,12 @@ def check_index_block(review, rows, vocab, failures):
         return True
     table = table_entries(review, vocab)
     failures.extend(f'{fid}: in the index table, not in the index block'
-                    for fid in table if fid not in entries)
+                    for fid, row in table.items() if row and fid not in entries)
     for fid, entry in entries.items():
         if fid not in table:
             failures.append(f'{fid}: in the index block, not in the index table')
             continue
-        for key, said in (entry or {}).items():
+        for key, said in (entry or {}).items() if table[fid] else ():
             told = table[fid][key]
             # None is a cell that already failed for what it holds, or in an
             # older review one that got a note.
@@ -1782,7 +1792,9 @@ def main():
     evidence = ('' if args.no_artifact else
                 'every Evidence quote verbatim at its citation; ')
     block = ('no ID used twice; the index block below the table saying the same '
-             'as the table; ' if has_block else '')
+             'as the table'
+             + ('' if exact else ', except the places of a row whose Line(s) cell a NOTE '
+                                 'says is not read') + '; ' if has_block else '')
     lines = ('no Line(s) cell empty; ' if args.no_artifact else
              'no Line(s) cell empty, and each line read from one inside an '
              'artifact it can mean, except where a NOTE names the cell; ')
