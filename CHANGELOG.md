@@ -14,134 +14,99 @@ never cut as a release; v0.2.0 is the first tagged version.
 A pushed `vX.Y.Z` tag publishes the GitHub Release from that version's entry
 here, by `scripts/release_notes.py` in `.github/workflows/release.yml`.
 
-## [Unreleased]
+## [0.6.0] — 2026-12-28
 
-**A review ends with its Findings Index as data.** Below the table stands a block,
-`json diffract-index`, that repeats its rows as JSON, so a tool can read the
-findings without parsing Markdown (#43). A reviewer with no scripts writes it by
-hand, and `PROMPT.md` says how. `check_review.py` fails a review in which the two
-differ, and names the row and the field; only a difference in `Line(s)` is a note.
-Neither side is right by rule, because a script cannot know which one the reviewer
-meant.
+**A review made under 0.6.0 needs a block of JSON below its Findings Index.** The
+block repeats the rows of the table, so a tool can read the findings without
+parsing Markdown (#43). `check_review.py` fails a review that lacks it. A review
+that names an older version in its `Instrument` row needs none.
 
-`render_scorecard.py --index-block` writes the block from the finished table, if the
-review has none, and exits 1 as for any change. It refuses, with exit 2, where it
-would have to choose for the reviewer: a block that differs from the table in
-more than `Line(s)` or cannot be read, and a `Line(s)` cell that it cannot read as
-places.
+What a reviewer does differently:
 
-The block is asked for from 0.6.0. An older review passes without one, so the two
-frozen 0.3.0 reviews stay as they are: they are evidence of what that version
-produced, and editing them would destroy it. `examples/web-service.md` carries a
-block. A review with a block also passes the scripts of 0.5.2.
+- write the block, by hand as `PROMPT.md` describes, or from the finished table
+  with `render_scorecard.py REVIEW.md --write --index-block`. The script does not
+  rewrite a block that is there, so after correcting the table, delete the block
+  and run it again;
+- in `Line(s)`, list several places as `PROMPT.md` shows, such as
+  `src/app.py:12-14, 40`, and cite only lines that exist. A finding about something
+  that is missing cites where it belongs, or line 1 of the file. Paragraph
+  references are gone, because no script can read them;
+- use each ID once in a review (#84);
+- leave a blank line under the Findings Index and the Scorecard. Without one, the
+  next line of text is a row of the table (#80).
 
-Three rules come with it, because the table and the block can only be compared
-when both can be read:
+**Use the scripts and `PROMPT.md` from the same release.** Given an older
+`PROMPT.md` with `--prompt`, `check_review.py` fails every review. The two
+published reviews of 0.3.0 pass with the new one as they are.
 
-- `PROMPT.md` now says how a `Line(s)` cell lists several places, and that a cited
-  line exists. The block names each place in fields of its own, so from 0.6.0 a
-  line past the end of its file fails. The cell is only compared: a file name or
-  heading can hold what separates two places, so where a script cannot tell that
-  both sides name the same places, a `NOTE:` shows them, for a person to judge.
-  A cell that names other places, or reads `banana`, gets that note too. PLAN no
-  longer offers paragraph references, which no script can read. A finding about
-  something that is missing cites where it belongs, or line 1. The newline that
-  ends a file no longer counts as a line of its own, and a file that ends its
-  lines with bare carriage returns no longer counts as one line;
-- an ID is used once in a review. `check_review.py` passed two findings under one
-  ID, and nothing could then tell which of them a quote belonged to (#84). This
-  too holds from 0.6.0, or for an older review that has a block;
-- a `Cycle` cell is a whole number from 1. Any text passed (#85). This holds for
-  every review: `PROMPT.md` has said since 0.2.4, when the column came, that it
-  holds the cycle.
+**The table and the block have to say the same.** Where they differ, the review
+fails, and the message names the row and the field. Neither side is right by
+rule, because a script cannot know which one the reviewer meant. `PROMPT.md` says
+what is not compared, such as the order of the rows.
 
-`PROMPT.md` also asks for a blank line under the Findings Index and the Scorecard.
-Without one the next line of text is a row of the table, on GitHub and, since
-0.5.2, for the scripts (#80).
+`Line(s)` is the exception. A file name or a heading can hold a comma or a
+semicolon, so a script cannot always tell where one place ends. Unless it is sure
+that both sides name the same places, it prints a `NOTE:` with what to compare, and
+the review can still pass. Read those notes: a cell that plainly names another line
+gets no more than that. In a review that names 0.6.0 or later, a line in the block
+does fail if the file it names was supplied and has no such line. If several
+supplied files fit the name, it fails only if none of them has the line.
 
-`docs/calibration.md` told reviewers to stop at CHECK, but the index is written
-after it, so a run read literally had none. It now says to finish the review and
-fix nothing. Its template no longer asks for a second rating of each finding:
-`Confidence` is the forecast that is scored, and nothing used the other.
+**A review that passed the scripts of 0.5.2 can fail these, whatever version it
+names.** `check_review.py` now refuses:
 
-**Code under a list item no longer hides the rest of a review.** Under a list,
-the scripts took any indented `~~~` or ```` ``` ```` for the start of a fence. One
-that stands four columns or more past its item's text is code on GitHub and
-needs no closing line, so a sound review failed for a section that was there.
-0.5.2 brought this in with the fix for #65. The scripts now measure from where
-the text of the innermost open item begins, so such a line is read as code and a
-fence that belongs to an item still counts as one (#82).
+- an empty `Line(s)` cell (#77), and a `Cycle` cell that is not a whole number from
+  1 (#85). Any other doubt about a `Line(s)` cell is a note at most in an older
+  review;
+- a block in an older review that disagrees with its table in more than `Line(s)`,
+  or an ID used twice in an older review that has a block;
+- a block in an older review that is not valid JSON, lacks a field or has an empty
+  `lines`;
+- a quote from a path with a space in it, if the quote is wrong, its finding is not
+  in the index, or the path fits two supplied files. Such quotes went unread (#79);
+- with `--no-artifact`, any quote from a path with a space, and any quote under a
+  line that only ends like a citation, such as `it ran at 10:30`. A sound review
+  can fail for this; supply its files with `--artifact`;
+- a fence under a list item whose content or closing line stands further left than
+  the item's text. Indent both with it (#82);
+- a quote of a whole file as its line 1, if that file ends its lines with bare
+  carriage returns. Its lines are now counted.
 
-Two other fences under a list are now read as GitHub reads them: one that opens
-on the item's own line, as in `` 1. ```bash ``, and one with no closing line,
-which ends where the item does. Each made a sound review fail the same way.
+`score_seeds.py` counts every place in a `Line(s)` cell, not only the first (#78).
+It refuses a cell in which a place could be lost unseen: one with text after or
+between the places, a backward range, a line 0, a heading beside a line, or a slip
+such as `a.md :84`. It also refuses a file name that holds a comma or a semicolon,
+or that begins with a number and a space; cite `1 intro.md` as `./1 intro.md`.
 
-One shape that passed 0.5.2 can fail now: a fence under a list item whose
-content or closing line stands further left than the item's text. GitHub ends
-the item and the fence at that line, and takes the closing line for a new fence.
-Indent both with the item.
+Some sound reviews that failed pass now: those that quote from a path with a
+space, those with a code block or a fence under a list item, and those of a file
+that ends its lines with bare carriage returns. All these shapes come from running
+the scripts of both versions on altered copies of good reviews. There may be more.
 
-**A quote from a path with a space is read.** `check_review.py` read a cited path
-only up to its first space, so a quote from `my docs/spec.md` was not seen at
-all, and the review failed with `Integrity requires a quote block, none found`.
-It is now read and checked in both citation forms, `path:line` and
-`path § Heading` (#79). A sentence such as `it contradicts spec.md § Goals` ends
-like a citation too, so a path with a space counts only if it names a supplied
-artifact. If it names none, the output says that the line was not read as a
-quote, and the review fails if Integrity requires a quote and the finding has no
-other. With `--no-artifact` the two cannot be told apart: any quote under a line
-that ends like a citation, `it ran at 10:30` included, counts as one that cannot
-be verified, and the review is refused.
+`docs/calibration.md` now says to finish the review and fix nothing. It used to
+say stop at CHECK, but the index is written after that. Its template no longer
+asks for a second rating of each finding.
 
-**The seed score counts every place a finding cites.** `score_seeds.py` kept only
-the first line or range of a `Line(s)` cell, so a finding that names the seeded
-line second did not count, and the score could be too low. It now matches each
-place in cells such as `spec.md:12-14, 40` and `spec.md:12; spec.md:84` (#78).
+`examples/web-service.md` carries a block and moves to 0.6.0. The two reviews of
+the Semantic Versioning text stay at 0.3.0: each is pinned to its artifact by hash,
+and editing one would end its use as evidence.
 
-A cell with anything else in it is now named, and the review is not scored,
-because a place could be lost unseen. 0.5.2 scored these rows:
+Known gaps:
 
-- text around the places, as in `spec.md:84 and 90`, and any mark but a comma or
-  a semicolon between them. 0.5.2 used the first number after a colon;
-- a backward range or a line 0. No seed can be matched to the first;
-- a heading beside a line, or one that ends like a line: `spec.md § Step 3:12`
-  is a heading, not line 12, and no seed can be matched to a heading;
-- a file with no line before the next place, as in `a.md, b.md:84`;
-- a file whose name holds a comma, a semicolon or a colon and a digit, or begins
-  with a number and a space. Cite `1 intro.md` as `./1 intro.md`;
-- a slip in the marks: `a.md :84`, `a.md::84`, `a.md:84,,90` or `,a.md:84`, and a
-  line number of ten digits or more;
-- a number and a colon before a file, `84:b.md:3`, or a path that ends in a
-  slash, `docs/:84`.
+- a review that names an older version by mistake is not asked for a block;
+- a heading that itself reads as two places, such as `A; b.md:4`, can be written
+  as two places in the block, and no script says so;
+- a second block that is opened another way, with `~~~` or four backticks, is not
+  read, so nothing reports what it says;
+- a file whose real name holds a backtick is reported as not supplied, and its
+  lines are not checked;
+- an empty Evidence quote of the empty line after a file's last newline passes;
+- whether a cited heading exists is checked for Evidence, not for `Line(s)`.
 
-A line without a colon, such as `84-85`, was refused and is now read. A number
-that could be part of the next file's name can still be lost, as in
-`line 84 and b.md:3`, `(84) b.md:3` or `84/b.md:3`.
-
-**The `Line(s)` column is read.** `check_review.py` never looked at it, so an index
-row passed with any text there and nothing said so (#77). An empty cell fails
-now. In a review made before 0.6.0, every other doubt is a `NOTE:` that names the
-row, and the review still passes, `banana` and a line past the end of the file
-included:
-
-- a cell that is not read as `file:line` or `file § heading`, such as `banana`,
-  `spec.md:84 and 90` or `spec.md ¶ 3`;
-- a line past the end of every supplied file it can mean, as `spec.md:9000`;
-- a cell read with no file, when files with different names are given;
-- a file that is none of the supplied artifacts.
-
-These are not failures there, because `PROMPT.md` did not say how to list several
-places in this column, how to write a range in it or where a heading ends, and it
-allowed a section or paragraph reference in no set form. Each stricter rule that was
-tried failed some sound cell. So look at the cell a note names: it may be right.
-`SKILL.md` now says so too.
-
-Some things get no note. The script does not check whether a heading exists, and
-it does not see a line or a second file inside the text of one, as in
-`spec.md § Summary, line 9000`. Where several supplied files share a name, a line has
-to be in only one of them. And a cell can be read as something else that fits:
-`spec.md:1,201` as lines 1 and 201, or the `:2` in `spec.md:84; :2` as a line of
-`spec.md`.
+Not tested: a review made under 0.6.0 by a person or a model. This entry says
+nothing about whether reviews get better, and gives no results of a calibration
+test. Windows is untried. The rest of #43 stays deferred, and so do #22, #23 and
+#26, as described in the entry for 0.5.0.
 
 ## [0.5.2] — 2026-12-27
 

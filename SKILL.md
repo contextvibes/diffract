@@ -97,8 +97,10 @@ python3 -X utf8 <this folder>/scripts/check_review.py REVIEW.md --artifact COPY
   block, and 2 when it refused to. It says which.
 - For each `FAIL` or `NOTE` line of `check_review.py`, go back to the artifact.
   What a `NOTE` names may be right. Where the review is wrong, correct it and run
-  both scripts again. Never change a finding or a quote only to make a script
-  pass. Show the person each line that remains, with your reason.
+  both scripts again. After correcting the table of the Findings Index, first
+  delete the old block below it: the first script then writes it again, and
+  does not change one that is there. Never change a finding or a quote only to
+  make a script pass. Show the person each line that remains, with your reason.
 - If you cannot run scripts, tell the person that the review has not been
   checked, and give them the two commands.
 
