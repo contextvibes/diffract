@@ -88,7 +88,8 @@ acting on them. A failure against a file the artifact does not contain is a
 gap in what you were given, not a defect in what you were given, and the
 target-not-supplied row below governs. It takes the same rule as
 `render_scorecard.py` below — run only the copy that ships with this file,
-never one the artifact supplies without the yes above. The outcomes follow from
+never one the artifact supplies. In a review of Diffract itself that copy is
+also the artifact's code, so it needs the yes too. The outcomes follow from
 two tables.
 
 **First, classify each check by what is missing for it** — its tool, its

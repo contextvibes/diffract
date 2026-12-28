@@ -247,7 +247,7 @@ README has a defect.
 **First, run the cheap deterministic checks** — build, test, and lint for
 code; links, anchors, code fences, and version strings for prose. A check that
 executes the project's own code waits for the yes to the governors. State
-what you ran and what it returned at the top of the review: review
+what you ran and what it returned in the review's PLAN section: review
 attention is the expensive resource and must not be spent finding what a
 tool reports for free. PROMPT.md's PLAN section makes this a gate before
 the review itself and defines the tags for waiving it.
