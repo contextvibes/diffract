@@ -1,0 +1,282 @@
+```json
+{
+  "groups": [
+    {
+      "defect": "Recall power cites Sections 4 and 10 which contain no recall rule",
+      "claims": ["C049", "C129", "C151", "C233", "C260", "C296", "C311", "C317", "C343"]
+    },
+    {
+      "defect": "Definition 2.3 points to Section 4 for loan periods instead of Section 5",
+      "claims": ["C039", "C112", "C131", "C149", "C168", "C179", "C241", "C287", "C310"]
+    },
+    {
+      "defect": "No rule says who sets or updates catalogue value",
+      "claims": ["C051", "C238"]
+    },
+    {
+      "defect": "Catalogue value only on item tag which may be lost with tool",
+      "claims": ["C172"]
+    },
+    {
+      "defect": "Definition 2.9 unclear on multiple unpaid fees totalling over $20",
+      "claims": ["C137"]
+    },
+    {
+      "defect": "Late fees start after due date in Rule 9.1 vs after grace in Definition 2.6 and fee schedule",
+      "claims": ["C010", "C013", "C050", "C116", "C127", "C162", "C258", "C291", "C365"]
+    },
+    {
+      "defect": "Rule 9.4 suspension for undefined unpaid tool conflicts with $20 good-standing threshold",
+      "claims": ["C008", "C094", "C121", "C167", "C367", "C368"]
+    },
+    {
+      "defect": "Adult membership fee is $35 in Rule 3.1 vs $30 in fee schedule",
+      "claims": ["C002", "C020", "C084", "C100", "C107", "C192", "C268", "C333", "C340"]
+    },
+    {
+      "defect": "Concession fee eligibility is not defined",
+      "claims": ["C229", "C327"]
+    },
+    {
+      "defect": "Household membership limits unclear whether shared or per adult",
+      "claims": ["C004", "C132", "C170", "C171", "C176", "C211", "C248", "C266", "C328"]
+    },
+    {
+      "defect": "Rule 3.2 address check fails when photo ID shows no address",
+      "claims": ["C026", "C040", "C088", "C349"]
+    },
+    {
+      "defect": "Rule 3.4 requires good standing at every return with no rule for non-compliant members",
+      "claims": ["C023", "C048", "C097", "C118", "C155", "C244", "C354", "C356", "C357"]
+    },
+    {
+      "defect": "Rule 3.7 allows refusing or ending membership with no grounds or decision-maker",
+      "claims": ["C024", "C043", "C086", "C120", "C185", "C188", "C316"]
+    },
+    {
+      "defect": "Rule 3.8 no accounts kept overnight is unclear and conflicts with carried balances",
+      "claims": ["C005", "C066", "C079", "C242", "C279", "C284", "C285", "C324"]
+    },
+    {
+      "defect": "Rule 4.1 unclear whether late fee above $10 can be waived in part",
+      "claims": ["C335"]
+    },
+    {
+      "defect": "Rule 4.2 grants Duty Volunteer extension, waiver and admission powers conflicting with other rules",
+      "claims": ["C006", "C035", "C036", "C115", "C158", "C210", "C212", "C213", "C245", "C249", "C314", "C325", "C362"]
+    },
+    {
+      "defect": "Ambiguous meaning of tag and tagged tool in Rules 2.1, 4.3 and 7.7",
+      "claims": ["C031", "C056", "C062", "C083", "C205", "C332", "C364"]
+    },
+    {
+      "defect": "Class B and C late fee is $5 in Section 5 vs $10 in fee schedule",
+      "claims": ["C029", "C058", "C087", "C152", "C184", "C196", "C272", "C315", "C353"]
+    },
+    {
+      "defect": "Grace column in Section 5 table is redundant",
+      "claims": ["C071"]
+    },
+    {
+      "defect": "Max items column unclear whether per loan or total held",
+      "claims": ["C077"]
+    },
+    {
+      "defect": "Rule 5.2 Class A loan in good standing is undefined",
+      "claims": ["C030", "C034", "C141", "C165", "C293", "C297"]
+    },
+    {
+      "defect": "Rule 5.4 reservation hold of 2 open days has no starting point",
+      "claims": ["C007", "C064", "C075", "C109", "C140", "C148", "C230", "C281"]
+    },
+    {
+      "defect": "Rule 5.4 returns uncollected reserved item to shelf instead of next in queue",
+      "claims": ["C175"]
+    },
+    {
+      "defect": "Rule 5.5 reclassification for limits unclear whether period, fees, tag or testing change",
+      "claims": ["C095", "C156", "C160", "C190", "C199", "C214", "C360", "C366"]
+    },
+    {
+      "defect": "Rule 6.2 worked deposit totals $40, $60 and $180 as $290 instead of $280",
+      "claims": ["C022", "C067", "C133", "C147", "C224", "C239", "C267", "C303", "C308"]
+    },
+    {
+      "defect": "Loan is undefined across multi-item checkouts and partial returns",
+      "claims": ["C085", "C166", "C181", "C187", "C208", "C352", "C369"]
+    },
+    {
+      "defect": "No rule for a member without a card for the deposit hold",
+      "claims": ["C209", "C235", "C264", "C305", "C313", "C329"]
+    },
+    {
+      "defect": "Card hold expiring during long loans is not addressed",
+      "claims": ["C122"]
+    },
+    {
+      "defect": "Deposit described as refunded in Rules 4.4 and 8.5 vs card hold released in Rule 6.3",
+      "claims": ["C073"]
+    },
+    {
+      "defect": "No rule for deposit release or loan closure after a failed inspection",
+      "claims": ["C069", "C072", "C099", "C228", "C259"]
+    },
+    {
+      "defect": "No rule for collecting fees or repair costs exceeding the deposit on a non-lost tool",
+      "claims": ["C117", "C189", "C219", "C236", "C243", "C298", "C319"]
+    },
+    {
+      "defect": "Cleaning and battery fees unclear whether per item or per loan",
+      "claims": ["C119", "C263", "C302"]
+    },
+    {
+      "defect": "Missing accessory catalogue price has no stated source",
+      "claims": ["C001"]
+    },
+    {
+      "defect": "Fee schedule redundantly restates amounts set elsewhere",
+      "claims": ["C104", "C113", "C247", "C286", "C347"]
+    },
+    {
+      "defect": "Rule 7.1 and good standing do not check that membership is unexpired",
+      "claims": ["C055", "C102", "C123", "C138", "C222", "C271", "C348"]
+    },
+    {
+      "defect": "No deputy or fallback when Treasurer, Safety Officer or Coordinator is absent",
+      "claims": ["C009", "C124", "C136", "C150", "C163", "C186", "C240", "C299", "C321", "C359"]
+    },
+    {
+      "defect": "Checkout does not record tool condition, accessories or battery charge",
+      "claims": ["C197", "C198"]
+    },
+    {
+      "defect": "Unclear whether loan slip and due slip are one document or two",
+      "claims": ["C014", "C016", "C053", "C070", "C130", "C178", "C331"]
+    },
+    {
+      "defect": "No rule or contact channel for requesting an extension on closed days despite Case 11.2",
+      "claims": ["C052", "C065", "C110", "C114", "C195", "C253", "C275", "C288"]
+    },
+    {
+      "defect": "Rule 7.6 unclear whether extension days count from original or moved due date",
+      "claims": ["C068"]
+    },
+    {
+      "defect": "Rule 7.6 stated extension days for Class B and D contradict its half-period formula",
+      "claims": ["C078", "C081", "C111", "C125", "C153", "C220", "C251", "C274", "C361"]
+    },
+    {
+      "defect": "No step records an approved extension or its new due date",
+      "claims": ["C103", "C128", "C237", "C246", "C255", "C256"]
+    },
+    {
+      "defect": "Pre-loan safety check is undefined and ordered after checkout in Section 7",
+      "claims": ["C042", "C076", "C265", "C289", "C300", "C330"]
+    },
+    {
+      "defect": "Rule 8.1 allows bulky or fuelled Class D machines in the drop box",
+      "claims": ["C059", "C282"]
+    },
+    {
+      "defect": "Drop-box logging at next open day can turn an on-time return into a late one",
+      "claims": ["C092", "C269", "C292", "C351"]
+    },
+    {
+      "defect": "No step logs an in-person return date",
+      "claims": ["C206", "C307"]
+    },
+    {
+      "defect": "Rule 8.4 return inspection tests Class B and C but not Class D machines",
+      "claims": ["C003", "C082", "C139", "C194", "C250", "C290", "C322", "C346"]
+    },
+    {
+      "defect": "Inspection checklist and related forms are not included or located",
+      "claims": ["C134", "C226", "C261", "C262", "C276", "C301", "C318"]
+    },
+    {
+      "defect": "Rule 8.6 telling member the fee before leaving cannot work for drop-box returns or unpriced repairs",
+      "claims": ["C015", "C032", "C177", "C180", "C191", "C203", "C283", "C304"]
+    },
+    {
+      "defect": "No rule covers a lost tool returned later or reported lost before day 14",
+      "claims": ["C011", "C057", "C098", "C145", "C174", "C183", "C232", "C252", "C337"]
+    },
+    {
+      "defect": "Rule 9.5 private repair option leaves procedure, deposit and failure outcomes undefined",
+      "claims": ["C063", "C326"]
+    },
+    {
+      "defect": "Rule 9.6 one-day failure report window has no starting event",
+      "claims": ["C012", "C018", "C144", "C164", "C221", "C254", "C306"]
+    },
+    {
+      "defect": "Rule 9.6 no late fee by original grace deadline adds nothing to normal grace",
+      "claims": ["C142", "C169", "C309", "C323"]
+    },
+    {
+      "defect": "Rule 9.7 late returns and 30-day suspension start are undefined",
+      "claims": ["C025", "C038", "C041", "C046", "C080", "C135", "C146", "C161", "C204"]
+    },
+    {
+      "defect": "No step tallies late returns or used waivers",
+      "claims": ["C227"]
+    },
+    {
+      "defect": "Rule 10.1 closure rule unclear which loans move and may erase grace",
+      "claims": ["C019", "C074", "C090", "C154", "C202", "C294", "C344"]
+    },
+    {
+      "defect": "Rule 10.3 duplicates Rule 7.6 ban on extending a reserved item",
+      "claims": ["C054", "C182", "C215", "C223", "C273", "C277", "C334"]
+    },
+    {
+      "defect": "Rule 10.4 lets suspended members borrow, contradicting other rules",
+      "claims": ["C091", "C106", "C157", "C216", "C234", "C257", "C278", "C339", "C350"]
+    },
+    {
+      "defect": "Rule 10.5 one-off same-day payment plan terms and scope are unclear",
+      "claims": ["C061", "C105", "C108", "C345"]
+    },
+    {
+      "defect": "Rule 10.7 pauses undefined loan clock during inspection when item is already returned",
+      "claims": ["C044", "C089", "C159", "C207", "C312"]
+    },
+    {
+      "defect": "Rule 10.8 gift-acceptance rule is misplaced under Exceptions",
+      "claims": ["C341"]
+    },
+    {
+      "defect": "Case 11.1 compares $16 total for two items to $20 per-item cap",
+      "claims": ["C017"]
+    },
+    {
+      "defect": "Class B loan period is 4 days in Section 5 but treated as 3 days in Cases 11.1 and 11.4",
+      "claims": ["C027", "C045", "C093", "C173", "C193", "C200", "C201", "C217", "C218", "C231", "C270", "C280", "C355", "C363"]
+    },
+    {
+      "defect": "Case 11.2 calls a 19:00 return on grace day after grace although grace runs to 20:00",
+      "claims": ["C028", "C037", "C047", "C060", "C126", "C225", "C336", "C338", "C342"]
+    },
+    {
+      "defect": "Section 12 restricts records to three roles while Rule 12.1 lets members inspect their own",
+      "claims": ["C096", "C295", "C320"]
+    },
+    {
+      "defect": "Section 12 bars Safety Officer from reading records including inspection sheets",
+      "claims": ["C143"]
+    },
+    {
+      "defect": "Rule 12.2 requires no new version or replacement of old copies on procedure change",
+      "claims": ["C101"]
+    },
+    {
+      "defect": "Rule 12.4 sends disputes to Coordinator who made the disputed decision",
+      "claims": ["C033", "C358"]
+    },
+    {
+      "defect": "Rule 12.4 gives no deadline for disputes other than fees",
+      "claims": ["C021"]
+    }
+  ]
+}
+```

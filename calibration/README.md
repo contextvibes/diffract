@@ -18,7 +18,9 @@ The review that fixture has been scored against is
 four defects that were planted, so it is not commentary on Semantic Versioning
 and says so at the top.
 
-Scored runs are recorded in [`results.md`](results.md).
+Scored runs are recorded in [`results.md`](results.md). The run of 2026-12-28 has a
+folder of its own, [`runs/2026-12-28-tool-library/`](runs/2026-12-28-tool-library/README.md),
+with its document, answer key and raw reviews.
 
 ## Blindness is procedural, not secret
 

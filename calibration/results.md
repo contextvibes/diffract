@@ -64,3 +64,9 @@ single measurement, not a calibration curve.
 All four seeds are internal contradictions, which is the class this instrument
 should be best at. Recall on this fixture is not evidence of recall on defect
 classes the fixture does not contain.
+
+## 2026-12-28 — `runs/2026-12-28-tool-library/tool-library.md`
+
+Nine blind reviews under 0.6.0, by Claude Opus 5.6 and Claude Sonnet 5.6. Each found
+ten of the ten planted defects, so the fixture is too easy to tell reviewers apart.
+Method, results and limits are in [RQ6](../docs/research/rq6-calibration-run-0.6.0.md).

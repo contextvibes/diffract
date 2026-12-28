@@ -1,0 +1,2184 @@
+{
+ "analyst-1": [
+  [
+   "No source for accessory prices",
+   [
+    "C001"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 0,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Conflicting adult membership fees",
+   [
+    "C002",
+    "C020",
+    "C084",
+    "C100",
+    "C107",
+    "C192",
+    "C268",
+    "C333",
+    "C340"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "No return testing for Class D",
+   [
+    "C003",
+    "C082",
+    "C139",
+    "C194",
+    "C250",
+    "C290",
+    "C322",
+    "C346"
+   ],
+   {
+    "opus": 2,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Unclear whether household limits are shared",
+   [
+    "C004",
+    "C132",
+    "C170",
+    "C171",
+    "C176",
+    "C211",
+    "C248",
+    "C266",
+    "C328"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Meaning of overnight accounts unclear",
+   [
+    "C005"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 0,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Duty Volunteer waivers bypass Coordinator limits",
+   [
+    "C006"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 0,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Reservation hold has no start point",
+   [
+    "C007",
+    "C064",
+    "C075",
+    "C109",
+    "C140",
+    "C148",
+    "C230",
+    "C281"
+   ],
+   {
+    "opus": 2,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Unpaid-tool suspension conflicts with good-standing threshold",
+   [
+    "C008",
+    "C094",
+    "C121",
+    "C167",
+    "C367",
+    "C368"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 2,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "No backup for absent officers",
+   [
+    "C009",
+    "C124",
+    "C136",
+    "C150",
+    "C163",
+    "C186",
+    "C240",
+    "C299",
+    "C321",
+    "C359"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Conflicting late-fee start dates",
+   [
+    "C010",
+    "C013",
+    "C050",
+    "C116",
+    "C127",
+    "C162",
+    "C258",
+    "C291",
+    "C365"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "No rule for returns after loss declaration",
+   [
+    "C011",
+    "C057",
+    "C098",
+    "C145",
+    "C174",
+    "C183",
+    "C232",
+    "C252",
+    "C337"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Failure-report deadline has no starting event",
+   [
+    "C012",
+    "C018",
+    "C144",
+    "C164",
+    "C221",
+    "C254",
+    "C306"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Loan slip and due slip not distinguished",
+   [
+    "C014",
+    "C016",
+    "C053",
+    "C070",
+    "C130",
+    "C178",
+    "C331"
+   ],
+   {
+    "opus": 2,
+    "sonnet": 3,
+    "sonnet-nostep": 2
+   }
+  ],
+  [
+   "Fee notice before departure unworkable for drop-box returns",
+   [
+    "C015",
+    "C032",
+    "C177",
+    "C180",
+    "C191",
+    "C203",
+    "C283",
+    "C304"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 2
+   }
+  ],
+  [
+   "Example compares combined fees to per-item cap",
+   [
+    "C017"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 0,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Closure rule leaves deadline and grace shifts unclear",
+   [
+    "C019",
+    "C074",
+    "C090",
+    "C154",
+    "C202",
+    "C294",
+    "C344"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Non-fee disputes lack a defined process",
+   [
+    "C021"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 0,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Worked deposit misadds item values",
+   [
+    "C022",
+    "C067",
+    "C133",
+    "C147",
+    "C224",
+    "C239",
+    "C267",
+    "C303",
+    "C308"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "No return procedure for members outside good standing",
+   [
+    "C023",
+    "C048",
+    "C097",
+    "C118",
+    "C155",
+    "C244",
+    "C354",
+    "C356",
+    "C357"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Membership refusal or termination lacks grounds and authority",
+   [
+    "C024",
+    "C043",
+    "C086",
+    "C120",
+    "C185",
+    "C188",
+    "C316"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "No tally of late returns for suspension",
+   [
+    "C025",
+    "C227"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 1,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Address check fails when photo ID lacks address",
+   [
+    "C026",
+    "C040",
+    "C088",
+    "C349"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 3,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Class B calculations use three days instead of four",
+   [
+    "C027",
+    "C045",
+    "C093",
+    "C173",
+    "C193",
+    "C200",
+    "C201",
+    "C217",
+    "C218",
+    "C231",
+    "C270",
+    "C280",
+    "C355",
+    "C363"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Case two labels an in-grace return as after grace",
+   [
+    "C028",
+    "C037",
+    "C047",
+    "C060",
+    "C126",
+    "C225",
+    "C336",
+    "C338",
+    "C342"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Conflicting Class B and C late-fee rates",
+   [
+    "C029",
+    "C058",
+    "C087",
+    "C152",
+    "C184",
+    "C196",
+    "C272",
+    "C315",
+    "C353"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Qualifying prior Class A loan unclear",
+   [
+    "C030",
+    "C034",
+    "C141",
+    "C165",
+    "C293",
+    "C297"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Safety tag and ordinary item label conflated",
+   [
+    "C031",
+    "C056",
+    "C062",
+    "C083",
+    "C205",
+    "C332",
+    "C364"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 1,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Coordinator reviews own decisions",
+   [
+    "C033",
+    "C358"
+   ],
+   {
+    "opus": 2,
+    "sonnet": 0,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Duty Volunteer powers conflict with limits elsewhere",
+   [
+    "C035",
+    "C036",
+    "C115",
+    "C158",
+    "C210",
+    "C213",
+    "C314",
+    "C325"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 2
+   }
+  ],
+  [
+   "Late return not defined for suspension",
+   [
+    "C038",
+    "C041",
+    "C046",
+    "C080",
+    "C135",
+    "C146",
+    "C161",
+    "C204"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 2,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Loan-period definition cites wrong section",
+   [
+    "C039",
+    "C112",
+    "C131",
+    "C149",
+    "C168",
+    "C179",
+    "C241",
+    "C287",
+    "C310"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Pre-loan check not established before checkout",
+   [
+    "C042",
+    "C076",
+    "C265",
+    "C289",
+    "C300",
+    "C330"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 2,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Power-failure pause has no clear effect after return",
+   [
+    "C044",
+    "C089",
+    "C159",
+    "C207",
+    "C312"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 2,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Recall authority lacks supporting rules",
+   [
+    "C049",
+    "C129",
+    "C151",
+    "C233",
+    "C260",
+    "C296",
+    "C311",
+    "C317",
+    "C343"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "No authority for setting or updating catalogue value",
+   [
+    "C051",
+    "C238"
+   ],
+   {
+    "opus": 2,
+    "sonnet": 0,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "No provision for extension requests on closed days",
+   [
+    "C052",
+    "C065",
+    "C110",
+    "C114",
+    "C195",
+    "C253",
+    "C275",
+    "C288"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 2
+   }
+  ],
+  [
+   "Reserved-item extension ban repeated",
+   [
+    "C054",
+    "C182",
+    "C215",
+    "C223",
+    "C273",
+    "C277",
+    "C334"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Checkout does not verify unexpired membership",
+   [
+    "C055",
+    "C102",
+    "C123",
+    "C138",
+    "C222",
+    "C271",
+    "C348"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Drop box permits bulky or fuelled machines",
+   [
+    "C059",
+    "C282"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 1,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Same-day payment plan terms unclear",
+   [
+    "C061",
+    "C105",
+    "C108",
+    "C345"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 1,
+    "sonnet-nostep": 2
+   }
+  ],
+  [
+   "Private repair lacks handling and follow-up rules",
+   [
+    "C063",
+    "C326"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 1,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Overnight accounts ban conflicts with carried balances",
+   [
+    "C066",
+    "C079",
+    "C242",
+    "C279",
+    "C284",
+    "C285",
+    "C324"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Extension calculation has no clear base date",
+   [
+    "C068"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 0,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Deposit release after failed inspection unspecified",
+   [
+    "C069",
+    "C072",
+    "C099",
+    "C228",
+    "C259"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 3,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Grace column repeats an existing rule",
+   [
+    "C071"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 1,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Deposit refund conflicts with card-hold release",
+   [
+    "C073"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 1,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Class item limits lack a counting scope",
+   [
+    "C077"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 0,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Stated extension days contradict half-period formula",
+   [
+    "C078",
+    "C081",
+    "C111",
+    "C125",
+    "C153",
+    "C220",
+    "C251",
+    "C274",
+    "C361"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Loan unit undefined for multi-item transactions",
+   [
+    "C085",
+    "C166",
+    "C181",
+    "C187",
+    "C369"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 3,
+    "sonnet-nostep": 2
+   }
+  ],
+  [
+   "Suspended members both allowed and forbidden to borrow",
+   [
+    "C091",
+    "C106",
+    "C157",
+    "C216",
+    "C234",
+    "C257",
+    "C278",
+    "C339",
+    "C350"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Delayed drop-box logging can cause false lateness",
+   [
+    "C092",
+    "C269",
+    "C292"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 2,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Reclassification leaves other class-based rules unclear",
+   [
+    "C095",
+    "C156",
+    "C160",
+    "C190",
+    "C199",
+    "C214",
+    "C360",
+    "C366"
+   ],
+   {
+    "opus": 2,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Records access restriction conflicts with member access",
+   [
+    "C096",
+    "C295",
+    "C320"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 1,
+    "sonnet-nostep": 2
+   }
+  ],
+  [
+   "No version or replacement controls for updates",
+   [
+    "C101"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 0,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Granted extensions are not recorded",
+   [
+    "C103",
+    "C128",
+    "C237",
+    "C246",
+    "C255",
+    "C256"
+   ],
+   {
+    "opus": 2,
+    "sonnet": 2,
+    "sonnet-nostep": 2
+   }
+  ],
+  [
+   "Fee schedule duplicates rules set elsewhere",
+   [
+    "C104",
+    "C113",
+    "C247",
+    "C286",
+    "C347"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 2,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "No collection rule for fees exceeding deposit",
+   [
+    "C117",
+    "C189",
+    "C219",
+    "C236",
+    "C243",
+    "C298",
+    "C319"
+   ],
+   {
+    "opus": 2,
+    "sonnet": 2,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Cleaning and battery fee units unspecified",
+   [
+    "C119",
+    "C263",
+    "C302"
+   ],
+   {
+    "opus": 2,
+    "sonnet": 1,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Card-hold expiration not addressed",
+   [
+    "C122"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 0,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Inspection checklist not supplied or identified",
+   [
+    "C134",
+    "C226",
+    "C261",
+    "C262",
+    "C276",
+    "C301",
+    "C318"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Good-standing threshold unclear for multiple fees",
+   [
+    "C137"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 1,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Failure-report fee concession duplicates grace",
+   [
+    "C142",
+    "C169",
+    "C309",
+    "C323"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 1,
+    "sonnet-nostep": 2
+   }
+  ],
+  [
+   "Safety Officer excluded from inspection records",
+   [
+    "C143"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 1,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Catalogue value unavailable if tag is lost",
+   [
+    "C172"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 0,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Uncollected reservations bypass the queue",
+   [
+    "C175"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 0,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Checkout does not document item condition",
+   [
+    "C197",
+    "C198"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 1,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "In-person return logging not required",
+   [
+    "C206",
+    "C307"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 1,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Deposit handling on partial return unspecified",
+   [
+    "C208",
+    "C352"
+   ],
+   {
+    "opus": 2,
+    "sonnet": 0,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "No deposit process for members without cards",
+   [
+    "C209",
+    "C235",
+    "C264",
+    "C305",
+    "C313",
+    "C329"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 3,
+    "sonnet-nostep": 2
+   }
+  ],
+  [
+   "Duty Volunteer admissions bypass eligibility checks",
+   [
+    "C212",
+    "C245",
+    "C362"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 1,
+    "sonnet-nostep": 2
+   }
+  ],
+  [
+   "Concession eligibility not defined",
+   [
+    "C229",
+    "C327"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 0,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Extension approval assigned to two roles",
+   [
+    "C249"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 0,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Partial waiver of fees above ten dollars unclear",
+   [
+    "C335"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 1,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Gift rule misplaced under exceptions",
+   [
+    "C341"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 0,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Pre-opening drop-box logging date ambiguous",
+   [
+    "C351"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 0,
+    "sonnet-nostep": 1
+   }
+  ]
+ ],
+ "analyst-2": [
+  [
+   "Recall power cites Sections 4 and 10 which contain no recall rule",
+   [
+    "C049",
+    "C129",
+    "C151",
+    "C233",
+    "C260",
+    "C296",
+    "C311",
+    "C317",
+    "C343"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Definition 2.3 points to Section 4 for loan periods instead of Section 5",
+   [
+    "C039",
+    "C112",
+    "C131",
+    "C149",
+    "C168",
+    "C179",
+    "C241",
+    "C287",
+    "C310"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "No rule says who sets or updates catalogue value",
+   [
+    "C051",
+    "C238"
+   ],
+   {
+    "opus": 2,
+    "sonnet": 0,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Catalogue value only on item tag which may be lost with tool",
+   [
+    "C172"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 0,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Definition 2.9 unclear on multiple unpaid fees totalling over $20",
+   [
+    "C137"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 1,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Late fees start after due date in Rule 9.1 vs after grace in Definition 2.6 and fee schedule",
+   [
+    "C010",
+    "C013",
+    "C050",
+    "C116",
+    "C127",
+    "C162",
+    "C258",
+    "C291",
+    "C365"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Rule 9.4 suspension for undefined unpaid tool conflicts with $20 good-standing threshold",
+   [
+    "C008",
+    "C094",
+    "C121",
+    "C167",
+    "C367",
+    "C368"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 2,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Adult membership fee is $35 in Rule 3.1 vs $30 in fee schedule",
+   [
+    "C002",
+    "C020",
+    "C084",
+    "C100",
+    "C107",
+    "C192",
+    "C268",
+    "C333",
+    "C340"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Concession fee eligibility is not defined",
+   [
+    "C229",
+    "C327"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 0,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Household membership limits unclear whether shared or per adult",
+   [
+    "C004",
+    "C132",
+    "C170",
+    "C171",
+    "C176",
+    "C211",
+    "C248",
+    "C266",
+    "C328"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Rule 3.2 address check fails when photo ID shows no address",
+   [
+    "C026",
+    "C040",
+    "C088",
+    "C349"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 3,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Rule 3.4 requires good standing at every return with no rule for non-compliant members",
+   [
+    "C023",
+    "C048",
+    "C097",
+    "C118",
+    "C155",
+    "C244",
+    "C354",
+    "C356",
+    "C357"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Rule 3.7 allows refusing or ending membership with no grounds or decision-maker",
+   [
+    "C024",
+    "C043",
+    "C086",
+    "C120",
+    "C185",
+    "C188",
+    "C316"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Rule 3.8 no accounts kept overnight is unclear and conflicts with carried balances",
+   [
+    "C005",
+    "C066",
+    "C079",
+    "C242",
+    "C279",
+    "C284",
+    "C285",
+    "C324"
+   ],
+   {
+    "opus": 2,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Rule 4.1 unclear whether late fee above $10 can be waived in part",
+   [
+    "C335"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 1,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Rule 4.2 grants Duty Volunteer extension, waiver and admission powers conflicting with other rules",
+   [
+    "C006",
+    "C035",
+    "C036",
+    "C115",
+    "C158",
+    "C210",
+    "C212",
+    "C213",
+    "C245",
+    "C249",
+    "C314",
+    "C325",
+    "C362"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Ambiguous meaning of tag and tagged tool in Rules 2.1, 4.3 and 7.7",
+   [
+    "C031",
+    "C056",
+    "C062",
+    "C083",
+    "C205",
+    "C332",
+    "C364"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 1,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Class B and C late fee is $5 in Section 5 vs $10 in fee schedule",
+   [
+    "C029",
+    "C058",
+    "C087",
+    "C152",
+    "C184",
+    "C196",
+    "C272",
+    "C315",
+    "C353"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Grace column in Section 5 table is redundant",
+   [
+    "C071"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 1,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Max items column unclear whether per loan or total held",
+   [
+    "C077"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 0,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Rule 5.2 Class A loan in good standing is undefined",
+   [
+    "C030",
+    "C034",
+    "C141",
+    "C165",
+    "C293",
+    "C297"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Rule 5.4 reservation hold of 2 open days has no starting point",
+   [
+    "C007",
+    "C064",
+    "C075",
+    "C109",
+    "C140",
+    "C148",
+    "C230",
+    "C281"
+   ],
+   {
+    "opus": 2,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Rule 5.4 returns uncollected reserved item to shelf instead of next in queue",
+   [
+    "C175"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 0,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Rule 5.5 reclassification for limits unclear whether period, fees, tag or testing change",
+   [
+    "C095",
+    "C156",
+    "C160",
+    "C190",
+    "C199",
+    "C214",
+    "C360",
+    "C366"
+   ],
+   {
+    "opus": 2,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Rule 6.2 worked deposit totals $40, $60 and $180 as $290 instead of $280",
+   [
+    "C022",
+    "C067",
+    "C133",
+    "C147",
+    "C224",
+    "C239",
+    "C267",
+    "C303",
+    "C308"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Loan is undefined across multi-item checkouts and partial returns",
+   [
+    "C085",
+    "C166",
+    "C181",
+    "C187",
+    "C208",
+    "C352",
+    "C369"
+   ],
+   {
+    "opus": 2,
+    "sonnet": 3,
+    "sonnet-nostep": 2
+   }
+  ],
+  [
+   "No rule for a member without a card for the deposit hold",
+   [
+    "C209",
+    "C235",
+    "C264",
+    "C305",
+    "C313",
+    "C329"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 3,
+    "sonnet-nostep": 2
+   }
+  ],
+  [
+   "Card hold expiring during long loans is not addressed",
+   [
+    "C122"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 0,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Deposit described as refunded in Rules 4.4 and 8.5 vs card hold released in Rule 6.3",
+   [
+    "C073"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 1,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "No rule for deposit release or loan closure after a failed inspection",
+   [
+    "C069",
+    "C072",
+    "C099",
+    "C228",
+    "C259"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 3,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "No rule for collecting fees or repair costs exceeding the deposit on a non-lost tool",
+   [
+    "C117",
+    "C189",
+    "C219",
+    "C236",
+    "C243",
+    "C298",
+    "C319"
+   ],
+   {
+    "opus": 2,
+    "sonnet": 2,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Cleaning and battery fees unclear whether per item or per loan",
+   [
+    "C119",
+    "C263",
+    "C302"
+   ],
+   {
+    "opus": 2,
+    "sonnet": 1,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Missing accessory catalogue price has no stated source",
+   [
+    "C001"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 0,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Fee schedule redundantly restates amounts set elsewhere",
+   [
+    "C104",
+    "C113",
+    "C247",
+    "C286",
+    "C347"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 2,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Rule 7.1 and good standing do not check that membership is unexpired",
+   [
+    "C055",
+    "C102",
+    "C123",
+    "C138",
+    "C222",
+    "C271",
+    "C348"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "No deputy or fallback when Treasurer, Safety Officer or Coordinator is absent",
+   [
+    "C009",
+    "C124",
+    "C136",
+    "C150",
+    "C163",
+    "C186",
+    "C240",
+    "C299",
+    "C321",
+    "C359"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Checkout does not record tool condition, accessories or battery charge",
+   [
+    "C197",
+    "C198"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 1,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Unclear whether loan slip and due slip are one document or two",
+   [
+    "C014",
+    "C016",
+    "C053",
+    "C070",
+    "C130",
+    "C178",
+    "C331"
+   ],
+   {
+    "opus": 2,
+    "sonnet": 3,
+    "sonnet-nostep": 2
+   }
+  ],
+  [
+   "No rule or contact channel for requesting an extension on closed days despite Case 11.2",
+   [
+    "C052",
+    "C065",
+    "C110",
+    "C114",
+    "C195",
+    "C253",
+    "C275",
+    "C288"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 2
+   }
+  ],
+  [
+   "Rule 7.6 unclear whether extension days count from original or moved due date",
+   [
+    "C068"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 0,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Rule 7.6 stated extension days for Class B and D contradict its half-period formula",
+   [
+    "C078",
+    "C081",
+    "C111",
+    "C125",
+    "C153",
+    "C220",
+    "C251",
+    "C274",
+    "C361"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "No step records an approved extension or its new due date",
+   [
+    "C103",
+    "C128",
+    "C237",
+    "C246",
+    "C255",
+    "C256"
+   ],
+   {
+    "opus": 2,
+    "sonnet": 2,
+    "sonnet-nostep": 2
+   }
+  ],
+  [
+   "Pre-loan safety check is undefined and ordered after checkout in Section 7",
+   [
+    "C042",
+    "C076",
+    "C265",
+    "C289",
+    "C300",
+    "C330"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 2,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Rule 8.1 allows bulky or fuelled Class D machines in the drop box",
+   [
+    "C059",
+    "C282"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 1,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Drop-box logging at next open day can turn an on-time return into a late one",
+   [
+    "C092",
+    "C269",
+    "C292",
+    "C351"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 2,
+    "sonnet-nostep": 2
+   }
+  ],
+  [
+   "No step logs an in-person return date",
+   [
+    "C206",
+    "C307"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 1,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Rule 8.4 return inspection tests Class B and C but not Class D machines",
+   [
+    "C003",
+    "C082",
+    "C139",
+    "C194",
+    "C250",
+    "C290",
+    "C322",
+    "C346"
+   ],
+   {
+    "opus": 2,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Inspection checklist and related forms are not included or located",
+   [
+    "C134",
+    "C226",
+    "C261",
+    "C262",
+    "C276",
+    "C301",
+    "C318"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Rule 8.6 telling member the fee before leaving cannot work for drop-box returns or unpriced repairs",
+   [
+    "C015",
+    "C032",
+    "C177",
+    "C180",
+    "C191",
+    "C203",
+    "C283",
+    "C304"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 2
+   }
+  ],
+  [
+   "No rule covers a lost tool returned later or reported lost before day 14",
+   [
+    "C011",
+    "C057",
+    "C098",
+    "C145",
+    "C174",
+    "C183",
+    "C232",
+    "C252",
+    "C337"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Rule 9.5 private repair option leaves procedure, deposit and failure outcomes undefined",
+   [
+    "C063",
+    "C326"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 1,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Rule 9.6 one-day failure report window has no starting event",
+   [
+    "C012",
+    "C018",
+    "C144",
+    "C164",
+    "C221",
+    "C254",
+    "C306"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Rule 9.6 no late fee by original grace deadline adds nothing to normal grace",
+   [
+    "C142",
+    "C169",
+    "C309",
+    "C323"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 1,
+    "sonnet-nostep": 2
+   }
+  ],
+  [
+   "Rule 9.7 late returns and 30-day suspension start are undefined",
+   [
+    "C025",
+    "C038",
+    "C041",
+    "C046",
+    "C080",
+    "C135",
+    "C146",
+    "C161",
+    "C204"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "No step tallies late returns or used waivers",
+   [
+    "C227"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 0,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Rule 10.1 closure rule unclear which loans move and may erase grace",
+   [
+    "C019",
+    "C074",
+    "C090",
+    "C154",
+    "C202",
+    "C294",
+    "C344"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Rule 10.3 duplicates Rule 7.6 ban on extending a reserved item",
+   [
+    "C054",
+    "C182",
+    "C215",
+    "C223",
+    "C273",
+    "C277",
+    "C334"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Rule 10.4 lets suspended members borrow, contradicting other rules",
+   [
+    "C091",
+    "C106",
+    "C157",
+    "C216",
+    "C234",
+    "C257",
+    "C278",
+    "C339",
+    "C350"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Rule 10.5 one-off same-day payment plan terms and scope are unclear",
+   [
+    "C061",
+    "C105",
+    "C108",
+    "C345"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 1,
+    "sonnet-nostep": 2
+   }
+  ],
+  [
+   "Rule 10.7 pauses undefined loan clock during inspection when item is already returned",
+   [
+    "C044",
+    "C089",
+    "C159",
+    "C207",
+    "C312"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 2,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Rule 10.8 gift-acceptance rule is misplaced under Exceptions",
+   [
+    "C341"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 0,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Case 11.1 compares $16 total for two items to $20 per-item cap",
+   [
+    "C017"
+   ],
+   {
+    "opus": 1,
+    "sonnet": 0,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Class B loan period is 4 days in Section 5 but treated as 3 days in Cases 11.1 and 11.4",
+   [
+    "C027",
+    "C045",
+    "C093",
+    "C173",
+    "C193",
+    "C200",
+    "C201",
+    "C217",
+    "C218",
+    "C231",
+    "C270",
+    "C280",
+    "C355",
+    "C363"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Case 11.2 calls a 19:00 return on grace day after grace although grace runs to 20:00",
+   [
+    "C028",
+    "C037",
+    "C047",
+    "C060",
+    "C126",
+    "C225",
+    "C336",
+    "C338",
+    "C342"
+   ],
+   {
+    "opus": 3,
+    "sonnet": 3,
+    "sonnet-nostep": 3
+   }
+  ],
+  [
+   "Section 12 restricts records to three roles while Rule 12.1 lets members inspect their own",
+   [
+    "C096",
+    "C295",
+    "C320"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 1,
+    "sonnet-nostep": 2
+   }
+  ],
+  [
+   "Section 12 bars Safety Officer from reading records including inspection sheets",
+   [
+    "C143"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 1,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Rule 12.2 requires no new version or replacement of old copies on procedure change",
+   [
+    "C101"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 0,
+    "sonnet-nostep": 1
+   }
+  ],
+  [
+   "Rule 12.4 sends disputes to Coordinator who made the disputed decision",
+   [
+    "C033",
+    "C358"
+   ],
+   {
+    "opus": 2,
+    "sonnet": 0,
+    "sonnet-nostep": 0
+   }
+  ],
+  [
+   "Rule 12.4 gives no deadline for disputes other than fees",
+   [
+    "C021"
+   ],
+   {
+    "opus": 0,
+    "sonnet": 0,
+    "sonnet-nostep": 1
+   }
+  ]
+ ]
+}

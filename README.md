@@ -340,6 +340,7 @@ number can be verified against the original text.
 | [Research: High-Stakes Review](docs/research/rq2-high-stakes-review.md) | Patterns from aviation, nuclear, medicine, law |
 | [Research: Calibration Reproducibility](docs/research/rq3-calibration-reproducibility.md) | 10 reviews of one frozen artifact across 4 models |
 | [Research: Reviewer Tiering](docs/research/rq5-reviewer-tiering.md) | 12 reviews testing whether reviewer tiers separate reviewers (numbering skips RQ4 — never run, not withheld) |
+| [Research: Calibration Run on 0.6.0](docs/research/rq6-calibration-run-0.6.0.md) | 9 reviews of one document with ten planted defects, grouped and judged blind by other vendors' models |
 | [Roadmap](ROADMAP.md) | Future: multi-tool adapters, calibration automation, v1.0 criteria |
 
 ## How It Emerged

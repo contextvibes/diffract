@@ -1,0 +1,22 @@
+426,446d425
+< Then ask for **every lens in the run's scope, and for W5H1**, whether or not
+< it reported findings: *"If I deliberately introduced a bug in this lens's domain, would
+< my process have caught it?"* A lens that found one defect has not thereby
+< proved it would find a different one. State a concrete example for each
+< lens — a single example does not test ten domains, and the example must
+< name a defect *different* from that lens's DO-time anchoring: restating the
+< anchoring sentence satisfies the form and tests nothing. If the answer is
+< no for any lens, the process failed, not the code: re-run that lens. One
+< sentence per lens is the intended cost. This step has not been measured to
+< catch defects (see the RQ3 result below); it is retained because writing
+< the example forces a second pass over the lens, not because a ✓ is
+< evidence.
+< 
+< This is a self-check, not a seeded test — it can only surface a gap you are
+< already able to see. In RQ3
+< (`docs/research/rq3-calibration-reproducibility.md`, measured against the
+< v0.2.0 instrument), four reviews passed
+< this step while missing a
+< verified factual error, and two affirmed the error in the course of passing.
+< Treat a ✓ as a prompt to look at that lens again, not as evidence it is clean.
+< 
