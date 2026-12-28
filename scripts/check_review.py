@@ -6,8 +6,8 @@ missing or misordered lens sections, nothing-found lenses without cognitive
 anchoring, a missing CHECK table or competing-hypotheses block, missing
 mandated sections, illegal verdict or severity values, Scorecard rows that
 are absent, repeated, not in the template or in disagreement with the
-Findings Index, and Evidence quotes that do not appear verbatim at the place
-they cite.
+Findings Index, index rows with an empty `Line(s)` cell, and Evidence quotes
+that do not appear verbatim at the place they cite.
 
 This checks form, never judgment. It cannot tell you whether a finding is
 real, whether its severity is right, or whether a lens was applied well.
@@ -29,8 +29,8 @@ the hazard PROMPT.md states for `render_scorecard.py`, one step removed.
 
 `--no-artifact` is for a review whose artifact is not available, such as an
 anonymized example. It skips the checks that need the artifact — artifact
-hashes, citation existence, and Evidence quote verification — and says so
-in its output. It refuses any review that carries an Evidence quote, or
+hashes, the existence of a cited place, and Evidence quote verification — and
+says so in its output. It refuses any review that carries an Evidence quote, or
 whose Integrity governor requires one per finding: a quote that is present
 is verified or the review fails, and without the artifact it cannot be
 verified (#54).
@@ -971,6 +971,9 @@ def index_rows(review, vocab, failures):
             failures.append(repeated_header('index', cells))
             continue
         rows.append([unescape(c) for c in cells])
+        # `*` alone is a mark that is shown, not an empty cell.
+        if len(cells) == 8 and not rows[-1][3]:
+            rows[-1][3] = cells[3]
     for row in rows:
         if len(row) != 8:
             failures.append(wrong_width('index', row, 8))
@@ -1352,6 +1355,46 @@ def check_evidence(review, rows, artifacts, require, failures):
     return verified, blocks, [f'{fid} {why}' for fid, why in unread]
 
 
+def check_places(rows, artifacts, failures):
+    """The notes on `Line(s)` cells (issue #77). Only an empty cell fails.
+
+    PROMPT.md gives two forms, `file:line` and `file § heading`. Up to 0.5.2 it
+    does not say how to list several places, write a range or end a heading, and
+    PLAN allows a section or paragraph reference in no set form. So whatever a
+    cell seems to say, a sound one may mean something else. What looks wrong is
+    named in a note, for a reader to judge.
+    """
+    notes, absent = [], {}
+    several = len({os.path.basename(name) for name in artifacts}) > 1
+    for row in rows:
+        fid, cell = row[0], row[3]
+        places = read_places(cell)
+        if not cell.strip():
+            failures.append(f'{fid}: Line(s) is empty, expected file:line or file § heading')
+        elif places is None:
+            notes.append(f'{fid}: Line(s) is not read as file:line or file § heading, '
+                         f'so it was not checked: {cell[:40]!r}')
+        if not places or not artifacts:
+            continue
+        if several and places[0][0] is None:
+            notes.append(f'{fid}: Line(s) is read with no file, and more than one was '
+                         f'supplied: {cell[:40]!r}')
+        for file, *where in places:
+            # A short path can name the copy of each cycle, and a line with no
+            # file can be in any artifact.
+            named = (named_artifacts(file, artifacts) if file else
+                     [(name, lines) for name, (_, lines) in artifacts.items()])
+            if not named:
+                absent.setdefault(file, {})[fid] = None
+            elif len(where) == 2 and all(where[1] > len(lines) for _, lines in named):
+                cited = '-'.join(map(str, dict.fromkeys(where)))
+                ends = ' and '.join(f'{name} (1-{len(lines)})' for name, lines in named)
+                notes.append(f'{fid}: Line(s) is read as line {cited}, past the end of '
+                             f'{ends}: {cell[:40]!r}')
+    return notes + [f'Line(s) cites {file[:80]!r}, not among the supplied artifacts, '
+                    f'so it was not checked: {", ".join(fids)}' for file, fids in absent.items()]
+
+
 def implementation():
     """One line naming the checker that ran: its hash, and the manifest's.
 
@@ -1424,6 +1467,7 @@ def main():
     vocab = normative_vocabulary(args.prompt, failures)
     check_lenses(review, lenses, declared_scope(review, vocab), vocab, failures)
     rows = index_rows(review, vocab, failures)
+    notes = check_places(rows, artifacts, failures)
     check_index_completeness(review, rows, lenses, failures)
     check_scorecard(review, rows, args.prompt, vocab, failures)
     ran = check_structure(review, rows, vocab, failures) or []
@@ -1451,6 +1495,8 @@ def main():
               f'(required: {"yes" if require else "no"}) | verified verbatim {verified}')
         for line in unread:
             print(f'NOTE: not read as an Evidence quote: {line}')
+    for note in notes:
+        print(f'NOTE: {note}')
     print()
     if failures:
         for failure in failures:
@@ -1465,23 +1511,28 @@ def main():
     traces = '; '.join(ran)
     evidence = ('' if args.no_artifact else
                 'every Evidence quote verbatim at its citation; ')
+    lines = ('no Line(s) cell empty; ' if args.no_artifact else
+             'no Line(s) cell empty, and each line read from one inside an '
+             'artifact it can mean, except where a NOTE names the cell; ')
     print('checked: the Scorecard and the Findings Index each a table with '
           'its header and rule rows, and no row found outside it; '
           'lens sections present, in normative order, and agreeing '
           'with the declared scope; cognitive anchoring on nothing-found '
           'lenses; every finding in a lens table carried into the Findings '
           'Index and every index row raised by a lens; the CHECK table; index '
-          'IDs, lenses, verdicts, severities and Confidence legal; every '
+          'IDs, lenses, verdicts, severities and Confidence legal; '
+          f'{lines}every '
           'mandated Scorecard row present once and no other; '
           'every derived count equal to the index; '
           f'{evidence}and these mandated sections: {traces}.')
     if args.no_artifact:
         print('skipped (--no-artifact): the artifact hash, and whether any '
-              'Evidence citation resolves — the review carries no Evidence '
+              'Evidence citation or Line(s) cell resolves — the review carries no Evidence '
               'quotes, and no artifact was supplied, so nothing in this '
               'review was checked against what it reviewed.')
     print('not checked: whether any finding is real, whether a severity is '
-          'right, whether a lens was applied well, whether the cycle bound or '
+          'right, whether a lens was applied well, whether a heading cited in '
+          'Line(s) exists, whether the cycle bound or '
           'the done-rule was respected, or whether the Exit Estimate has a '
           'basis.')
     print('all checks pass')

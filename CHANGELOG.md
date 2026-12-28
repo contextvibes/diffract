@@ -62,12 +62,37 @@ because a place could be lost unseen. 0.5.2 scored these rows:
 - a file whose name holds a comma, a semicolon or a colon and a digit, or begins
   with a number and a space. Cite `1 intro.md` as `./1 intro.md`;
 - a slip in the marks: `a.md :84`, `a.md::84`, `a.md:84,,90` or `,a.md:84`, and a
-  line number of ten digits or more.
+  line number of ten digits or more;
+- a number and a colon before a file, `84:b.md:3`, or a path that ends in a
+  slash, `docs/:84`.
 
 A line without a colon, such as `84-85`, was refused and is now read. A number
 that could be part of the next file's name can still be lost, as in
-`line 84 and b.md:3`, `(84) b.md:3` or `84/b.md:3`. `check_review.py` still does
-not read this column.
+`line 84 and b.md:3`, `(84) b.md:3` or `84/b.md:3`.
+
+**The `Line(s)` column is read.** `check_review.py` never looked at it, so an index
+row passed with any text there and nothing said so (#77). An empty cell fails
+now. Every other doubt is a `NOTE:` that names the row, and the review still
+passes, `banana` and a line past the end of the file included:
+
+- a cell that is not read as `file:line` or `file § heading`, such as `banana`,
+  `spec.md:84 and 90` or `spec.md ¶ 3`;
+- a line past the end of every supplied file it can mean, as `spec.md:9000`;
+- a cell read with no file, when files with different names are given;
+- a file that is none of the supplied artifacts.
+
+These are not failures, because `PROMPT.md` does not say how to list several
+places in this column, how to write a range in it or where a heading ends, and it
+allows a section or paragraph reference in no set form. Each stricter rule that was
+tried failed some sound cell. So look at the cell a note names: it may be right.
+`SKILL.md` now says so too.
+
+Some things get no note. The script does not check whether a heading exists, and
+it does not see a line or a second file inside the text of one, as in
+`spec.md § Summary, line 9000`. Where several supplied files share a name, a line has
+to be in only one of them. And a cell can be read as something else that fits:
+`spec.md:1,201` as lines 1 and 201, or the `:2` in `spec.md:84; :2` as a line of
+`spec.md`.
 
 ## [0.5.2] — 2026-12-27
 
