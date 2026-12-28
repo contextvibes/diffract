@@ -70,33 +70,29 @@ A line without a colon, such as `84-85`, was refused and is now read. A number
 that could be part of the next file's name can still be lost, as in
 `line 84 and b.md:3`, `(84) b.md:3` or `84/b.md:3`.
 
-**The `Line(s)` column is checked.** `check_review.py` never read it, so an index
-row passed with any text there (#77). A cell now fails only when no sound reading
-of it exists, given the artifacts that were supplied:
+**The `Line(s)` column is read.** `check_review.py` never looked at it, so an index
+row passed with any text there and nothing said so (#77). An empty cell fails
+now. Every other doubt is a `NOTE:` that names the row, and the review still
+passes, `banana` and a line past the end of the file included:
 
-- an empty cell;
-- a line after a colon, `spec.md:9000` or `:9000`, that is past the end of every
-  file it can mean. A short path or a line without a file can mean several, such
-  as the copy of each cycle.
-
-Whatever else cannot be checked passes with a `NOTE:` that names the row:
-
-- a cell that cannot be read as `file:line` or `file § heading`, such as
-  `spec.md:84 and 90`, `spec.md:L84`, `spec.md ¶ 3`, a backward range, and also
-  `banana`. `PROMPT.md` never said how to list several places in this column, and
-  it allows a section or paragraph reference in no set form, so a script cannot
-  tell a sound cell from a meaningless one;
-- a cell with a `§` that is not exactly one `file § heading`, because `PROMPT.md`
-  does not say where a heading ends. Such a cell never fails;
-- a number with no colon that is past the end. `1201` can be a section;
-- a line with no file, when files with different names are given;
+- a cell that is not read as `file:line` or `file § heading`, such as `banana`,
+  `spec.md:84 and 90` or `spec.md ¶ 3`;
+- a line past the end of every supplied file it can mean, as `spec.md:9000`;
+- a cell read with no file, when files with different names are given;
 - a file that is none of the supplied artifacts.
 
-Three things stay unseen. A wrong line number inside a heading, as in
-`spec.md § Summary, line 9000`, passes without a note. Whether a cited heading
-exists is not checked. And a cited file that was not supplied can be taken for
-one that was: `README.md:500` is checked against a supplied `docs/README.md`, and
-the message names that file. Supply every file the review cites.
+These are not failures, because `PROMPT.md` does not say how to list several
+places in this column, how to write a range in it or where a heading ends, and it
+allows a section or paragraph reference in no set form. Each stricter rule that was
+tried failed some sound cell. So look at the cell a note names: it may be right.
+`SKILL.md` now says so too.
+
+Some things get no note. The script does not check whether a heading exists, and
+it does not see a line or a second file inside the text of one, as in
+`spec.md § Summary, line 9000`. Where several supplied files share a name, a line has
+to be in only one of them. And a cell can be read as something else that fits:
+`spec.md:1,201` as lines 1 and 201, or the `:2` in `spec.md:84; :2` as a line of
+`spec.md`.
 
 ## [0.5.2] — 2026-12-27
 

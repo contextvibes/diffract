@@ -95,10 +95,10 @@ python3 -X utf8 <this folder>/scripts/check_review.py REVIEW.md --artifact COPY
   review, outside what is reviewed, and tell the person where they are.
 - `render_scorecard.py` exits 1 when it corrected a count and 2 when it refused
   to. It says which.
-- For each `FAIL` line of `check_review.py`, go back to the artifact. Where the
-  review is wrong, correct it and run both scripts again. Never change a finding
-  or a quote only to make a script pass. Show the person each line that remains,
-  with your reason.
+- For each `FAIL` or `NOTE` line of `check_review.py`, go back to the artifact.
+  What a `NOTE` names may be right. Where the review is wrong, correct it and run
+  both scripts again. Never change a finding or a quote only to make a script
+  pass. Show the person each line that remains, with your reason.
 - If you cannot run scripts, tell the person that the review has not been
   checked, and give them the two commands.
 

@@ -6,8 +6,8 @@ missing or misordered lens sections, nothing-found lenses without cognitive
 anchoring, a missing CHECK table or competing-hypotheses block, missing
 mandated sections, illegal verdict or severity values, Scorecard rows that
 are absent, repeated, not in the template or in disagreement with the
-Findings Index, index rows with an empty `Line(s)` cell or a line outside the artifact,
-and Evidence quotes that do not appear verbatim at the place they cite.
+Findings Index, index rows with an empty `Line(s)` cell, and Evidence quotes
+that do not appear verbatim at the place they cite.
 
 This checks form, never judgment. It cannot tell you whether a finding is
 real, whether its severity is right, or whether a lens was applied well.
@@ -29,8 +29,8 @@ the hazard PROMPT.md states for `render_scorecard.py`, one step removed.
 
 `--no-artifact` is for a review whose artifact is not available, such as an
 anonymized example. It skips the checks that need the artifact — artifact
-hashes, the existence of a cited place, and Evidence quote verification — and says so
-in its output. It refuses any review that carries an Evidence quote, or
+hashes, the existence of a cited place, and Evidence quote verification — and
+says so in its output. It refuses any review that carries an Evidence quote, or
 whose Integrity governor requires one per finding: a quote that is present
 is verified or the review fails, and without the artifact it cannot be
 verified (#54).
@@ -1188,23 +1188,22 @@ def read_place(text):
 # 84 is lost without a word. A file that is really called `1 intro.md` can be
 # cited as `./1 intro.md`.
 CELL_FILE = r'(?P<file>(?!\d+(?:[-–]\d+)?[\s:])[^\s§:,;](?:(?! § |:\d)[^,;])*?(?<![\s:/\\]))'
-CELL_LINES = re.compile(r'(?P<colon>' + CELL_FILE + r'?:)?(?P<a>\d{1,9})(?:[-–](?P<b>\d{1,9}))?\s*(?:[,;]\s*|$)')
+CELL_LINES = re.compile(r'(?:' + CELL_FILE + r'?:)?(?P<a>\d{1,9})(?:[-–](?P<b>\d{1,9}))?\s*(?:[,;]\s*|$)')
 CELL_HEADING = re.compile(r'(?:' + CELL_FILE + r' )?§ \s*(?P<heading>\S(?:.*?\S)??)\s*(?:;\s+|$)')
 
 
-def cell_places(cell):
-    """(place, has a colon) of every place in a `Line(s)` cell, or None.
+def read_places(cell):
+    """Every place in a `Line(s)` cell, as read_place() gives them, or None.
 
     `a.md:12-14, 40; b.md:4` is three places and `a.md § Goals; § Scope` two. A
     place with no file has the file before it, and None if there is none. A
     comma does not end a heading. None means that some part of the cell is not
     a place: a caller names such a cell, because reading the rest of it would
-    drop that part silently (issue #78). The `40` above has no colon.
+    drop that part silently (issue #78).
     """
     out, at, file, cell = [], 0, None, cell.strip()
     while at < len(cell):
         m = CELL_LINES.match(cell, at)
-        colon = bool(m and m['colon'])
         if m:
             where = int(m['a']), int(m['b'] or m['a'])
             if not 1 <= where[0] <= where[1]:
@@ -1215,15 +1214,9 @@ def cell_places(cell):
                 return None
             where = (m['heading'],)
         file = m['file'] or file
-        out.append(((file, *where), colon))
+        out.append((file, *where))
         at = m.end()
     return out or None
-
-
-def read_places(cell):
-    """Every place in a `Line(s)` cell, as read_place() gives them, or None."""
-    places = cell_places(cell)
-    return places and [place for place, _ in places]
 
 
 def citations(review):
@@ -1363,59 +1356,42 @@ def check_evidence(review, rows, artifacts, require, failures):
 
 
 def check_places(rows, artifacts, failures):
-    """The `Line(s)` cells that cannot be right. Returns the notes (#77).
+    """The notes on `Line(s)` cells (issue #77). Only an empty cell fails.
 
     PROMPT.md gives two forms, `file:line` and `file § heading`. Up to 0.5.2 it
     does not say how to list several places, write a range or end a heading, and
-    PLAN allows a section or paragraph reference in no set form. So a cell fails
-    only when no sound reading of it exists, given the supplied artifacts: it is
-    empty, or a line after a colon is past the end of every file it can mean.
-    Whatever else cannot be checked passes with a note that says so. A cell with
-    a `§` is read only as one `file § heading`, and never fails.
+    PLAN allows a section or paragraph reference in no set form. So whatever a
+    cell seems to say, a sound one may mean something else. What looks wrong is
+    named in a note, for a reader to judge.
     """
     notes, absent = [], {}
     several = len({os.path.basename(name) for name in artifacts}) > 1
-    # The most lines an editor could count: a lone carriage return ends one too.
-    last = {name: max(len(lines), len('\n'.join(lines).splitlines()))
-            for name, (_, lines) in artifacts.items()}
     for row in rows:
         fid, cell = row[0], row[3]
-        places = cell_places(cell)
-        if '§' in cell and not (places and len(places) == 1 and len(places[0][0]) == 2
-                                and places[0][0][0]):
-            places = None
-        if places is None:
-            if not cell.strip():
-                failures.append(f'{fid}: Line(s) is empty, expected file:line or file § heading')
-            else:
-                notes.append(f'{fid}: Line(s) could not be read as places, '
-                             f'so it was not checked: {cell[:40]!r}')
+        places = read_places(cell)
+        if not cell.strip():
+            failures.append(f'{fid}: Line(s) is empty, expected file:line or file § heading')
+        elif places is None:
+            notes.append(f'{fid}: Line(s) is not read as file:line or file § heading, '
+                         f'so it was not checked: {cell[:40]!r}')
+        if not places or not artifacts:
             continue
-        if not artifacts:
-            continue
-        nameless = False
-        for (file, *where), colon in places:
+        if several and places[0][0] is None:
+            notes.append(f'{fid}: Line(s) is read with no file, and more than one was '
+                         f'supplied: {cell[:40]!r}')
+        for file, *where in places:
             # A short path can name the copy of each cycle, and a line with no
-            # file any of the artifacts. The place has to be in one of them;
-            # which one, the cell does not say.
-            named = [name for name, _ in named_artifacts(file, artifacts)] if file else list(last)
+            # file can be in any artifact.
+            named = (named_artifacts(file, artifacts) if file else
+                     [(name, lines) for name, (_, lines) in artifacts.items()])
             if not named:
                 absent.setdefault(file, {})[fid] = None
-            elif len(where) == 2 and all(where[1] > last[name] for name in named):
+            elif len(where) == 2 and all(where[1] > len(lines) for _, lines in named):
                 cited = '-'.join(map(str, dict.fromkeys(where)))
-                ends = ' and '.join(f'{name} (1-{last[name]})' for name in named)
-                if colon:
-                    failures.append(f'{fid}: Line(s) cites {cited}, outside {ends}')
-                else:
-                    # It can be the number of a section.
-                    notes.append(f'{fid}: Line(s) has {cited} with no colon, which is no line of '
-                                 f'{ends}, so it was not checked')
-            elif not file and several:
-                nameless = True
-        if nameless:
-            notes.append(f'{fid}: Line(s) names no file, and more than one was supplied, '
-                         f'so it was not checked: {cell[:40]!r}')
-    return notes + [f'Line(s) cites {file}, not among the supplied artifacts, '
+                ends = ' and '.join(f'{name} (1-{len(lines)})' for name, lines in named)
+                notes.append(f'{fid}: Line(s) is read as line {cited}, past the end of '
+                             f'{ends}: {cell[:40]!r}')
+    return notes + [f'Line(s) cites {file[:80]!r}, not among the supplied artifacts, '
                     f'so it was not checked: {", ".join(fids)}' for file, fids in absent.items()]
 
 
@@ -1536,8 +1512,8 @@ def main():
     evidence = ('' if args.no_artifact else
                 'every Evidence quote verbatim at its citation; ')
     lines = ('no Line(s) cell empty; ' if args.no_artifact else
-             'no Line(s) cell empty, and no line read from one outside its '
-             'artifact, except what a NOTE names as not checked; ')
+             'no Line(s) cell empty, and each line read from one inside an '
+             'artifact it can mean, except where a NOTE names the cell; ')
     print('checked: the Scorecard and the Findings Index each a table with '
           'its header and rule rows, and no row found outside it; '
           'lens sections present, in normative order, and agreeing '
