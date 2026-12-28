@@ -153,8 +153,8 @@ docs/design.md, review only". The agent is told to propose a goal, a level of ca
 and a rule for evidence, and to wait for your yes.
 
 - **What you get:** a summary in the chat and a file with the whole review. The file is
-  long: about 22 KB for a document of 66 lines, in the one trial of this version. Read
-  the summary first, then the list of fixes.
+  long: about 22 KB for a document of 66 lines, in a trial just before this release.
+  Read the summary first, then the list of fixes.
 - **Where it is:** in a folder outside what is reviewed, which the agent names. It can
   be a temporary one, so move the file if you want to keep it.
 - **What it takes:** that trial took about two minutes with Claude Sonnet 5.6. A longer
@@ -163,7 +163,7 @@ and a rule for evidence, and to wait for your yes.
 - **It can run your project's code.** For code, a review starts with the project's own
   build and tests, and those execute whatever the project contains. The agent is told
   to name the commands and wait for your yes. For code you do not trust, say no to
-  them.
+  them, and run the review where it can do no harm: an instruction is not a lock.
 - **It can change your files,** unless you said "review only". After that yes it
   applies the fixes it settles on, for up to three rounds, and does not ask again in
   between. It is told to
@@ -191,7 +191,7 @@ The agent can change your files this way too. After your yes it applies every
 fix it settles on, for up to three rounds, and `PROMPT.md` also lets it go ahead
 when no answer comes. Nothing there tells it not to fill in a fact that your
 text leaves out. Commit your work first, or say "review only" to get a list
-instead.
+instead. It can also run your project's build and tests, after asking you.
 
 **Start simple (human checklist use):** You don't need all 10 lenses to
 review by hand — try 🗑️ Subtract and 🛡️ Shield on your next PR and declare
@@ -250,7 +250,7 @@ executes the project's own code waits for the yes to the governors. State
 what you ran and what it returned at the top of the review: review
 attention is the expensive resource and must not be spent finding what a
 tool reports for free. PROMPT.md's PLAN section makes this a gate before
-governors and defines the tags for waiving it.
+the review itself and defines the tags for waiving it.
 
 Then, before any analysis, agree on scope, calibration, and evidence rules:
 

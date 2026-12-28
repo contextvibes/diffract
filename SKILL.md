@@ -62,7 +62,8 @@ review:
    - the person's request in their own words, with every limit in it, such as
      "review only"
    - what PLAN settled: the governors and the words that agreed to them, or that
-     nobody was there to agree; the results of the entry checks, and any failure
+     nobody was there to agree; the commands of the project that the person said
+     yes to; the results of the entry checks, and any failure
      the person waived
 3. If it cannot run the two scripts below, run them here on its review. If it
    cannot edit files, its review lists the fixes. Apply them here if the person

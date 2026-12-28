@@ -28,15 +28,16 @@ What a reviewer does differently:
 - leave that question out;
 - **ask before running the artifact's own code.** Its build and its tests ran before
   anyone had said yes to anything. They are now named together with the governors and
-  wait for the same yes. Without one, as in a run with nobody there, they are not run,
-  and the tag says `no yes`. To have them run then, name the commands in the request;
+  wait for the same yes. Without one, as in a run with nobody there, they are not run
+  at any point, and the review says so. To have them run then, name the commands in
+  the request;
 - open the review with a short answer to the question it was asked, for a reader who
   does not know Diffract;
 - go on to a second and third cycle on the first yes, and ask again only when a
   governor, the scope or a command changes. `PROMPT.md` did not say which.
 
-The last three come from a review of Diffract by itself and a trial by a new user, both
-run by an agent. What they do to a review has not been measured, and no script checks
+The last three come from a review of Diffract by itself and a trial in which an agent
+played a new user. What they do to a review has not been measured, and no script checks
 them.
 
 The check of form under *Scope and Nothing-Found Verification* stays: every lens has its

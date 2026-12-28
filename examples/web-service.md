@@ -21,7 +21,7 @@ service from other errors. These were fixed in this review.
 
 ## PLAN
 
-Entry checks to run after the yes, because they execute the project's own code:
+Entry checks to run after the yes, because they can execute what the project brings:
 `go build ./...`, `go test ./...`, `go vet ./...`.
 
 ```

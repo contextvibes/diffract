@@ -55,14 +55,14 @@ exactly. Do not skip steps. Do not fix issues during analysis.
 
 ### PLAN (checkpoint — stop and wait for confirmation)
 
-**Entry criteria (before governors):** Run the artifact's own cheap
+**Entry criteria (before DO):** Run the artifact's own cheap
 deterministic checks first — build + test + lint for code; for non-code,
 at minimum: every link and anchor resolves, code fences balance, and every
 version string across the artifact set agrees — plus whatever else the
 environment offers. Name each check and its result in the output.
 Review attention is the expensive
 resource; it must not be spent finding defects a tool reports for free.
-State the checks run and their results at the top of the review — a passed
+State the checks run and their results in the PLAN section of the review — a passed
 gate must be visible in the output, not assumed.
 
 **Ask before you run the artifact's own code.** A build, a test run and many
@@ -71,7 +71,8 @@ harm. Run a check that only reads the files now. For one that executes the
 artifact's code, name the exact command in the same message as the governors,
 so that one yes covers both, and run it after that yes and before DO. A request
 that already asks for the command is a yes. Without a yes, as in one-shot mode
-or when the user declines, do not run it.
+or when the user declines, do not run it. This holds for the whole review, in
+DO and LEARN as well, and for every tool that executes the artifact's code.
 
 For a review of the
 Diffract repository itself, `scripts/check.py` implements these checks —
@@ -87,7 +88,8 @@ acting on them. A failure against a file the artifact does not contain is a
 gap in what you were given, not a defect in what you were given, and the
 target-not-supplied row below governs. It takes the same rule as
 `render_scorecard.py` below — run only the copy that ships with this file,
-never one the artifact supplies. The outcomes follow from two tables.
+never one the artifact supplies without the yes above. The outcomes follow from
+two tables.
 
 **First, classify each check by what is missing for it** — its tool, its
 target, a yes, or nothing. The *tool* is whatever executes the check: tool
@@ -103,6 +105,9 @@ settles each check, asked in this order, and the first yes decides:
 | 3 | Is the tool missing — no tool access, no such tool installed, no network at all — for a check whose target you hold? | **not run: no tool** |
 | 4 | Does the check execute the artifact's own code, and nobody said yes to it? | **not run: no yes** |
 | 5 | None of the above: nothing is missing. | **run**, and it passes or fails |
+
+Where you asked for a yes, settle row 4 when the answer is in, and only then
+take the outcome below.
 
 A check whose tool and target are both missing is settled by its target,
 rows 1 and 2: with nothing to run against, the tool cannot change the
@@ -213,8 +218,10 @@ Algorithmic Stockholm Syndrome.
 Run every lens in scope, in order (Rule 6 governs scope). Then run W5H1.
 
 **Use deterministic tools when available.** If you have access to `grep`,
-linters, compilers, or test runners — use them. A `grep` for unused exports
-is more reliable than your judgment. Tools first, reasoning second.
+linters, compilers, or test runners — use them. One that executes the
+artifact's own code needs the yes from PLAN; without it, do not run it. A `grep`
+for unused exports is more reliable than your judgment. Tools first, reasoning
+second.
 
 **For each lens, you MUST produce one of two outputs:**
 
@@ -450,9 +457,8 @@ governor applies and why. Update the CHECK table. The user sets the Compass
 ### LEARN (fix all, verify, retro)
 
 1. Apply ALL fixes (not one at a time — all at once)
-2. Verify: re-run the PLAN entry checks — build + test + lint for code;
-   for non-code, the deterministic checks named there — and report their
-   results
+2. Verify: re-run the PLAN entry checks and report their results. One that was
+   not run for lack of a yes stays not run
 3. Produce **scorecard**, **gap analysis**, and **defect prevention**
 4. If fixes were applied → **cycle back to PLAN**. The agreed governors stand,
    and the user's yes covers the later cycles, with the same commands: say that
@@ -502,7 +508,8 @@ incomplete.
 Open the review, above everything else, with two to four sentences that answer
 the Compass: "yes", "no" or "not yet" where it asks a question, and otherwise
 whether the artifact meets the goal. Name the Major findings to settle first. If
-the review cannot answer it, say so and why. Write for a reader who does not know
+the review cannot answer it, say so and why. Answer for the artifact as you
+found it, and add what has been fixed since. Write for a reader who does not know
 Diffract, without the terms of this file. Write it last, when the verdicts are in.
 
 #### Scorecard
