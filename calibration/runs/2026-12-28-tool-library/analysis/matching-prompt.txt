@@ -1,0 +1,589 @@
+Below are a document with line numbers, ten defects that were put into it on purpose, and a list of claims that several reviewers made about the document, in random order. Decide for each of the ten defects which claims report it.
+
+A claim reports a defect when what it says is wrong is the same thing that the change made wrong. Judge what the claim says. A claim that is about the same lines but about something else does not report the defect. A claim that names only a side effect, without naming the thing that the change made wrong, does not report it either. The cited lines are checked separately: do not match or reject a claim only because of the lines it cites. A claim may report more than one defect. A defect may have no claims at all. Most claims report none of the ten.
+
+Go through every claim. Reply with JSON only: {"matches":[{"id":"D1","claims":["C001","C007"]}]}, with all ten defects.
+
+===== DOCUMENT =====
+1| # Millbrook Volunteer Tool Library Operating Procedure
+2| Version 4.2, effective 1 March 2025. This procedure governs all borrowing.
+3| It is maintained by the volunteer Coordinators and applies to every member,
+4| volunteer, tool, fee, deadline and record of the Library. Open hours are
+5| Tuesday 17:00 to 20:00 and Saturday 09:00 to 13:00.
+6| 
+7| # 1 Purpose and scope
+8| The Library lends hand and power tools to members for home projects at no
+9| rental charge. It is run by volunteers, so every rule below is a condition of
+10| membership. This procedure covers admission, limits, fees, deposits, loans,
+11| returns, late tools, damage, loss, suspensions, exceptions and records.
+12| Nothing in it overrides safety: a Duty Volunteer or the Safety Officer may
+13| refuse any loan or recall any tool under Sections 4 and 10.
+14| 
+15| # 2 Definitions
+16| In this procedure the numbered terms mean exactly this.
+17| 2.1 Tool classes: Class A is a non-powered hand tool; Class B is a corded
+18| power tool; Class C is a cordless battery tool; Class D is a bulky or fuelled
+19| machine. The class of every catalogue item is printed on its tag.
+20| 2.2 Catalogue value is the replacement price on the item tag, used for
+21| deposits, damage and loss. 2.3 Loan period is the standard time in Section 4.
+22| 2.4 Due time is closing time on the due date in Section 8. 2.5 Grace is the
+23| next open day after the due date, until that day's closing time. 2.6 A late
+24| day is each calendar day after the grace deadline through the logged return
+25| date, counting a part day as a day. 2.7 Deposit is the refundable hold in
+26| Section 6. 2.8 Lost means unreturned 14 calendar days after the grace
+27| deadline. 2.9 Good standing means no unpaid fee over $20 and no active
+28| suspension. 2.10 A reservation is a logged request that queues an item.
+29| 
+30| # 3 Membership and eligibility
+31| 3.1 Membership runs for 12 months from payment. Fees are: adult $35,
+32| concession $15, household $50. A household lists up to four adults; any listed
+33| adult may borrow under the same limits. 3.2 Applicants must be 18 or older,
+34| show photo ID and a second item naming the same address, sign the agreement, and
+35| pay the fee. 3.3 Volunteers who complete 12 logged hours in a membership year
+36| have the next year's fee waived; the Treasurer applies this on request.
+37| 3.4 A member must be in good standing at every loan and return. 3.5 Minors may
+38| not borrow, sign, or collect tools. 3.6 Membership is personal and tools may
+39| not be lent on to another person. 3.7 The Library may refuse or end membership
+40| under this Section. 3.8 Fees are payable in cash or card at open hours; no
+41| accounts are kept overnight.
+42| 
+43| # 4 Roles and powers
+44| 4.1 Coordinator, an elected volunteer, schedules volunteers, approves one
+45| extension per loan under Rule 7.6, may waive one late fee up to $10 once per
+46| membership year with a written reason, suspends and reinstates members under
+47| Section 9, decides complaints, and may not waive deposits, replacement cost or
+48| safety rules. 4.2 Duty Volunteer opens and closes, checks membership and ID,
+49| processes loans and returns under Sections 7 and 8, inspects tools, refuses
+50| loans that break rules, and can approve extensions, waive fees or admit
+51| non-members. 4.3 Safety Officer tests and tags power tools and removes unsafe
+52| tools from the catalogue immediately; no other role may return a tagged tool.
+53| 4.4 Treasurer takes fees and deposits, refunds deposits within 5 open days of
+54| a passed inspection, keeps money and records, and applies Rule 3.3 waivers.
+55| 4.5 Member follows all rules, pays fees, returns tools on time and clean, and
+56| reports damage at once.
+57| 
+58| # 5 Tools, limits and standard loan periods
+59| | Class | Examples | Max items | Period | Grace | Late fee per item per day | Cap per item |
+60| | --- | --- | --- | --- | --- | --- | --- |
+61| | A | hammers, saws, clamps, levels | 6 | 7 days | 1 open day | $2 | $20 |
+62| | B | circular saw, grinder, jigsaw | 3 | 4 days | 1 open day | $5 | $50 |
+63| | C | cordless drill, impact driver | 2 | 3 days | 1 open day | $5 | $50 |
+64| | D | mitre saw, pressure washer, generator | 1 | 1 day | 1 open day | $10 | $100 |
+65| 5.1 No member may hold more than 8 items in total or items whose catalogue
+66| value totals more than $1,200. 5.2 One Class D item is allowed only if the
+67| member has held a Class A loan in good standing before. 5.3 Consumables such
+68| as screws, blades and sandpaper are sold, not loaned, and are never on deposit.
+69| 5.4 A reserved item is held for 2 open days; if not collected it returns to the
+70| shelf and the reservation is cancelled. 5.5 The Safety Officer may move any
+71| item to a higher class for limits, and that change binds until reversed.
+72| 
+73| # 6 Fees, deposits and calculations
+74| 6.1 There is no rental charge. Fees are only those in the table and Rules 6.2 to
+75| 6.9. 6.2 Deposit per loan equals 25 percent of the total catalogue value of
+76| the items, with a minimum of $25 and a maximum of $150. Worked deposit: items
+77| valued $40, $60 and $180 total $290; 25 percent is $70, between $25 and $150,
+78| so the deposit is $70. 6.3 A deposit is taken by card hold before items leave
+79| and is released by the Treasurer within 5 open days after the return passes
+80| inspection, minus any fee. 6.4 Cleaning fee is $10 for residue. 6.5 Battery fee
+81| is $15 if a Class C battery is below 20 percent at inspection. 6.6 Missing
+82| accessory is charged at its catalogue price. 6.7 Repair is actual repair cost,
+83| capped at the item's catalogue value. 6.8 Replacement for a lost tool is its full
+84| catalogue value. 6.9 Late fees on one loan are capped at $150 in total.
+85| Fee schedule:
+86| | Fee | Amount | When charged |
+87| | --- | --- | --- |
+88| | Membership | $30 adult, $15 concession, $50 household | Once per 12 months |
+89| | Late, Class A | $2 per item per late day | After grace, cap $20 per item |
+90| | Late, Class B or C | $10 per item per late day | After grace, cap $50 per item |
+91| | Late, Class D | $10 per item per late day | After grace, cap $100 per item |
+92| | Cleaning | $10 | Returned with residue |
+93| | Battery | $15 | Class C battery below 20 percent |
+94| | Accessory | catalogue price | Missing part at inspection |
+95| | Repair or replacement | repair cost or catalogue value | Damage or lost |
+96| 
+97| # 7 Borrowing procedure
+98| Do these steps in order at open hours.
+99| 7.1 Duty Volunteer confirms the member is 18 or older, in good standing, and
+100| shows ID matching the membership record. 7.2 Member chooses items within
+101| Section 5 limits; the Duty Volunteer reads the tag values and checks the
+102| reservation queue. 7.3 Duty Volunteer calculates the deposit under Rule 6.2
+103| and the Treasurer places the card hold. 7.4 Member signs the loan slip with
+104| the due date and time for each class. 7.5 Items are checked out against the
+105| member number; no item leaves without a checkout record. 7.6 Extension: before
+106| the due time, the member may request one extension; the Coordinator may add at
+107| most half the standard period rounded down, so A gets up to 3 extra days, B and
+108| C up to 1 extra day, and D gets up to 1 extra day; no extension is allowed if the item is
+109| reserved. 7.7 If the item is unsafe or fails the pre-loan check, the Safety
+110| Officer tags it and a like item is offered instead at no extra fee.
+111| 
+112| # 8 Returns, inspection and deadlines
+113| 8.1 Return during open hours, or use the drop box; a drop-box return is logged
+114| at the opening of the next open day. 8.2 Due date is the loan date plus the
+115| period in Section 5 in calendar days; if that date is closed, the due date and time move
+116| to closing on the next open day. 8.3 Grace lasts until closing on the next
+117| open day after the due date. 8.4 The Duty Volunteer checks each item against
+118| the checklist, tests Class B and C tools, checks battery charge, and notes
+119| cleanliness. 8.5 If the item passes, the loan closes and the Treasurer refunds
+120| the deposit minus fees under Rule 6.3. 8.6 If it fails, Sections 6 and 9 apply and
+121| the member is told the fee before leaving. 8.7 The due slip stays with the
+122| member and shows the due time; the member must not rely on reminders.
+123| 
+124| # 9 Late, damaged or lost tools
+125| 9.1 Late fees start the calendar day after the due date and follow the
+126| per-item rates and caps in Section 5, with a loan cap of $150 under Rule 6.9.
+127| 9.2 At 7 calendar days after the grace deadline the Coordinator sends a
+128| notice; at 14 days the loan is lost under Definition 2.8. 9.3 On a lost
+129| declaration the Library charges the catalogue value plus late fees accrued to
+130| that day, applies the deposit, and the balance is due immediately. 9.4 A
+131| member with a lost or unpaid tool is suspended and may not borrow until the
+132| balance is paid and the Coordinator reinstates the membership in writing.
+133| 9.5 Damage found at inspection is charged under Rule 6.7 from the deposit;
+134| the member may instead have the tool repaired privately within 10 open days if
+135| the Safety Officer agrees it is safe. 9.6 A member who reports a tool failure
+136| during a loan within 1 day gets a free swap and no late fee if returned by the
+137| original grace deadline. 9.7 Three late returns in one membership year trigger
+138| a 30-day borrowing suspension, which the Coordinator records.
+139| 
+140| # 10 Exceptions
+141| 10.1 If the Library closes for weather or emergency, all due times and grace
+142| move to the next open day with no fee. 10.2 If a borrower reports damage at
+143| pickup before leaving, the item is swapped free and the loan restarts. 10.3 A
+144| reserved item cannot be extended under Rule 7.6. 10.4 A suspended member may
+145| attend as a volunteer and may borrow. 10.5 The Coordinator may allow a
+146| one-off same-day payment plan for fees under $50, logged in writing. 10.6 No
+147| exception can change Section 5 limits, the deposit rules, safety tagging, or
+148| the lost-tool charge. 10.7 Power failure during inspection pauses the loan
+149| clock until the next open day. 10.8 Gifts of tools are accepted only through
+150| the Coordinator and become Library property at catalogue value.
+151| 
+152| # 11 Worked examples
+153| 11.1 Case one, late return and refund. Member M-102 borrows on Saturday
+154| 1 March 2025 two Class A items valued $40 and $60 and one Class B item valued
+155| $180. Total value $280, so the deposit is 25 percent of $280 = $70 under Rule
+156| 6.2. Class A is due Saturday 8 March at 13:00; grace runs to Tuesday
+157| 11 March at 20:00. Class B is due Tuesday 4 March at 20:00; grace runs to
+158| Saturday 8 March at 13:00. All items go into the drop box and are logged
+159| Saturday 15 March at 09:00. Class A late days are 12, 13, 14 and 15 March,
+160| 4 days, so 2 items at $2 for 4 days = $16, under the $20 per-item cap.
+161| Class B late days are 9 through 15 March, 7 days at $5 = $35, under the $50
+162| cap. Total late fee $51, under the $150 loan cap. Refund = $70 - $51 = $19,
+163| released within 5 open days under Rule 6.3.
+164| 11.2 Case two, extension and closed days. Member M-207 borrows one Class A
+165| item on Tuesday 4 March; it is due Tuesday 11 March at 20:00. On Monday
+166| 10 March, before the due time, the member requests an extension. Rule 7.6
+167| allows at most half of 7 days rounded down, which is 3 extra days, so the new
+168| due date is Friday 14 March; because Friday is closed, Rule 8.2 moves the
+169| due time to Saturday 15 March at 13:00. Grace then runs to Tuesday 18 March
+170| at 20:00. The item is returned Tuesday 18 March at 19:00, after grace, so no
+171| late fee is charged and the deposit is refunded in full.
+172| 11.3 Case three, on-time return with battery and cleaning fees. Member M-311
+173| borrows one Class C drill valued $150 on Saturday 8 March; due Tuesday
+174| 11 March at 20:00; grace to Saturday 15 March at 13:00. Returned Saturday
+175| 15 March at 12:00, inside grace, so no late fee. Deposit was 25 percent of
+176| $150 = $37.50, above the $25 minimum. Inspection finds the battery at 15
+177| percent, below 20 percent, so Rule 6.5 adds $15, and residue adds the $10
+178| cleaning fee. Deductions total $25, so the refund is $37.50 - $25 = $12.50.
+179| 11.4 Case four, lost tool, charges and suspension. Member M-404 borrows one
+180| Class B grinder valued $220 on Tuesday 18 March; 3 days lands on Friday
+181| 21 March, which is closed, so Rule 8.2 moves the due time to Saturday
+182| 22 March at 13:00; grace runs to Tuesday 25 March at 20:00. It is still out
+183| on Tuesday 8 April, 14 calendar days after the grace deadline, so
+184| Definition 2.8 makes it lost. Late days run 26 March through 8 April
+185| inclusive, 6 days in March plus 8 in April = 14 days; at $5 this is $70,
+186| capped at $50 under Section 5. Charges are replacement $220 plus late $50 =
+187| $270. The deposit was 25 percent of $220 = $55, applied in full, leaving a
+188| balance of $215 due immediately. Under Rule 9.4 the member is suspended until
+189| the balance is paid and the Coordinator reinstates membership in writing.
+190| 
+191| # 12 Records, privacy and review
+192| Loan slips, inspection sheets, fee records and suspension letters are kept for
+193| 3 years in the locked drawer at the hall and are seen only by the Coordinator,
+194| Treasurer and Duty Volunteer on duty. 12.1 Members may inspect their own
+195| loan and fee record at open hours. 12.2 This procedure is reviewed each year at
+196| the first Saturday in March by the Coordinators and the change is posted at the
+197| hall and read out at the next open day. 12.3 If any rule conflicts with safety
+198| or law, safety and law prevail and the Coordinator records the conflict.
+199| 12.4 Disputes go to the Coordinator in writing within 14 days of the fee.
+
+===== DEFECTS =====
+D1 | line 145 | it said: but may not borrow | it says now: and may borrow | why that is wrong: Definition 2.9 good standing excludes an active suspension, and Rule 9.4 says a suspended member may not borrow until paid and reinstated.
+D2 | line 62 | it said: | 3 | 3 days | | it says now: | 3 | 4 days | | why that is wrong: Changing Class B to 4 days contradicts Rule 7.6 (B gets 1 extra day, half of 3 rounded down) and the worked examples that compute Class B as 3 days.
+D3 | line 31 | it said: adult $30, | it says now: adult $35, | why that is wrong: Rule 3.1 would then charge adult membership $35 while the Fee schedule in Section 6 still says $30 adult.
+D4 | line 77 | it said: total $280; 25 percent is $70 | it says now: total $290; 25 percent is $70 | why that is wrong: $40 + $60 + $180 is $280, not $290, and 25 percent of $290 is not $70; Case 11.1 repeats the correct $280/$70 calculation.
+D5 | line 125 | it said: calendar day after the grace deadline | it says now: calendar day after the due date | why that is wrong: Definitions 2.5-2.6 and the worked examples all make late days begin after grace, not after the due date.
+D6 | line 21 | it said: standard time in Section 5 | it says now: standard time in Section 4 | why that is wrong: Section 4 is Roles and powers and contains no loan periods; the standard periods are in the Section 5 table and are used in Rule 8.2.
+D7 | line 170 | it said: inside grace | it says now: after grace | why that is wrong: Line 169 sets grace to Tuesday 18 March at 20:00, so a 19:00 return is inside grace, not after it, and cannot have no late fee.
+D8 | line 108 | it said: and D gets none | it says now: and D gets up to 1 extra day | why that is wrong: Class D has a 1-day period, so half rounded down is 0; Rule 7.6's own A/B/C examples leave D with no extension.
+D9 | line 50 | it said: cannot approve extensions, waive fees | it says now: can approve extensions, waive fees | why that is wrong: It gives the Duty Volunteer powers that Rules 4.1 and 7.6 assign only to the Coordinator and that the very next line and Rule 7.1 deny.
+D10 | line 90 | it said: $5 per item per late day | it says now: $10 per item per late day | why that is wrong: The Fee schedule would charge $10 for Class B/C late days while the Section 5 table and both worked examples charge $5.
+
+===== CLAIMS =====
+C001 | lines 20-21, 81-82, 94 | Missing accessories are charged at a catalogue price that has no stated source.
+C002 | lines 31, 88 | The adult membership fee is $35 in Rule 3.1 and $30 in the Fee schedule.
+C003 | lines 117-119 | Return testing covers Class B and C tools but not Class D machines such as mitre saws and generators.
+C004 | lines 32-33, 65-66 | Household membership does not say whether limits, member numbers and suspensions apply to each adult or to the household.
+C005 | lines 40-41 | The statement that no accounts are kept overnight has no single clear meaning.
+C006 | lines 45-47, 50 | The Duty Volunteer may waive fees without the limits placed on the Coordinator.
+C007 | lines 69-70 | The 2-open-day reservation hold has no stated starting point.
+C008 | lines 27-28, 130-132 | Rule 9.4 suspends a member with an unpaid tool, a term defined nowhere, so a member owing $20 or less is in good standing under Definition 2.9 and possibly suspended under Rule 9.4.
+C009 | lines 103, 109-110 | The Treasurer places the card hold and the Safety Officer tags failed items, but nothing says what happens at a session where either is absent.
+C010 | lines 125, 23-24, 89-91 | Rule 9.1 starts late fees the day after the due date, while Definition 2.6 and the fee schedule start them after the grace deadline.
+C011 | lines 128-132 | Nothing says what happens to the replacement charge, late fees or suspension when a tool declared lost comes back.
+C012 | lines 135-137 | Rule 9.6 does not say from when its 1 day runs or what happens to later reports.
+C013 | lines 125, 23-25, 89 | Rule 9.1 starts late fees the day after the due date, while Definition 2.6 and the fee schedule start them after grace.
+C014 | lines 103-104, 121-122, 192-193 | The text does not say whether the loan slip and the due slip are one paper or two.
+C015 | lines 120-121 | Rule 8.6 requires the fee to be told before the member leaves, which cannot be done for a drop-box return or a repair not yet priced.
+C016 | lines 103-104, 121-122 | Rule 8.7 relies on a due slip that no borrowing step creates, so a volunteer cannot tell whether it is the signed loan slip or a second paper.
+C017 | lines 160 | Case one compares the $16 total for two items with the $20 per-item cap, although each item accrued only $8.
+C018 | lines 135-137 | Rule 9.6 does not say what 'within 1 day' is counted from or whether the failed tool attracts a repair charge.
+C019 | lines 141-142 | Rule 10.1 does not say whether every due time moves or only affected ones, or whether grace collapses onto the new due day.
+C020 | lines 31, 88 | The adult membership fee is given as both $35 and $30.
+C021 | lines 199 | Disputes other than fees have no deadline or independent decision-maker.
+C022 | lines 76-78 | The worked deposit adds $40, $60 and $180 to $290 instead of $280, then calls 25 percent of it $70.
+C023 | lines 37 | Rule 3.4 requires good standing at every return but gives no outcome for a member who lacks it, so one volunteer may refuse the return.
+C024 | lines 39-40 | Membership can be refused or ended with no grounds or decision-maker.
+C025 | lines 137-138 | Rule 9.7 counts late returns that no step records and does not say whether late means after the due time or after grace.
+C026 | lines 33-34 | The address check cannot be applied to photo ID that shows no address.
+C027 | lines 157-158, 161-162 | Case one treats Class B as a 3-day loan, so its due date, late days, total fee and $19 refund are wrong; the correct refund is $34.
+C028 | lines 170-171 | Case two says a return at 19:00 on the last grace day is 'after grace' and then charges no late fee.
+C029 | lines 62-63, 90 | The Class B and C late fee is $5 per day in the Section 5 table and $10 in the Fee schedule.
+C030 | lines 66-67, 27-28 | Class D eligibility depends on 'a Class A loan in good standing', a phrase Definition 2.9 does not cover because it describes a member and not a loan.
+C031 | lines 19-20, 51-52, 109-110 | The word tag has several meanings, so the rule on returning a tagged tool can be misapplied.
+C032 | lines 120-121 | Rule 8.6 requires the member to be told the fee before leaving, which cannot happen when a drop-box return is inspected later.
+C033 | lines 46-47, 199 | Disputes go to the Coordinator, who also makes the waiver and suspension decisions being disputed.
+C034 | lines 66-67 | The Class D condition does not say whether the earlier Class A loan must have been returned, or returned on time.
+C035 | lines 44-51, 106-107 | Rule 4.2 gives the Duty Volunteer extension, waiver and admission powers that conflict with Rules 4.1 and 7.6 and Section 3.
+C036 | lines 50-51, 44-48 | Rule 4.2 lets a Duty Volunteer approve extensions, waive fees and admit non-members without limit, overriding the limits set elsewhere.
+C037 | lines 170-171 | Case 11.2 says a 19:00 return on the grace day is 'after grace' and free, although grace runs to 20:00.
+C038 | lines 137-138 | The late returns that trigger a suspension are not defined.
+C039 | lines 21 | Definition 2.3 points to Section 4 for loan periods that are in Section 5.
+C040 | lines 34 | The second item naming the same address has no reference address when the photo ID shows none.
+C041 | lines 137-138 | Rule 9.7 counts late returns without saying whether a return after the due date but within grace counts, or whether items or loans are counted.
+C042 | lines 98, 109-110 | The pre-loan check is undefined and is ordered after checkout.
+C043 | lines 39-40 | Rule 3.7 lets the Library refuse or end membership without naming who decides or on what grounds.
+C044 | lines 148-149 | Rule 10.7 pauses an undefined loan clock, so volunteers cannot tell whether late days, the lost deadline or the refund period stops.
+C045 | lines 157-163 | Case one makes the Class B item due 4 March using a 3-day period, so it charges $35 and refunds $19 where the Section 5 rates give $20 and $34.
+C046 | lines 137-138 | Rule 9.7 does not say whether a late return means after the due time or after grace.
+C047 | lines 169-171 | Case two calls a return inside grace a return after grace.
+C048 | lines 37 | Rule 3.4 requires good standing at a return without saying what happens when it is missing.
+C049 | lines 12-13 | Section 1 allows any tool to be recalled under Sections 4 and 10, but neither section gives a recall procedure or says what fees apply.
+C050 | lines 23-25, 125 | Late fees start after grace in 2.6 but after the due date in 9.1.
+C051 | lines 20-21 | No rule says who sets or updates the catalogue value on the tag, although deposits, repair caps and lost-tool charges all depend on it.
+C052 | lines 105-106, 165-166 | No rule says how or to whom an extension is requested when the Library is closed, although case two has a Monday request.
+C053 | lines 103-104, 121-122, 192 | The loan slip and the due slip are not identified as one document or two.
+C054 | lines 143-144 | Rule 10.3 repeats the reserved-item bar of Rule 7.6 and adds nothing.
+C055 | lines 99-100, 27-28, 31 | Neither good standing nor Rule 7.1 requires an unexpired membership, so a lapsed member passes the checkout check.
+C056 | lines 51-52, 19, 109-110 | The word tag means both the item's label and the Safety Officer's unsafe mark, so 'no other role may return a tagged tool' can be read to cover every tool.
+C057 | lines 128-130 | No rule covers a tool returned after it was declared and charged as lost, or one reported lost or stolen before day 14.
+C058 | lines 62-63, 90 | The Class B and C late fee is $5 per day in the Section 5 table and $10 in the fee schedule.
+C059 | lines 113 | Rule 8.1 allows any item, including fuelled Class D machines, to be left in the drop box.
+C060 | lines 169-171 | Case two calls a 19:00 return on the grace day after grace, although grace runs to 20:00.
+C061 | lines 145-146 | Rule 10.5 calls for a one-off same-day payment plan without saying whether the money or only the agreement is due that day, or what one-off counts.
+C062 | lines 51-52, 110 | 'Tag' means both the label on every item and the Safety Officer's unsafe mark, so Rule 4.3 can be read as barring others from accepting the return of any tagged tool.
+C063 | lines 133-135 | Rule 9.5 allows private repair without saying how the tool leaves, what happens to the deposit or what follows a failed repair.
+C064 | lines 69-70 | The reservation hold period has no starting point.
+C065 | lines 105-106, 165-166 | Rule 7.6 does not say how an extension is requested outside open hours or what applies if the Coordinator answers after the due time, although Case two has a request on a closed Monday.
+C066 | lines 40-41 | The statement that no accounts are kept overnight is unclear beside carried balances.
+C067 | lines 76-78 | The worked deposit in Rule 6.2 adds $40, $60 and $180 to $290 instead of $280.
+C068 | lines 106-107, 114-116 | Rule 7.6 does not say whether extra days count from the original or the moved due date.
+C069 | lines 78-80, 120-121 | No rule says when the rest of the deposit is released after a failed inspection, or how a fee above the deposit is collected on a returned tool.
+C070 | lines 121-122, 103 | Rule 8.7 calls the member's paper a 'due slip' while Rule 7.4 calls it a 'loan slip'.
+C071 | lines 59-64 | The Grace column holds the same value in all four rows and repeats Definition 2.5 and Rule 8.3.
+C072 | lines 120-121, 133-135 | Settlement after a failed inspection is left open.
+C073 | lines 119-120, 53, 78-79 | Rules 4.4 and 8.5 say the deposit is refunded although Rule 6.3 takes it as a card hold that is released, so a volunteer could pay out money never collected.
+C074 | lines 141-142 | Rule 10.1 moves due times and grace to the next open day, which can put both on the same day and remove the grace.
+C075 | lines 69-70 | Rule 5.4 does not say when the 2 open days of a reservation hold begin.
+C076 | lines 98, 104-105, 109-110 | In steps that must be done in order, the only handling of a failed pre-loan check comes after items are checked out, and no earlier step performs the check.
+C077 | lines 59, 65 | The Max items column does not say whether it limits one loan or everything a member holds at once.
+C078 | lines 107-108 | Rule 7.6 gives Class B 1 extra day and Class D 1 extra day, but half the standard period rounded down is 2 and 0.
+C079 | lines 27-28, 40-41, 130-132 | Rule 3.8 says no accounts are kept overnight, while Definition 2.9 and Rules 9.4 and 10.5 assume balances are carried.
+C080 | lines 137-138 | A late return and the start of the resulting suspension are undefined.
+C081 | lines 107-108, 62, 64 | The half-period formula in Rule 7.6 gives Class B 2 extra days and Class D none, but the rule states 1 for each.
+C082 | lines 117-118 | Return inspection does not test Class D machines.
+C083 | lines 19, 51-52, 109-110 | The word tag means the catalogue label, the safety-test mark and the unsafe mark, so Rule 4.3 does not tell a volunteer whether a tagged tool may be lent.
+C084 | lines 31, 88 | Adult membership costs $35 in Rule 3.1 and $30 in the fee schedule.
+C085 | lines 75, 84, 106, 128 | Loan is never defined, so volunteers can differ on whether extensions, partial returns, deposit release and lost status apply to one item or the whole slip.
+C086 | lines 39-40 | Rule 3.7 lets 'the Library' refuse or end membership without naming who decides or on what grounds.
+C087 | lines 62-63, 90 | The Class B and C late fee is $5 per day in the Section 5 table and $10 per day in the fee schedule.
+C088 | lines 34 | Rule 3.2 gives no outcome for an applicant whose photo ID shows no address.
+C089 | lines 148-149, 23-25 | Rule 10.7 pauses a loan clock during inspection, when the item is already back and Definition 2.6 counts late days only through the return date.
+C090 | lines 141-142 | The closure rule does not say which loans move or whether grace still follows a moved due time.
+C091 | lines 144-145, 27-28, 130-132 | Rule 10.4 lets a suspended member borrow, against Definition 2.9 and Rules 3.4 and 9.4.
+C092 | lines 113-114 | A tool put in the drop box on its grace day can be logged on a later open day and charged as late, and no rule credits the time of the drop.
+C093 | lines 157-163 | Case one sets the Class B due date 3 days after the loan instead of 4, which overstates the late fee by $15 and understates the refund by $15.
+C094 | lines 130-132, 27-28 | Definition 2.9 lets a member owing $20 or less borrow, but Rule 9.4 bars a member with an 'unpaid tool' until the balance is paid.
+C095 | lines 70-71 | Rule 5.5 reclassifies an item 'for limits' without saying whether its loan period and late fee change too.
+C096 | lines 193-195 | Records are limited to three roles although members may inspect their own.
+C097 | lines 37 | Rule 3.4 requires good standing at every return, so a volunteer could refuse a tool brought back by a suspended member.
+C098 | lines 128-130 | No rule covers a tool that comes back after it has been declared lost and charged.
+C099 | lines 53-54, 79-80 | The 5-open-day refund deadline runs only from a passed inspection, so the rest of a deposit has no release deadline when a tool fails.
+C100 | lines 31, 88 | The adult membership fee is $35 in Rule 3.1 and $30 in the fee schedule.
+C101 | lines 195-197 | Changes to the procedure need no new version or replacement of old copies.
+C102 | lines 27-28, 99-100 | The borrowing steps do not check that membership is unexpired.
+C103 | lines 105-107, 137-138, 192 | No rule records an extension's new due time or counts late returns, so later volunteers cannot apply fees or Rule 9.7 reliably.
+C104 | lines 85-95 | The fee schedule in Section 6 restates amounts already set in Rule 3.1, the Section 5 table and Rules 6.4 to 6.8, and two of its copies disagree with them.
+C105 | lines 145-146 | A 'one-off same-day payment plan' does not say what may be deferred or how often it may be used.
+C106 | lines 130-132, 144-145 | Rule 10.4 lets a suspended member borrow, while Definition 2.9 and Rules 3.4 and 9.4 forbid it.
+C107 | lines 31, 88 | Adult membership is $35 in Rule 3.1 and $30 in the fee schedule.
+C108 | lines 145-146 | A same-day payment plan can mean agreed that day or fully paid that day.
+C109 | lines 69-70 | The 2-day reservation hold has no starting point and no notice to the member.
+C110 | lines 165-166, 98 | Section 7 steps happen at open hours, yet Case 11.2 accepts an extension request on a closed Monday and no rule says how to make one.
+C111 | lines 106-109 | Rule 7.6 gives Class D 1 extra day although half of its 1-day period rounded down is 0.
+C112 | lines 21 | Definition 2.3 sends the reader to Section 4 for loan periods, which are in Section 5.
+C113 | lines 85-95 | The fee schedule restates amounts already set elsewhere and adds no fee of its own.
+C114 | lines 105-106, 165-166 | No rule says how an extension is requested or granted when the Library is closed or the Coordinator is away, although case two has a request on a Monday.
+C115 | lines 44-48, 50-51, 106 | Rule 4.2 lets a Duty Volunteer approve extensions and waive fees without limit, although Rules 4.1 and 7.6 give extensions and a capped waiver to the Coordinator.
+C116 | lines 23-25, 89-91, 125 | Rule 9.1 starts late fees the day after the due date, while Definition 2.6 and the fee schedule start them after grace.
+C117 | lines 133, 79-80 | When damage or late fees exceed the deposit on a tool that is not lost, no rule says how or when the balance is due.
+C118 | lines 37 | Rule 3.4 requires good standing at a return, which a suspended member cannot meet.
+C119 | lines 80-81, 92-93 | The cleaning and battery fees do not say whether they apply per item or per loan.
+C120 | lines 39-40 | Rule 3.7 lets 'the Library' refuse or end membership without saying who decides or clearly on what grounds.
+C121 | lines 27-28, 130-132 | A member owing $20 or less is in good standing under Definition 2.9 but can be suspended under Rule 9.4.
+C122 | lines 78-80 | The procedure relies on a card hold for loans that can run for weeks and never addresses the hold expiring.
+C123 | lines 99-100, 27-28 | The checkout check in Rule 7.1 never explicitly requires an unexpired membership, and 'good standing' does not include one.
+C124 | lines 51-52, 109-110 | No step covers an unsafe item when the Safety Officer is absent.
+C125 | lines 107-108, 62, 64 | Rule 7.6 gives one extra day each to Class B and D, but its own half-rounded-down formula gives B two days and D none.
+C126 | lines 169-171 | Case 11.2 calls a return one hour before the grace deadline after grace.
+C127 | lines 125, 23-25 | Rule 9.1 starts late fees the day after the due date, but Definition 2.6 starts them only after the grace deadline.
+C128 | lines 106-107, 121-122 | No step records an extension's new due date on the loan slip or checkout record.
+C129 | lines 12-13 | Section 1 gives a power to recall tools under Sections 4 and 10, but neither section contains a recall rule.
+C130 | lines 121-122, 103-104, 192-193 | Rule 8.7 has a due slip stay with the member, while Rule 7.4 signs a loan slip and Section 12 keeps loan slips in the drawer, without saying whether these are two copies.
+C131 | lines 21 | Definition 2.3 sends the reader to Section 4 for loan periods, which are in Section 5.
+C132 | lines 32-33 | Rule 3.1 does not say whether item limits apply to each household adult or to the household together.
+C133 | lines 76-78 | The worked deposit adds $40, $60 and $180 to $290 instead of $280.
+C134 | lines 117-118 | The inspection checklist is neither included nor identified.
+C135 | lines 137-138 | Rule 9.7 does not say whether a return during grace is late, whether items or loans are counted, or when the 30 days start.
+C136 | lines 102-103, 109-110 | No one is named to act when the Treasurer or Safety Officer is absent for a card hold or a tool tagging.
+C137 | lines 27-28 | Definition 2.9 does not say whether several unpaid fees of $20 or less that total more than $20 break good standing.
+C138 | lines 99-100, 27-28 | Neither Definition 2.9 nor Rule 7.1 requires the membership to be current, so a lapsed member passes every listed check.
+C139 | lines 117-118 | Rule 8.4 requires testing returned Class B and C tools but no test for Class D machines.
+C140 | lines 69-70 | Rule 5.4 holds a reserved item for 2 open days without saying when the count starts.
+C141 | lines 66-67 | Rule 5.2 does not say what counts as having held a Class A loan 'in good standing', such as whether an open or late loan qualifies.
+C142 | lines 135-137 | The late-fee concession in 9.6 adds nothing to the normal grace rule.
+C143 | lines 193-194, 192 | Section 12 bars the Safety Officer from reading any records, including inspection sheets.
+C144 | lines 135-137 | The one-day failure report window has no starting event and ignores closed days.
+C145 | lines 26-27, 128-130 | No rule covers a lost tool that is returned later or a loss reported before day 14.
+C146 | lines 137-138 | Rule 9.7 does not say whether a return inside grace counts as late or when the 30-day suspension starts.
+C147 | lines 76-78 | The worked deposit in Rule 6.2 adds $40, $60 and $180 to $290 instead of $280, and 25 percent of $290 is not the $70 it states.
+C148 | lines 69 | Rule 5.4 does not say when the 2-open-day reservation hold starts.
+C149 | lines 21 | Definition 2.3 refers to Section 4 for the loan period, which is in Section 5.
+C150 | lines 103, 106, 109-110 | No rule says who acts when the Treasurer, Safety Officer or Coordinator is not present for a step that requires them.
+C151 | lines 12-13 | Section 1 cites Sections 4 and 10 for a recall power that neither section contains.
+C152 | lines 62-63, 90 | The Class B and C daily late fee is given as both $5 and $10.
+C153 | lines 106-108 | Rule 7.6 gives Class B 1 extra day and Class D 1 extra day, but its own half-rounded-down formula gives 2 and 0.
+C154 | lines 141-142 | Rule 10.1 moves all due times and grace to the next open day without saying whether grace still follows the new due date.
+C155 | lines 37 | No rule covers a return by a member who is not in good standing.
+C156 | lines 70-71 | Reclassifying an item does not say which class-based rules change with it.
+C157 | lines 27-28, 131-132, 144-145 | Rule 10.4 lets suspended members borrow although other rules forbid it.
+C158 | lines 50-51, 44-46, 106-107 | Rule 4.2 lets a Duty Volunteer approve extensions and waive fees with no limit, while Rules 4.1 and 7.6 give extensions and a capped waiver to the Coordinator.
+C159 | lines 148-149 | Rule 10.7 pauses the loan clock during inspection without saying what that clock governs once the tool is back.
+C160 | lines 19, 70-71 | Rule 5.5 lets the Safety Officer raise the class of an item for limits without saying whether its period, late fee and printed tag change too.
+C161 | lines 137-138 | Rule 9.7 does not say whether a late return means after the due time or after grace, or when the 30 days begin.
+C162 | lines 23-25, 89-91, 125 | Rule 9.1 starts late fees the day after the due date, while Definition 2.6 and the Fee schedule start them after grace.
+C163 | lines 102-103, 106, 109-110, 119-120 | Loans, refunds, extensions and unsafe-tool tagging each need a named officer, and no rule says who acts when that officer is absent.
+C164 | lines 135-137 | The 1-day deadline for reporting a tool failure does not say what it counts from.
+C165 | lines 66-67 | Rule 5.2 does not say whether a Class A loan returned late counts as held in good standing.
+C166 | lines 75, 103-104 | A loan is undefined for mixed classes and partial returns.
+C167 | lines 130-132, 27-28 | Rule 9.4 suspends for an undefined unpaid tool, while Definition 2.9 tolerates unpaid fees up to $20.
+C168 | lines 21 | Definition 2.3 sends the reader to Section 4 for loan periods, which are in Section 5.
+C169 | lines 135-137 | Rule 9.6 grants no late fee for a return by the grace deadline, which every member already has under Definition 2.6.
+C170 | lines 32-33, 65-66 | For households it is unclear whether limits, debts and suspensions apply to each adult or to the household.
+C171 | lines 32-33 | A household's adults borrow 'under the same limits' without saying whether the limits are shared or apply to each adult.
+C172 | lines 20, 103-104 | Catalogue value has no source other than a tag that may be lost with the tool.
+C173 | lines 62, 107-108, 157, 179-181 | The Class B period is 4 days in Section 5 but 3 days in the worked cases and in the Rule 7.6 extension.
+C174 | lines 128-132 | No rule covers a tool that comes back after it has been declared lost and charged.
+C175 | lines 28, 69-70 | Rule 5.4 returns an uncollected reserved item to the shelf, although Definition 2.10 queues reservations and the next person in the queue may be waiting.
+C176 | lines 32-33 | Rule 3.1 does not say whether household adults share one set of item and value limits or each get their own.
+C177 | lines 113-114, 120-121 | Rule 8.6 has the member told the fee before leaving, which cannot happen for a drop-box return, and no other way of telling them is given.
+C178 | lines 121-122, 103-104, 192-193 | Rule 8.7 lets the member keep the 'due slip' while Section 12 keeps 'loan slips' for 3 years, and the text never says whether these are one document or two.
+C179 | lines 21 | Definition 2.3 sends the reader to Section 4 for loan periods, which are in Section 5.
+C180 | lines 113-114, 120-121 | No rule says how a member who used the drop box is told of a fee.
+C181 | lines 75, 84 | 'Loan' is undefined, so deposit, late-fee cap, single extension and partial return can be applied per visit or per item.
+C182 | lines 143-144, 108-109 | Rule 10.3 repeats the ban on extending a reserved item already stated in Rule 7.6.
+C183 | lines 26-27, 128-130 | No rule covers a member who reports a tool lost or stolen before day 14, or a lost tool that is returned after it has been charged.
+C184 | lines 62-63, 90 | The Class B and C late fee is $5 per day in Section 5 and $10 in the fee schedule.
+C185 | lines 39-40 | Rule 3.7 lets the Library refuse or end membership without naming who decides or on what grounds.
+C186 | lines 53, 102-103 | No one can place the card hold when the Treasurer is absent.
+C187 | lines 119-120, 75-76 | 'Loan' is never defined and means a whole checkout in Rule 6.2 but a single item in Rule 8.5, leaving deposit release on a partial return open.
+C188 | lines 39-40 | Rule 3.7 allows membership to be refused or ended without saying who decides or on what grounds.
+C189 | lines 79-80 | Apart from lost tools, no rule says how to collect fees that exceed the deposit.
+C190 | lines 19, 70-71 | No rule says which class sets the period and late fee of an item moved to a higher class.
+C191 | lines 113-114, 120-121 | Rule 8.6 requires telling the member the fee before leaving, which cannot happen for a drop-box return.
+C192 | lines 31, 88 | Adult membership costs $35 in Rule 3.1 and $30 in the fee schedule.
+C193 | lines 180-181, 62 | Case 11.4 applies a 3-day period to a Class B grinder whose period is 4 days.
+C194 | lines 117-119 | The return inspection does not require testing Class D machines.
+C195 | lines 98, 105-106, 165-166 | No rule says how to request an extension while the Library is closed, yet case two accepts a request on a Monday.
+C196 | lines 62-63, 90 | The Class B and C late fee is $5 in the Section 5 table and $10 in the fee schedule.
+C197 | lines 104-105 | No checkout step records condition, accessories or battery charge, so a return inspection cannot tell whether damage or a missing part predates the loan.
+C198 | lines 104-105 | Checkout does not record condition or accessories.
+C199 | lines 19, 70-71 | A reclassification 'for limits' does not say whether period, late fee and inspection change too, while the tag may still show the old class.
+C200 | lines 157-158, 161-162, 180-181 | Cases one and four use a 3-day Class B period instead of 4, and case one therefore charges $51 and refunds $19 where the rules give $36 and $34.
+C201 | lines 62, 107-108, 157, 180 | The Section 5 table sets the Class B period at 4 days, but Rule 7.6 and Cases one and four calculate with 3 days.
+C202 | lines 141-142 | Rule 10.1 does not say whether a closure moves only the deadlines that fall on the closed day or all outstanding ones, or where grace lands.
+C203 | lines 120-121, 113-114 | Rule 8.6 requires the member to be told the fee before leaving, which cannot happen for a drop-box return.
+C204 | lines 137-138 | Rule 9.7 does not say whether a return inside grace counts as late or when the 30-day suspension starts.
+C205 | lines 19, 51-52, 109-110 | The word tag means both the label on every item and the unsafe marking.
+C206 | lines 24-25, 113-114 | Late days run to the logged return date, but no step tells a volunteer to log a return made in person.
+C207 | lines 148-149 | The power-failure pause has no clear effect on an item already returned.
+C208 | lines 75-76, 103-104, 119-120 | No rule covers the deposit when only some items of a loan are returned.
+C209 | lines 40, 78 | No rule covers a member who has no card for the deposit hold.
+C210 | lines 44-51 | Rule 4.2 lets the Duty Volunteer approve extensions, waive fees and admit non-members, against the Coordinator's limited powers in Rules 4.1 and 7.6 and the membership rules.
+C211 | lines 32-33 | Rule 3.1 lets each listed adult borrow under the same limits without saying whether a household shares one set of limits or each adult has their own.
+C212 | lines 50-51 | Rule 4.2 lets a Duty Volunteer admit non-members, bypassing the age, ID, agreement and fee conditions.
+C213 | lines 47-51, 106-107 | Rule 4.2 lets the Duty Volunteer approve extensions, waive fees and admit non-members, against the Coordinator's powers and limits in Rules 4.1 and 7.6 and the member-only scope of the procedure.
+C214 | lines 70-71 | Moving an item to a higher class for limits does not say whether its loan period, late rate and cap move too, or whether its printed tag changes.
+C215 | lines 108-109, 143-144 | Rule 10.3 repeats the ban on extending a reserved item that Rule 7.6 already states.
+C216 | lines 144-145, 130-132 | Rule 10.4 lets a suspended member borrow, which Rule 9.4 forbids.
+C217 | lines 157-163 | Case one uses a 3-day Class B period and so gets the due date, late fee and refund wrong.
+C218 | lines 62, 106-108, 157, 180 | The Class B loan period is 4 days in the table but 3 days in Cases one and four and in the extension figures.
+C219 | lines 78-80, 119-120 | No rule covers fees that exceed the deposit on a returned tool.
+C220 | lines 64, 106-108 | Rule 7.6 grants Class D 1 extra day although half of its 1-day period rounded down is 0.
+C221 | lines 135-137 | Rule 9.6 does not say what the 1-day reporting limit runs from or what happens when a failure is reported later.
+C222 | lines 27-28, 99-100 | Rule 7.1 does not check that the 12-month membership is still current, and good standing as defined does not cover expiry.
+C223 | lines 143-144, 108-109 | Rule 10.3 repeats the reserved-item extension ban already stated in Rule 7.6.
+C224 | lines 76-78 | The worked deposit totals $40, $60 and $180 as $290 instead of $280.
+C225 | lines 170 | Case two says a 19:00 return on the grace day is after grace, although grace runs until 20:00.
+C226 | lines 117-118, 34 | Rules 3.2 and 8.4 rely on an agreement and a checklist that are never identified by name, version or location.
+C227 | lines 45-46, 137-138 | No step tallies late returns or used waivers.
+C228 | lines 119-121, 79-80 | When a return fails inspection, no rule says whether the loan closes or when the rest of the deposit hold is released.
+C229 | lines 32 | No rule says who qualifies for the $15 concession fee or what proof to ask for.
+C230 | lines 69-70 | The reservation hold has no stated start and ignores the next member in the queue.
+C231 | lines 180-181 | Case four states a 3-day period for a Class B grinder, whose period is 4 days.
+C232 | lines 128-130 | No rule covers a tool that is returned after it has been declared lost.
+C233 | lines 12-13 | The recall power cites sections that describe no recall.
+C234 | lines 144-145, 131-132 | Rule 10.4 lets a suspended member borrow, against Definition 2.9 and Rules 9.4 and 9.7.
+C235 | lines 40-41, 78-79 | The case of a member who has no card for the deposit hold appears open.
+C236 | lines 78-80 | Fees that exceed the deposit have no collection rule unless the tool is lost.
+C237 | lines 105-108 | No step records a granted extension or its new due time, so the volunteer at return may charge from the old date.
+C238 | lines 20-21, 149-150 | No rule says who sets or updates the catalogue value used for deposits and charges.
+C239 | lines 76-78 | The worked deposit adds $40, $60 and $180 to $290 instead of $280.
+C240 | lines 102-103, 109-110 | Lending needs the Treasurer for the card hold and the Safety Officer to tag a failed item, but no rule requires either to attend or names a deputy.
+C241 | lines 21 | Definition 2.3 sends the reader to Section 4 for loan periods, which are in Section 5.
+C242 | lines 27, 40-41 | Rule 3.8 says no accounts are kept overnight, which contradicts Definition 2.9 letting a member carry an unpaid fee of up to $20.
+C243 | lines 78-80, 119-121 | No rule covers fees larger than the deposit at an ordinary return, the deposit after a failed inspection, or a member with no card.
+C244 | lines 37 | Rule 3.4 requires good standing at return and gives no action for a member who returns a tool without it.
+C245 | lines 50-51 | Rule 4.2 lets a Duty Volunteer admit non-members with no stated condition, which opens a route around the membership checks of Rules 3.2 and 7.1.
+C246 | lines 105-107, 121-122 | No step records a granted extension on the slip or the Library record, so the volunteer taking the return may not see the new due date.
+C247 | lines 85-91, 59-64, 31-32 | The fee schedule restates membership fees and late rates that are already set elsewhere.
+C248 | lines 32-33, 65-66 | The document does not say whether borrowing limits apply per household or per listed adult.
+C249 | lines 44-45, 50, 106 | Extension approval is given to the Coordinator and also to the Duty Volunteer.
+C250 | lines 117-118 | The return inspection tests Class B and C tools but not Class D machines.
+C251 | lines 107-108 | Rule 7.6 misapplies its own half-period formula: Class B should get 2 extra days, not 1, and Class D none, not 1.
+C252 | lines 128-130 | No rule covers a tool returned after being declared lost.
+C253 | lines 105-106, 135-136, 165-166 | No contact channel is given for requests and reports on closed days.
+C254 | lines 135-136 | Rule 9.6 says 'within 1 day' without saying whether the day runs from the failure or from the start of the loan.
+C255 | lines 105-109, 121-122 | No rule requires an approved extension to be recorded where the return volunteer will see it.
+C256 | lines 105-109, 121-122 | No rule requires an approved extension to be recorded where the next volunteer will see it.
+C257 | lines 144-145, 130-132 | Rule 10.4 lets a suspended member borrow, which Rule 9.4 and Definition 2.9 with Rule 3.4 forbid.
+C258 | lines 23-25, 125 | Rule 9.1 starts late fees the day after the due date, while Definition 2.6 and the fee schedule start them after the grace deadline.
+C259 | lines 133-135, 78-80 | The deposit has a release rule only for a passed inspection, so nothing says what happens to the hold after a failed one or during the private repair window.
+C260 | lines 12-13 | Section 1 cites Sections 4 and 10 for a power to recall tools that neither section contains.
+C261 | lines 117-118, 82 | Inspection relies on 'the checklist' and on accessory catalogue prices, and the procedure says where neither is found.
+C262 | lines 109-110, 117-118 | The checklist and the pre-loan check are relied on but never given or located.
+C263 | lines 80-81, 92-93 | The $10 cleaning fee and $15 battery fee do not say whether they apply per item or per loan.
+C264 | lines 78, 102-103 | The deposit can be taken only by card hold, leaving no path for a member without a card.
+C265 | lines 98, 104-105, 109-110 | The pre-loan check is never described and Rule 7.7 falls after checkout in steps to be done in order, so an unsafe item can be handed out.
+C266 | lines 32-33 | Household limits may be read as per adult or shared.
+C267 | lines 77 | The worked deposit gives $290 as the total of $40, $60 and $180, which is $280.
+C268 | lines 31, 88 | The adult membership fee is $35 in Rule 3.1 and $30 in the fee schedule.
+C269 | lines 113-114 | Logging drop-box returns at the next open day can charge late days on a tool left in the box before its deadline.
+C270 | lines 180-182 | Case four uses a 3-day period for a Class B grinder, whose period is 4 days, and reaches the right due date only because day 3 is a closed day.
+C271 | lines 99-100 | Rule 7.1 does not tell the Duty Volunteer to check that the membership is still within its 12 months.
+C272 | lines 62-63, 90 | The Class B and C late fee is $5 per item per day in Section 5 and $10 in the fee schedule.
+C273 | lines 143-144, 108-109 | Rule 10.3 repeats the reservation bar already stated at the end of Rule 7.6.
+C274 | lines 64, 106-108 | Rule 7.6 gives Class D up to 1 extra day, but half of its 1-day period rounded down is 0.
+C275 | lines 98, 105-106, 165-166 | Extension requests on closed days conflict with the open-hours instruction.
+C276 | lines 117-118, 34 | The return checklist and the membership agreement are relied on but are neither included nor located.
+C277 | lines 108-109, 143-144 | Rule 10.3 repeats the reserved-item extension ban in 7.6.
+C278 | lines 27-28, 37, 130-132, 144-145 | Rule 10.4 lets a suspended member borrow while Rules 3.4 and 9.4 forbid it.
+C279 | lines 40-41, 27-28, 131-132 | Rule 3.8 says no accounts are kept overnight, while Definition 2.9 and Rule 9.4 assume balances that stay unpaid.
+C280 | lines 180 | Case four applies a 3-day period to a Class B grinder, whose standard period is 4 days.
+C281 | lines 69-70 | The 2-open-day reservation hold has no stated starting point.
+C282 | lines 18-19, 113 | Rule 8.1 allows any tool into the drop box, including bulky or fuelled Class D machines.
+C283 | lines 82-83, 113, 120-121 | Rule 8.6 requires the fee to be told before the member leaves, which cannot be done for an unpriced repair or a drop-box return.
+C284 | lines 40-41, 27-28, 130-132 | Rule 3.8 says no accounts are kept overnight, although Definition 2.9 and Rule 9.4 depend on unpaid balances being carried forward.
+C285 | lines 40-41, 131-132 | Rule 3.8 says no accounts are kept overnight, while Rules 2.9 and 9.4 depend on unpaid balances carried between open days.
+C286 | lines 85-95 | The fee schedule restates amounts already set in Rules 3.1 and 6.4 to 6.8 and the Section 5 table, and two of its rows already disagree with them.
+C287 | lines 21 | Definition 2.3 places the loan period in Section 4, but the periods are in Section 5.
+C288 | lines 98, 165-166 | Case two accepts an extension request on a closed day although Section 7 limits its steps to open hours.
+C289 | lines 98, 105-110 | Section 7 says to do its steps in order but puts the pre-loan safety check and the later extension request after checkout.
+C290 | lines 117-118 | Rule 8.4 tests returned Class B and C tools but not Class D mitre saws, pressure washers or generators.
+C291 | lines 23-25, 89, 125-126 | Rule 9.1 starts late fees after the due date while Definition 2.6 and the fee schedule start them after grace.
+C292 | lines 113-114 | A tool put in the drop box during open hours is logged at the next open day, which can turn an on-time return into a late one.
+C293 | lines 66-67 | The prior Class A loan needed for Class D is not clearly defined.
+C294 | lines 141-142 | The closure rule can erase grace and can be read to move every loan.
+C295 | lines 192-195 | Section 12 says records are seen only by three roles, while Rule 12.1 lets members inspect their own.
+C296 | lines 12-13 | Section 1 grants a power to recall tools under Sections 4 and 10, but neither section defines a recall or gives the Duty Volunteer a safety power to make one.
+C297 | lines 66-67 | Rule 5.2 requires a Class A loan in good standing, a term Definition 2.9 gives only to members, so Class D eligibility is undecidable.
+C298 | lines 133, 76 | Damage is charged from the deposit, and no rule says how a repair costing more than the deposit is collected or when that loan closes.
+C299 | lines 53-54, 102-103, 109-110 | No rule says what to do when the Treasurer or Safety Officer is absent from a shift.
+C300 | lines 109-110, 98, 104-105 | The pre-loan safety check is Rule 7.7, after checkout in Rule 7.5, although Section 7 says to do the steps in order.
+C301 | lines 109, 117-118 | The return checklist and pre-loan check that decide pass or fail are neither included nor identified.
+C302 | lines 80-81 | The cleaning and battery fees do not say whether they apply per item or once per return.
+C303 | lines 77 | The Rule 6.2 worked deposit totals $40, $60 and $180 as $290 instead of $280.
+C304 | lines 113-114, 120-121 | Rule 8.6 gives no way to tell a drop-box member about a fee.
+C305 | lines 78 | The deposit is taken only by card hold, so there is no stated outcome for a member who has no card.
+C306 | lines 135-136 | Rule 9.6's 'within 1 day' does not say what the day runs from or how to report while the Library is closed.
+C307 | lines 137-138, 113-114 | No step records an in-person return date or counts late returns, although Definition 2.6 and Rule 9.7 depend on them.
+C308 | lines 76-78 | The worked deposit in Rule 6.2 adds $40, $60 and $180 to $290 when the sum is $280.
+C309 | lines 135-137, 23-25 | Rule 9.6's promise of no late fee for a return by the original grace deadline grants nothing, because Definition 2.6 already charges no late day before then.
+C310 | lines 21 | Rule 2.3 points to Section 4 for loan periods that are in Section 5.
+C311 | lines 12-13 | Section 1 grants a power to recall tools under Sections 4 and 10, but neither section gives a recall procedure.
+C312 | lines 148-149 | Rule 10.7 pauses a 'loan clock' for a tool already returned, without saying what stops or resumes.
+C313 | lines 78, 40 | Deposits are taken by card hold while fees may be paid in cash, and no rule covers a member without a card.
+C314 | lines 44-48, 50-51, 106 | Rule 4.2 lets the Duty Volunteer approve extensions, waive fees and admit non-members, while Rules 4.1 and 7.6 give extensions and a limited waiver to the Coordinator and the Library lends only to members.
+C315 | lines 62-63, 90 | The Class B and C late fee is $5 per day in Section 5 and $10 per day in the fee schedule.
+C316 | lines 39-40 | Rule 3.7 lets the Library refuse or end membership without naming who decides or on what grounds.
+C317 | lines 12-13 | Section 1 grants a power to recall tools, but no rule says how to recall one or what happens to the loan.
+C318 | lines 117-118 | Inspection relies on 'the checklist', which is not included, identified or located.
+C319 | lines 79-80, 133 | When fees or repair costs exceed the deposit on a tool that is not lost, no rule says when the balance is due or how it is collected.
+C320 | lines 193-195 | Section 12 says records are seen only by three volunteer roles, while Rule 12.1 lets members inspect their own.
+C321 | lines 102-103, 106, 109-110 | Steps that require the Treasurer, Safety Officer or Coordinator name no deputy for when that person is absent.
+C322 | lines 117-118 | The return inspection does not require Class D machines to be tested.
+C323 | lines 135-137 | Rule 9.6 waives a late fee for a return by the original grace deadline, when no late fee can arise by then.
+C324 | lines 40-41, 27-28, 130-132 | Rule 3.8 says no accounts are kept overnight, but other rules carry unpaid fees and balances forward.
+C325 | lines 48-51, 44-48, 106 | Rule 4.2 gives the Duty Volunteer powers over extensions, waivers and non-members that conflict with Rules 4.1 and 7.6 and Section 3.
+C326 | lines 133-135 | The private-repair option does not say what the Safety Officer must approve, what happens to the deposit meanwhile, or what follows a failed or missed repair.
+C327 | lines 31-32 | Eligibility for the concession fee is not defined.
+C328 | lines 32-33 | Household limits can be read as shared or as a full limit for each adult.
+C329 | lines 78 | A deposit is taken only by card hold, with no outcome for a member who has no card.
+C330 | lines 98, 109-110 | Rule 7.7 relies on a pre-loan check that no step in Section 7 tells anyone to perform, and it is listed after checkout in steps to be done in order.
+C331 | lines 103, 121-122 | Rule 7.4 has a loan slip and Rule 8.7 a due slip, without saying whether they are one paper or who keeps the signed one.
+C332 | lines 19, 51-52, 109-110 | The word tag has three meanings, so a tagged tool is not clearly an out-of-service tool.
+C333 | lines 31, 88 | The adult membership fee is $35 in Rule 3.1 and $30 in the fee schedule.
+C334 | lines 108-109, 143-144 | Rule 10.3 repeats the reserved-item bar already in Rule 7.6.
+C335 | lines 45-46 | Rule 4.1 does not say whether a late fee above $10 can be waived in part or not at all.
+C336 | lines 169-171 | Case two says a return at 19:00 on 18 March is after grace and free of late fees, but grace runs to 20:00 that day, so the return is inside grace.
+C337 | lines 128-130 | No rule says what happens to the replacement charge when a tool declared lost is later returned.
+C338 | lines 169-171 | Case two describes a return one hour before the grace deadline as after grace and charges no fee.
+C339 | lines 144-145, 27-28, 37, 130-132, 137-138 | Rule 10.4 lets a suspended member borrow, contradicting Definition 2.9 and Rules 3.4, 9.4 and 9.7.
+C340 | lines 88, 31 | The adult membership fee is $35 in Rule 3.1 and $30 in the fee schedule.
+C341 | lines 149-150 | The gift-acceptance rule is filed under Exceptions although it is not an exception to any rule.
+C342 | lines 169-171 | Case two calls a 19:00 return on the last grace day 'after grace' and charges no fee, although it is inside grace.
+C343 | lines 12-13 | Section 1 cites Sections 4 and 10 for a power to recall tools and refuse loans for safety, but neither section grants a recall or says what happens to a recalled loan.
+C344 | lines 141-142 | Rule 10.1 does not say whether grace follows the moved due date or whether running late days continue.
+C345 | lines 145-146 | The same-day payment plan has no clear terms or scope.
+C346 | lines 117-118, 64 | Rule 8.4 tests returned Class B and C tools but not Class D machines such as generators and mitre saws.
+C347 | lines 85-95 | The Fee schedule restates amounts already set in Rules 3.1, 6.4 to 6.8 and the Section 5 table, and two of its restatements disagree with them.
+C348 | lines 99-100, 27-28 | Neither Rule 7.1 nor the definition of good standing checks that the 12-month membership is unexpired.
+C349 | lines 34 | Rule 3.2 asks for a second item naming the same address but does not say what to do when the photo ID shows no address.
+C350 | lines 130-131, 144-145 | Rule 10.4 says a suspended member may borrow, while Rule 9.4 says a suspended member may not.
+C351 | lines 113-114 | A tool dropped in the box before opening on an open day can be logged that day or at the following open day, which can change the late fee.
+C352 | lines 119-120 | Rule 8.5 closes the loan and refunds the deposit when the item passes, but does not say what happens when only some items of a loan come back.
+C353 | lines 90, 62-63 | The Class B and C late fee is $5 per item per day in Section 5 and $10 in the fee schedule.
+C354 | lines 37 | Rule 3.4 requires good standing at return, leaving no permitted way for a suspended or indebted member to hand a tool back.
+C355 | lines 157-163 | Case 11.1 makes the Class B item due 3 days after checkout instead of applying 4 days and the closed-day rule, so it shows a refund of $19 instead of $34.
+C356 | lines 37 | Rule 3.4 requires good standing at every return, leaving a volunteer to decide whether to refuse a tool from a suspended or owing member.
+C357 | lines 37 | Rule 3.4 requires good standing at every return, leaving no instruction for a return by a member who lacks it.
+C358 | lines 47, 199 | Disputes go to the Coordinator even when the Coordinator made the disputed decision.
+C359 | lines 102-103, 106, 109-110 | No deputy is named for steps that only the Treasurer, Safety Officer or Coordinator may perform.
+C360 | lines 70-71 | Rule 5.5 raises an item's class for limits without saying whether its loan period, late fee and return testing change too.
+C361 | lines 106-108 | The stated extension days for Class B and D contradict the half-period rule.
+C362 | lines 50-51 | The Duty Volunteer may admit non-members without any conditions.
+C363 | lines 180-182 | Case four uses a 3-day period for a Class B tool that has a 4-day period.
+C364 | lines 19-20, 51-52 | 'Tag' means both the label every item carries and the Safety Officer's unsafe marking, so the rule on returning a tagged tool can be read as barring volunteers from taking back any tagged item.
+C365 | lines 125-126, 23-25, 89-91 | Rule 9.1 starts late fees after the due date, while Definition 2.6 and the fee schedule start them after grace.
+C366 | lines 70-71 | Rule 5.5 moves an item to a 'higher class' without ranking the classes or saying whether period and fees move too.
+C367 | lines 27-28, 130-132 | The $20 good-standing threshold conflicts with suspension for any unpaid tool.
+C368 | lines 27-28, 130-131 | Rule 9.4 suspends a member with an undefined unpaid tool, so volunteers cannot tell whether an unpaid fee of $20 or less suspends.
+C369 | lines 75-76, 84, 119-120 | Loan means a multi-item transaction in Rules 6.2 and 6.9 but a single item in Rule 8.5, so deposit release and extension count on a partial return are undecided.

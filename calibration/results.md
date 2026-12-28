@@ -70,7 +70,7 @@ classes the fixture does not contain.
 Fixture sha256 `b9c5421ad02216a1978a0f7d6fe10d02c4a9cd32836c9099b575d0165665c0c0`
 
 Nine blind reviews under 0.6.0, by Claude Opus 5.6 and Claude Sonnet 5.6. By the rule
-in [`README.md`](README.md), four runs found ten of the ten planted defects and five
-found nine. Those five name the tenth too, but cite another line of the same
-contradiction. The fixture is too easy to tell reviewers apart.
+in [`README.md`](README.md) and the author's matches, four runs found ten of the ten
+planted defects and five found nine. Two models that did the matching blind agree on
+nine defects in every run and differ on the tenth. The fixture is too easy to tell reviewers apart.
 Method, results and limits are in [RQ6](../docs/research/rq6-calibration-run-0.6.0.md).

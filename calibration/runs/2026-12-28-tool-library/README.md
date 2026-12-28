@@ -10,6 +10,7 @@ The report is [RQ6](../../../docs/research/rq6-calibration-run-0.6.0.md).
 | `analysis/grouping-prompt.txt`, `analyst-1.txt`, `analyst-2.txt` | what both analysts got, and their answers: GPT-6.2 Sol, then Gemini 4 Neon |
 | `analysis/pool-with-names.json`, `compared.json` | which run each claim came from, and the groups with their counts |
 | `analysis/judge-prompt.txt`, `judge.txt`, `judge-items-with-names.json` | what the judge got, its rulings, and which items were controls |
+| `analysis/matching-prompt.txt`, `matcher-1.txt`, `matcher-2.txt` | what both blind matchers got, and their answers: GPT-6.2 Sol, then Grok 4.7; the defects are listed there as D1 to D10, in another order than in the answer key; the prompt **spoils the fixture** too |
 | `analysis/without-per-lens-step.diff` | what the shorter prompt leaves out |
 | `analysis/*.py` | the scripts, as they ran; their paths are those of the run's own folder |
 

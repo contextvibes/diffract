@@ -3,8 +3,9 @@
 > **Partly author-graded.** Models from three other vendors grouped and judged
 > the claims, blind. The run was set up with the help of a Claude model. That
 > model also proposed which findings match which planted defect, and the author of
-> the instrument accepted its proposal. Both reviewers are Claude models. Issue
-> #26 stays open.
+> the instrument accepted its proposal. Two models from other vendors then did that
+> matching again, blind; their results stand next to the author's. Both reviewers
+> are Claude models. Issue #26 stays open.
 
 ## Research Questions
 
@@ -32,9 +33,11 @@ true claims it missed and the false claims it kept making.
    false, and the judge called three of them false. It called the other 43 of the
    pair's 46 stable claims true. All three rulings turn on whether something is a
    defect, not on what the text says.
-3. **All ten in every run, if a finding may cite another line of the same
-   contradiction.** By this repository's stricter rule, which wants the changed line
-   itself, five of the nine runs miss one. Either way the test was too easy.
+3. **Nine of the ten in every run. The tenth depends on what counts.** The author
+   and one blind model count it as found in all nine runs, another blind model only
+   in the three Opus runs. By this repository's stricter rule, which wants the
+   changed line itself, the author's matches give it to four runs. In every reading
+   the test was too easy.
 4. **No difference seen, and not settled.** With and without the question, Sonnet
    has 41 stable claims, and nearly all are the same. Because almost every planted
    defect was found in every run, this run could not have shown a loss there.
@@ -147,6 +150,31 @@ column departs from the rule, because these runs do name the same contradiction.
 Five runs split a planted defect over two findings: all five split S4, and one of
 them S3 too. Each is counted once.
 
+**The same matching, done blind.** The table above rests on the author's matches. Two
+models did the matching again, separately: OpenAI GPT-6.2 Sol and xAI Grok 4.7. Each
+got the document, the ten changes and all 369 claims, without names, without counts
+and without the author's matches.
+
+| Planted defects found per run | Author | GPT-6.2 Sol | Grok 4.7 |
+|---|---|---|---|
+| Opus | 10, 10, 10 | 10, 10, 10 | 10, 10, 10 |
+| Sonnet | 10, 10, 10 | 10, 10, 10 | 9, 9, 9 |
+| Sonnet, shorter prompt | 10, 10, 10 | 10, 10, 10 | 9, 9, 9 |
+| Matches of a claim with a defect | 96 | 111 | 85 |
+| **With the changed line cited** | | | |
+| Opus | 10, 10, 10 | 10, 10, 10 | 10, 10, 10 |
+| Sonnet | 10, 9, 9 | 10, 10, 9 | 9, 9, 9 |
+| Sonnet, shorter prompt | 9, 9, 9 | 9, 9, 9 | 9, 9, 9 |
+
+All three agree on nine defects, in every run. They differ on S4. Grok accepts only
+the three Opus findings, which set the table against the examples and the extension
+rule. It rejects all eleven Sonnet findings, which say that an example uses 3 days
+where the period is 4. GPT accepts those, and also six claims about the extension
+rule. So whether Sonnet found S4 depends on whether it is enough to report the
+contradiction from its other side. The models were not asked for reasons.
+
+Grok accepts no match that the author did not, and GPT accepts all of the author's.
+
 ### The per-lens question
 
 The Sonnet runs with and without it both have 41 stable claims, and share 36 (first
@@ -171,6 +199,8 @@ is stable without it occurs in at least one run with it.
   written by the Claude model that helped set up the run. They show that the judge
   checks claims against the text. They do not test the harder call that decides this
   result: true to the text, but is it a defect?
+- **One matcher was also the judge.** Grok ruled on the claims before it matched them.
+  The two requests were separate, and it did not see its earlier rulings.
 - **Contradictions between reviewers were not searched for.** The rule also fails a
   pair when one stably denies what the other stably claims. No step looked for that.
 - **One document.** These results hold for these configurations on this text.
@@ -182,6 +212,11 @@ is stable without it occurs in at least one run with it.
 - The plan was that a person would plant the defects. A model did.
 - The plan was to judge only the claims that one reviewer kept making. The judge got
   every stable claim, and the controls. This was decided before it ran.
+- The blind matching was not in the plan. It was added after the author had decided,
+  and after a first version of this report was written. Its instruction and its
+  comparison were fixed before it ran.
+- Gemini 4 Neon was to be the second matcher. It reached the output limit set for it
+  and gave no answer. Grok 4.7 took its place, with the same instruction.
 - One Sonnet review reached an output limit set for the run and continued in a
   second message. The two parts are joined at the cut and otherwise unchanged.
 - Claude Code adds some context of its own to each run, such as the date, the
@@ -202,6 +237,7 @@ The template of [calibration](../calibration.md#recording-results), for what is 
 | Governors | declared, not confirmed by a person |
 | Clustered by | GPT-6.2 Sol and Gemini 4 Neon; blind; independent of the author and of both reviewers |
 | Adjudicated by | Grok 4.7; blind; rulings with quotes in `analysis/judge.txt` |
+| Planted defects matched by | the author, on a proposal by a Claude model; then GPT-6.2 Sol and Grok 4.7, blind |
 | Tiers | not assigned |
 | Stable contradictions | not checked |
 | Estimated Majors, missed by both | not estimated |
@@ -212,4 +248,5 @@ The template of [calibration](../calibration.md#recording-results), for what is 
 
 Everything is in
 [`calibration/runs/2026-12-28-tool-library/`](../../calibration/runs/2026-12-28-tool-library/README.md):
-the document, the nine raw reviews, the answer key, both groupings and the rulings.
+the document, the nine raw reviews, the answer key, both groupings, the
+rulings and both blind matchings.
