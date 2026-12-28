@@ -14,6 +14,20 @@ never cut as a release; v0.2.0 is the first tagged version.
 A pushed `vX.Y.Z` tag publishes the GitHub Release from that version's entry
 here, by `scripts/release_notes.py` in `.github/workflows/release.yml`.
 
+## [Unreleased]
+
+**Code under a list item no longer hides the rest of a review.** Under a list,
+the scripts took any indented `~~~` or ```` ``` ```` for the start of a fence. One
+that stands four columns or more past its item's text is code on GitHub and
+needs no closing line, so a sound review failed for a section that was there.
+0.5.2 brought this in with the fix for #65. The scripts now measure from where
+the text of the innermost open item begins, so such a line is read as code and a
+fence that belongs to an item still counts as one (#82).
+
+Two other fences under a list are now read as GitHub reads them: one that opens
+on the item's own line, as in `` 1. ```bash ``, and one with no closing line,
+which ends where the item does. Each made a sound review fail the same way.
+
 ## [0.5.2] — 2026-12-27
 
 **A review that passed 0.5.1's scripts may fail these.** This release closes

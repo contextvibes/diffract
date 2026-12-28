@@ -330,6 +330,28 @@ def table_rows(body):
 
 # `* * *` opens like a list item and is a line across the page.
 THEMATIC_BREAK = re.compile(r'([-_*])[ \t]*(?:\1[ \t]*){2,}$')
+FENCE = re.compile(r' {0,3}(`{3,}(?=[^`]*$)|~{3,})')
+LIST_MARK = re.compile(r'(?:[-+*]|\d{1,9}[.)])(?: +|$)')
+
+
+def item_starts(text, indent, base):
+    """Columns where the text of each list item opened by a line begins.
+
+    `text` stands at column `indent`, in a block whose own text begins at
+    `base`. One line may open several items: `- 1. text`.
+    """
+    starts = []
+    while indent - base < 4 and not THEMATIC_BREAK.match(text):
+        mark = LIST_MARK.match(text)
+        if not mark:
+            break
+        marker, rest = mark.group().rstrip(' '), text[mark.end():]
+        gap = mark.end() - len(marker)
+        # Five spaces or more: the item opens with code, one space in.
+        base = indent + len(marker) + (gap if rest and gap < 5 else 1)
+        starts.append(base)
+        text, indent = rest, indent + mark.end()
+    return starts
 
 
 def outside_fences(lines):
@@ -338,31 +360,59 @@ def outside_fences(lines):
     A fence is three or more backticks or tildes, and only a line of at least
     as many of the same, and nothing else, closes it. Any line with three
     backticks used to open or close one: a table inside a ~~~ block was read as
-    a table, and a fence quoted in a longer one ended it (issue #65). Indented
-    by four columns or more it is code, not a fence, unless a list item is open
-    above it: there it may be the item's own.
+    a table, and a fence quoted in a longer one ended it (issue #65).
+
+    Four columns or more to the right of the text it belongs to, a marker is
+    code and no fence. That text begins at column 0, or where the innermost
+    open list item's does: any indent under a list used to count as the item's
+    own, so a `~~~` in code there hid the rest of the review (issue #82). A
+    fence may open on the item's own line, and it ends where the item does.
     """
-    fence, most, listed, live = None, 3, False, []
+    fence, base, items, live = None, 0, [], []
+    prose = quoted = False  # whether the line above is in a paragraph, in a quote
     for line in lines:
-        wide = line.expandtabs(4)
-        indent = len(wide) - len(wide.lstrip(' '))
-        mark = re.match(r'\s*(`{3,}(?=[^`]*$)|~{3,})', line)
-        if fence is None:
-            if (re.match(r'\s*(?:[-+*]|\d{1,9}[.)])\s', line) and (listed or indent < 4)
-                    and not THEMATIC_BREAK.match(line.strip())):
-                listed = True
-            elif line.strip() and not indent:
-                listed = False
-            if mark and (listed or indent < 4):
-                fence, most = mark.group(1), 3 + (indent if listed else 0)
-                live.append(False)
-            else:
-                live.append(True)
-            continue
-        live.append(False)
-        if (mark and mark.group(1).startswith(fence) and indent <= most
-                and line.strip() == mark.group(1)):
+        wide = line.expandtabs(4).rstrip()
+        text = wide.lstrip(' ')
+        indent = len(wide) - len(text)
+        if fence and text and indent < base:
             fence = None
+        if fence:
+            live.append(False)
+            if (indent - base < 4 and text.startswith(fence)
+                    and not text.strip(fence[0])):
+                fence = None
+            continue
+        if not text:
+            prose = False
+            live.append(True)
+            continue
+        around = [start for start in items if start <= indent]
+        base = around[-1] if around else 0
+        opens = indent - base < 4 and BLOCK_START.match(text)
+        if prose and not opens and around != items:
+            # More of an item's paragraph, however far to the left it stands.
+            live.append(True)
+            continue
+        if around != items or quoted:
+            prose = False
+        items = around
+        if indent - base > 3:
+            # Code, or more of the paragraph above it: neither opens a block.
+            live.append(True)
+            continue
+        # Inside a paragraph only a bullet or a 1 opens an item, and no empty one.
+        if not (prose and LIST_MARK.match(text)
+                and not re.match(r'(?:[-+*]|0*1[.)]) +\S', text)):
+            starts = item_starts(text, indent, base)
+            items = items + starts
+            rest = wide[starts[-1]:] if starts else text
+            inner = re.sub(r'^(?: {0,3}> ?)+', '', rest)
+            quoted = inner != rest
+            prose = bool(re.match(r' {0,3}\S', inner)) and not BLOCK_START.match(inner.strip())
+            mark = FENCE.match(rest)
+            if mark:
+                fence, base = mark.group(1), items[-1] if items else 0
+        live.append(not fence)
     return live
 
 
