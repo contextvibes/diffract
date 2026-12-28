@@ -41,6 +41,7 @@ Exit code 0 = all checks pass; 1 = at least one failure (each is printed).
 """
 
 import argparse
+import collections
 import hashlib
 import html
 import json
@@ -54,6 +55,8 @@ import sys
 # than passed over as if it were not a finding at all.
 ID_SHAPE = r'[A-Z0-9]{2,4}-\d+'
 CYCLE_SHAPE = r'0*[1-9][0-9]{0,8}'
+# What PROMPT.md says of a finding that seems to have no place.
+MISSING = 'a finding about something missing cites where it belongs, or line 1'
 
 # The traces a review must carry, and the vocabulary every check below
 # applies, are read from PROMPT.md's machine-readable specification block
@@ -1476,6 +1479,11 @@ def same_text(text):
     return re.sub(r'\s+', ' ', re.sub(r'[*`]', '', text)).strip()
 
 
+def holds_a_place(place):
+    """Whether a heading could itself be read as a place, or as two."""
+    return len(place) == 2 and re.search(r'[;§]|:\d|,\s*\d', place[1]) is not None
+
+
 def same_places(cell, places):
     """Whether a raw `Line(s)` cell surely says the places of the block.
 
@@ -1489,8 +1497,7 @@ def same_places(cell, places):
                        for file, *where in places), key=str)
     read = read_places(cell.replace('`', ''))
     return (read is not None and key(read) == key(places)
-            and not any(len(where) == 1 and re.search(r'[;§]|:\d|,\s*\d', where[0])
-                        for _, *where in places))
+            and not any(map(holds_a_place, places)))
 
 
 def block_place(place, fields):
@@ -1509,6 +1516,23 @@ def block_place(place, fields):
     if where == {'from', 'to'} and line('from') and line('to') and place['from'] <= place['to']:
         return file, place['from'], place['to']
     return None
+
+
+def places_apart(cell, places):
+    """(only in the cell, only in the block): the places that one side lacks, or
+    None for a cell that is not read as places."""
+    def key(place):
+        return (place[0], same_text(place[1])) if len(place) == 2 else place
+    def only(ours, theirs):
+        left, out = collections.Counter(map(key, theirs)), []
+        for place in ours:
+            if left[key(place)]:
+                left[key(place)] -= 1
+            else:
+                out.append(place)
+        return out
+    read = read_places(cell.replace('`', ''))
+    return read and (only(read, places), only(places, read))
 
 
 def show_places(places):
@@ -1599,7 +1623,7 @@ def block_entries(review, block, vocab, failures):
                 if not places or None in places:
                     shown = json.dumps(value)[:60]
                     wrong.append(f'lines in the index block is {shown}, expected a list of '
-                                 "places, each with 'from' and 'to', or 'heading'")
+                                 "places, each with 'from' and 'to', or 'heading'; " + MISSING)
                     continue
                 value = places
             elif not isinstance(value, str):
@@ -1631,7 +1655,7 @@ def table_entries(review, vocab):
         read['lens'] = lens_name(raw[1])
         read['cycle'] = int(read['cycle']) if re.fullmatch(CYCLE_SHAPE, read['cycle']) else None
         read['lines'] = raw[3]
-        read['claim'] = same_text(raw[6])
+        read['claim'] = raw[6].strip()
         entries.setdefault(read['id'], read)
     return entries
 
@@ -1647,7 +1671,8 @@ def check_index_block(review, vocab, failures, notes):
     if not blocks:
         if asks_for_block(review):
             failures.append(f'the Findings Index has no {INDEX_BLOCK} block: '
-                            + (fault or 'write one below the table'))
+                            + (fault or 'write one below the table, '
+                                        'or run render_scorecard.py --index-block'))
         return None
     if len(blocks) > 1:
         failures.append(f'the review has {len(blocks)} {INDEX_BLOCK} blocks, expected one')
@@ -1663,16 +1688,21 @@ def check_index_block(review, vocab, failures, notes):
             failures.append(f'{fid}: in the index block, not in the index table')
             continue
         for key, said in (entry or {}).items() if table[fid] else ():
-            told = table[fid][key]
+            told = same_text(table[fid][key]) if key == 'claim' else table[fid][key]
             # None is a cell that already failed for what it holds.
             if told is None or told == said:
                 continue
             if key == 'lines':
                 # An empty cell fails in check_places().
                 if told.strip() and not same_places(told, said):
+                    sides = f'table {told!r}, block {show_places(said)}'
+                    apart = places_apart(told, said) if len(sides) > 400 else None
+                    if apart and any(apart):
+                        # In a long cell nobody finds the one place that differs.
+                        sides = '; '.join(f'only in the {side}, {show_places(places)}' for side, places
+                                          in zip(('table', 'block'), apart) if places)
                     notes.append(f'{fid}: compare Line(s) with the index block, a script cannot '
-                                 f'tell that they name the same places: table {told[:400]!r}, block '
-                                 f'{show_places(said)[:400]}')
+                                 f'tell that they name the same places: {sides}')
                 continue
             if key == 'claim':
                 told, said = near(told, said)
@@ -1733,7 +1763,11 @@ def main():
         # enough of the path, and a citation too short to is a failure of
         # that citation rather than of the run (issue #49).
         name = os.path.normpath(path)
-        artifacts[name] = (path_parts(os.path.abspath(path)), data.decode().split('\n'))
+        text = data.decode()
+        if '\n' not in text:
+            # Old Mac files end a line with a bare carriage return.
+            text = text.replace('\r', '\n')
+        artifacts[name] = (path_parts(os.path.abspath(path)), text.split('\n'))
         print(f'artifact {name} sha256 {hashlib.sha256(data).hexdigest()}')
 
     # What this run enforced, and where it got it: a pass is only meaningful

@@ -650,7 +650,9 @@ the next place follows `, ` or `; `; after a heading, only `; `. A place that
 names no file belongs to the file before it: `src/app.py:12-14, 40`. A review
 of one file may leave the file out altogether: `:12-14`; a review of several
 names it. A file is named as in an Evidence citation, and a line is one that
-the file has, counted from 1.
+the file has, counted from 1. A finding about something that is missing cites
+the line or heading where it belongs, or line 1 of the file if it belongs
+nowhere in particular; an empty file counts as having one line.
 
 Write a name or heading as it is, also when it holds a comma, a semicolon or
 ` § `. The block then says which place is meant.
@@ -679,6 +681,9 @@ two places, so there a script only asks you to compare. Not compared are the
 order of rows and of places, a lens's icon, and in a claim or heading `*`,
 backticks, a backslash before punctuation, HTML codes such as `&lt;`, and
 repeated spaces.
+
+If you can run a script, let `render_scorecard.py --index-block` write the
+block from the finished table.
 
 A literal `|` inside a cell of any table in the review — this index, the
 Scorecard, a lens table — is written `\|`, as Markdown table syntax requires;

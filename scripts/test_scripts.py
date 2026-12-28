@@ -1485,7 +1485,7 @@ class Fixtures(unittest.TestCase):
     def test_43_where_the_block_stands(self):
         good, none = self.block_43(self.ENTRIES_43), 'the Findings Index has no ```json diffract-index block: '
         for block, above, below, fault in (
-                ('', '', '', none + 'write one below the table'),
+                ('', '', '', none + 'write one below the table, or run render_scorecard.py --index-block'),
                 (good.replace('json diffract-index', 'json'), '', '',
                  none + "a fence opens with '```json', and its first line must be ```json diffract-index, with nothing before it"),
                 (good.replace('json diffract-index', 'JSON diffract-index'), '', '',
@@ -1547,7 +1547,7 @@ class Fixtures(unittest.TestCase):
         code, out = self.check(self.new_review(block=False), SEEDED_ARTIFACT)
         self.assertEqual(code, 1, out)
         self.assertEqual(re.findall('FAIL: .*', out), [
-            'FAIL: the Findings Index has no ```json diffract-index block: write one below the table'])
+            'FAIL: the Findings Index has no ```json diffract-index block: write one below the table, or run render_scorecard.py --index-block'])
         code, out = self.check(SEEDED, SEEDED_ARTIFACT)
         self.assertIn('skipped: the index block and whether an ID is used twice', out)
         self.assertNotIn('no ID used twice', out)
@@ -1595,8 +1595,24 @@ class Fixtures(unittest.TestCase):
                 self.assertEqual(self.lines_43(cell, *places), [
                     'NOTE: SUB-1: compare Line(s) with the index block, a script cannot tell that they name the same places: '
                     f'table {cell!r}, block {shown}'])
-        (note,) = self.lines_43('banana ' * 200, *[a3] * 200)
-        self.assertLess(len(note), 1000)
+        # A long cell: what differs, wherever it stands, and nothing else.
+        many = [('a.md', n, n) for n in range(1, 200)]
+        cell = 'a.md:' + ', '.join(str(n) for _, n, _ in many)
+        for places, sides in (
+                ([*many[:-1], ('a.md', 999, 999)], "only in the table, 'a.md:199'; only in the block, 'a.md:999'"),
+                (many[::-1][:-1], "only in the table, 'a.md:1'"), ([*many, a3], "only in the block, 'a.md:3'")):
+            with self.subTest(sides):
+                (note,) = self.lines_43(cell, *places)
+                self.assertTrue(note.endswith(f'name the same places: {sides}'), note)
+        self.assertEqual(self.lines_43(cell, *many[::-1]), [])
+        (note,) = self.lines_43(f'{cell}; § The *end*', *many, ('a.md', 'The end'), a9)
+        self.assertTrue(note.endswith("same places: only in the block, 'a.md:9'"), note)
+        # Where a script cannot say what differs, both sides are shown whole.
+        for cell, places in (('banana ' * 200, [a3] * 200),
+                             (f'{cell}; § A;B', [*many, ('a.md', 'A;B')])):
+            (note,) = self.lines_43(cell, *places)
+            for file, *where in places:
+                self.assertIn(f"'{file}:{where[0]}'" if len(where) == 2 else where[0], note)
 
     def test_43_from_060_the_lines_of_the_block_are_checked(self):
         cite, spec = '| SUB-2 | Subtract | 1 | semver-2.0.0-seeded.md:84-85 |', 'semver-2.0.0-seeded.md'
@@ -1661,6 +1677,155 @@ class Fixtures(unittest.TestCase):
         code, out = run('check_review.py', review, '--no-artifact')
         self.assertEqual(code, 0, out)
         self.assertIn('NOTE: SUB-1: compare Line(s) with the index block', out)
+
+    def test_a_file_that_ends_its_lines_with_carriage_returns(self):
+        seeded = read(SEEDED_ARTIFACT)
+        folder = tempfile.mkdtemp(dir=self.tmp.name)
+        for ends, name in (('\r', 'mac'), ('\r\n', 'windows')):
+            path = os.path.join(folder, name, 'calibration', 'artifacts', os.path.basename(SEEDED_ARTIFACT))
+            os.makedirs(os.path.dirname(path))
+            with open(path, 'w', newline='') as handle:
+                handle.write(seeded.replace('\n', ends))
+            with self.subTest(name):
+                # Older and new, by line: the cells and the quotes.
+                for review in (SEEDED, self.new_review()):
+                    code, out = self.check(review, path)
+                    self.assertEqual((code, out.count('NOTE: ')), (0, 0), out)
+                last = len(seeded.rstrip('\n').split('\n'))
+                text = read(self.new_review())
+                at = text.index('```json diffract-index')
+                changed = re.sub(r'"to": \d+', f'"to": {last + 1}', text[at:], count=1)
+                self.assertNotEqual(changed, text[at:])
+                code, out = self.check(self.write('past.md', text[:at] + changed), path)
+                self.assertEqual(code, 1, out)
+                self.assertIn(f'(1-{last})', out)
+
+    # -- render_scorecard.py --index-block -----------------------------------
+
+    def with_block(self, text, *options):
+        path = self.write('option.md', text)
+        done = subprocess.run([sys.executable, '-X', 'utf8', os.path.join(SCRIPTS, 'render_scorecard.py'), path,
+                               '--index-block', *options], capture_output=True, encoding='utf-8')
+        return done.returncode, done.stdout, done.stderr
+
+    def test_43_the_option_writes_the_block_of_the_table(self):
+        text = read(WEB)
+        table, rest = text.split('```json diffract-index', 1)[0].rstrip('\n') + '\n', text.split('\n```\n')[-1]
+        # The published block, whatever follows the table.
+        for tail in ('', '\n', '\nMore text.\n', '\n## Appendix\n'):
+            with self.subTest(tail):
+                code, out, err = self.with_block(table + tail)
+                self.assertEqual((code, err), (1, 'CORRECTED: index block: none, written with 15 findings\n'))
+                self.assertEqual(out.rstrip('\n'), (text.rstrip('\n') + '\n' + tail).rstrip('\n'))
+        self.assertEqual(rest.strip(), '')
+        # A heading may follow the table at once.
+        self.assertIn('\n```\n\n## Appendix\n', self.with_block(table + '## Appendix\n')[1])
+        # A second run finds nothing to do, and without the option none is written.
+        self.assertEqual(self.with_block(text), (0, text, 'scorecard already agrees with the index\n'))
+        self.assertNotIn('diffract-index', run('render_scorecard.py', self.write('plain.md', table))[1])
+
+    def test_43_the_option_writes_in_place_and_the_review_passes(self):
+        path = self.new_review(block=False)
+        code, out = run('render_scorecard.py', path, '--write', '--index-block')
+        self.assertEqual(code, 1, out)
+        code, out = self.check(path, SEEDED_ARTIFACT)
+        self.assertEqual((code, out.count('NOTE: ')), (0, 0), out)
+
+    def index_only(self, *rows):
+        head = read(WEB).split('## FINDINGS INDEX')[0].split('### Scorecard')[0]
+        return (f'{head}### Scorecard\n\n| Metric | Value |\n|---|---|\n| Instrument | Diffract 0.6.0 |\n\n'
+                '## FINDINGS INDEX\n\n| ID | Lens | Cycle | Line(s) | Severity | Verdict | Claim (one sentence) | Confidence |\n'
+                '|---|---|---|---|---|---|---|---|\n' + ''.join('| ' + ' | '.join(map(str, row)) + ' |\n' for row in rows))
+
+    def written(self, *rows):
+        """(places by ID, notes, refusals) of the block add_index_block() writes."""
+        sys.path.insert(0, SCRIPTS)
+        try:
+            import render_scorecard
+        finally:
+            sys.path.pop(0)
+        out, changes, notes, refused = render_scorecard.add_index_block(self.index_only(*rows))
+        self.assertEqual(bool(changes), not refused)
+        found = json.loads(out.split('```json diffract-index\n')[1].split('\n```')[0])['findings'] if changes else []
+        return found, notes, refused
+
+    def test_43_what_the_option_writes(self):
+        def row(cell, fid='SUB-1', claim='One.'):
+            return (fid, '\U0001f5d1\ufe0f Subtract', '01', cell, 'Minor', '**Fix**', claim, 'High')
+        self.assertEqual(self.written(), ([], [], []))
+        sys.path.insert(0, SCRIPTS)
+        try:
+            import render_scorecard
+        finally:
+            sys.path.pop(0)
+        self.assertIn('\n  "findings": []\n', render_scorecard.add_index_block(self.index_only())[0])
+        self.assertIn('"claim": "“é” —"', render_scorecard.add_index_block(self.index_only(row('a.md:3', claim='“é” —')))[0])
+        found, _, _ = self.written(row('a.md:3', claim=r'The `a\|b` *is* \* C:\new "q" —.'))
+        self.assertEqual(found, [dict(id='SUB-1', lens='Subtract', cycle=1, lines=[{'file': 'a.md', 'from': 3, 'to': 3}],
+                                      severity='Minor', verdict='Fix', claim='The `a|b` *is* \\* C:\\new "q" —.', confidence='High')])
+        self.assertEqual(list(found[0]), ['id', 'lens', 'cycle', 'lines', 'severity', 'verdict', 'claim', 'confidence'])
+        for cell, places, noted in (
+                (':3, 5-6', [{'from': 3, 'to': 3}, {'from': 5, 'to': 6}], 0),
+                ('`a.md:3`; **b.md** § Goals', [{'file': 'a.md', 'from': 3, 'to': 3}, {'file': 'b.md', 'heading': 'Goals'}], 0),
+                (r'src/\*.md:3', [{'file': 'src/*.md', 'from': 3, 'to': 3}], 0), ('`*.md`:3', [{'file': '*.md', 'from': 3, 'to': 3}], 0),
+                (r'a\|b.md:3', [{'file': 'a|b.md', 'from': 3, 'to': 3}], 0),
+                ('a § b.md:3', [{'file': 'a', 'heading': 'b.md:3'}], 1), ('src § § Goals', [{'file': 'src', 'heading': '§ Goals'}], 1)):
+            with self.subTest(cell):
+                found, notes, refused = self.written(row(cell))
+                self.assertEqual((found[0]['lines'], len(notes), refused), (places, noted, []))
+
+    def test_43_what_the_option_refuses(self):
+        def row(cell, fid='SUB-1'):
+            return (fid, 'Subtract', 1, cell, 'Minor', 'Fix', 'One.', 'High')
+        for cell in ('n/a', 'whole file', 'a, b.md:3', 'a.md § The `;` operator'):
+            with self.subTest(cell):
+                self.assertEqual(self.written(row(cell), row('a.md:3', 'SUB-2'))[2], [
+                    f'SUB-1: Line(s) is not read as places, so write the index block by hand: {cell[:40]!r}; '
+                    'a finding about something missing cites where it belongs, or line 1'])
+        self.assertEqual(self.written(row('a.md:3'), row('a.md:4'))[2], ['SUB-1: in the index table twice'])
+        # Nor does it add a block to a review whose Scorecard it refuses.
+        table = read(WEB).split('```json diffract-index')[0].replace('| Lenses run |', '| Lenses ran |', 1)
+        code, out, err = self.with_block(table)
+        self.assertEqual((code, 'diffract-index' in out), (2, False), err)
+        text = read(WEB)
+        block = text[text.index('```json diffract-index'):]
+        for changed, said in (
+                (text.replace('"severity": "Minor"', '"severity": "Major"', 1), 'the index table and the index block disagree on severity'),
+                (text + '\n' + block, 'the review has 2 '), (text.replace('"format": 1', '"format": 2'), 'index block: format 2 is not one'),
+                (text.replace('```json diffract-index', '```json'), 'no index block written: a fence opens with '),
+                (text.replace(block, '## Appendix\n\n' + block), 'no index block written: there is one under another heading')):
+            with self.subTest(said):
+                self.assertNotEqual(changed, text)
+                code, out, err = self.with_block(changed)
+                self.assertEqual((code, out), (2, changed), err)
+                self.assertEqual(err.count('REFUSED: '), 1, err)
+                self.assertIn(said, err)
+
+    # -- a finding about something missing -----------------------------------
+
+    def test_a_finding_about_a_missing_part_passes(self):
+        sys.path.insert(0, SCRIPTS)
+        try:
+            import check_review
+        finally:
+            sys.path.pop(0)
+        text = '# Plan\n\n## Rollback\nNot written yet.\n'
+        for name, artifact, place, quote in (
+                ('by line', text, 'a.md:3', '## Rollback'), ('by heading', text, 'a.md § Rollback', '## Rollback'),
+                ('nowhere in particular', text, 'a.md:1', '# Plan'), ('an empty file', '', 'a.md:1', '')):
+            with self.subTest(name):
+                row = ('W5H-1', 'W5H1', 1, place, 'Major', 'Fix', 'No owner is named.', 'High')
+                (found,), notes, refused = self.written(row)
+                self.assertEqual((notes, refused), ([], []))
+                artifacts, failures = {'a.md': (['/', 'w', 'a.md'], artifact.split('\n'))}, []
+                places = [tuple(p.values()) for p in found['lines']]
+                for cited in ({}, {'W5H-1': places}):
+                    self.assertEqual(check_review.check_places([list(map(str, row))], artifacts, cited, failures), [])
+                check_review.check_evidence(f'### Evidence\n\n- W5H-1 — {place}\n  > {quote}\n', [row], artifacts, True, failures)
+                self.assertEqual(failures, [])
+        for lines in ('n/a', [], [{'file': 'a.md'}]):
+            (fault,) = self.faults_43(self.entry_43(lines=lines))
+            self.assertTrue(fault.endswith("or 'heading'; a finding about something missing cites where it belongs, or line 1"), fault)
 
     # -- issue #84: an ID is used once ---------------------------------------
 
