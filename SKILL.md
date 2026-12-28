@@ -27,7 +27,8 @@ exceptions, both stricter: the wait in step 3 and the open question in step 4.
 3. **At PLAN, send the governors and end your turn. Until the person answers,
    review nothing and change nothing,** also when the request seems clear: "fix
    what you find" agrees to no goal. In the same message say which files you
-   will review, whether you will change them, and who does the review if they
+   will review, which of the project's own commands you want to run, such as its
+   tests, whether you will change files, and who does the review if they
    were written or discussed in this conversation: you, or a fresh reader
    (below). The person may know the command and not the protocol. `PROMPT.md`
    lets a run go on when nobody can answer, as in a scheduled job. In a chat

@@ -23,11 +23,26 @@ reviews that missed a known error. In RQ6 three reviews without it found nearly 
 same as three with it. That was one model on one short document, in a test that was
 too easy to rule out a small loss (#43).
 
-What a reviewer does differently: leave the question out. The check of form under
-*Scope and Nothing-Found Verification* stays: every lens has its section, and every
-lens without findings has its anchoring line. The block of JSON below the Findings
-Index stays too. This change to `PROMPT.md` fails no review made under an older
-version, and a review that answers the question passes too.
+What a reviewer does differently:
+
+- leave that question out;
+- **ask before running the artifact's own code.** Its build and its tests ran before
+  anyone had said yes to anything. They are now named together with the governors and
+  wait for the same yes. Without one, as in a run with nobody there, they are not run,
+  and the tag says `no yes`. To have them run then, name the commands in the request;
+- open the review with a short answer to the question it was asked, for a reader who
+  does not know Diffract;
+- go on to a second and third cycle on the first yes, and ask again only when a
+  governor, the scope or a command changes. `PROMPT.md` did not say which.
+
+The last three come from a review of Diffract by itself and a trial by a new user, both
+run by an agent. What they do to a review has not been measured, and no script checks
+them.
+
+The check of form under *Scope and Nothing-Found Verification* stays: every lens has its
+section, and every lens without findings has its anchoring line. The block of JSON below
+the Findings Index stays too. The changes to `PROMPT.md` fail no review made under an
+older version, and a review that answers the old question passes too.
 
 **A review that passed can now fail in two cases, whatever version it names.** Both
 come from headings that are underlined with `===` or `---`, which now count (#93):
@@ -49,6 +64,9 @@ come from headings that are underlined with `===` or `---`, which now count (#93
 - `docs/calibration.md` says who may grade a calibration run: a person who did not
   write the instrument and is no reviewer in the test, or a model from a vendor that
   has no reviewer in it. The grader works blind (#26).
+- README says what has been measured so far, names Claude among the AI systems that
+  helped, warns that a review can run a project's code, and says what a first review
+  needs and gives.
 
 ### Added
 

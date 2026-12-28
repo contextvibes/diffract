@@ -21,11 +21,21 @@ who reviews it.
 **Goal:** Same artifact + same lenses + different reviewer = same defects,
 plus a surplus specific to each reviewer.
 
-**Measured status:** not yet demonstrated. In the latest tiering experiment
-(August 2026, against the 0.2.x instrument), every reviewer pairing failed
-the calibration criteria as they then stood
-([RQ5](docs/research/rq5-reviewer-tiering.md)). Diffract publishes its own
-failures — the protocol exists to make them visible, not to hide them.
+**Measured status:** the goal is not yet demonstrated.
+
+- **Latest run** (December 2026, on 0.6.0,
+  [RQ6](docs/research/rq6-calibration-run-0.6.0.md)): two Claude models each reviewed
+  one short document three times, and a model from another vendor judged their claims
+  blind. The pair failed: three claims that they kept making were judged false.
+- **What it found:** every review found at least nine of the ten defects planted in
+  that document. The test was too easy to show how much a review misses.
+- **Not measured:** 0.7.0, reviews of code, and whether a review with Diffract is any
+  better than one without it.
+
+An earlier test, of 0.2.x, failed too
+([RQ5](docs/research/rq5-reviewer-tiering.md), now a record of method only). Diffract
+publishes its own failures — the protocol exists to make them visible, not to hide
+them.
 
 Diffract emerged from code review, but the lenses apply to anything that
 can be reviewed: code, documentation, architecture, API designs, or processes.
@@ -98,10 +108,11 @@ find what's wrong. You find what's missing.
 3. Paste the artifact you want to review (code, documentation, design).
    This sends it to whichever AI service you chose, under that service's
    terms. Do not paste anything you are not permitted to share with it.
-4. The AI runs the deterministic entry checks it can (or tags the review
-   `[entry waived: cannot run checks]`), then proposes governors (PLAN)
-   and waits for your confirmation
-5. Once confirmed, the AI runs all 10 lenses and produces findings
+4. The AI runs the checks that only read your files, then proposes a goal, a level of
+   caution and a rule for evidence (PLAN), names any command of your project that it
+   wants to run, and waits for your yes
+5. After your yes it runs all 10 lenses and reports its findings, with a short answer
+   to your question at the top
 
 You can also use `PROMPT.md` as a checklist for human-only reviews.
 
@@ -113,10 +124,11 @@ folder a coding agent loads when you ask for it by name. Its
 full and follow it, so the protocol is the one you would paste, but for two
 stricter rules: in a chat the agent must wait for your answer before it starts,
 and it must ask you for a missing fact instead of making one up.
-Nothing here has measured whether a review run this way is any better. Starting
-one by name in a signed-in client was tried once, in Claude Code on macOS with
-version 0.5.1: it ran to its end, with the yes passed on by another session.
-Windows and Linux are untried.
+Nothing here has measured whether a review run this way is any better. Whole reviews
+started by name were tried only in Claude Code on macOS, a few times, each time by
+another agent and not by a person. Windows and Linux are untried.
+
+You need Git, and Python 3 for the two scripts that check a finished review.
 
 Clone it into the folder your client reads skills from, and keep the folder's
 name, `diffract`. For Claude Code:
@@ -135,12 +147,26 @@ git clone https://github.com/contextvibes/diffract ~/.agents/skills/diffract
 To see that it worked, start a new session in Claude Code and type `/`:
 `diffract` is in the list.
 
-Then ask by name: `/diffract docs/design.md` in Claude Code, or "run a Diffract
-review on docs/design.md". The agent is told to propose a goal, a level of
-caution and a rule for evidence, and to wait for your yes.
+**For a first try, ask for a review only,** so that nothing in your project changes:
+`/diffract docs/design.md, review only` in Claude Code, or "run a Diffract review on
+docs/design.md, review only". The agent is told to propose a goal, a level of caution
+and a rule for evidence, and to wait for your yes.
 
-- **It can change your files.** After that yes it applies the fixes it settles
-  on, for up to three rounds, and may not ask again in between. It is told to
+- **What you get:** a summary in the chat and a file with the whole review. The file is
+  long: about 22 KB for a document of 66 lines, in the one trial of this version. Read
+  the summary first, then the list of fixes.
+- **Where it is:** in a folder outside what is reviewed, which the agent names. It can
+  be a temporary one, so move the file if you want to keep it.
+- **What it takes:** that trial took about two minutes with Claude Sonnet 5.6. A longer
+  text or a larger model takes longer and uses more of your plan or credit. Your client
+  may ask for permission along the way.
+- **It can run your project's code.** For code, a review starts with the project's own
+  build and tests, and those execute whatever the project contains. The agent is told
+  to name the commands and wait for your yes. For code you do not trust, say no to
+  them.
+- **It can change your files,** unless you said "review only". After that yes it
+  applies the fixes it settles on, for up to three rounds, and does not ask again in
+  between. It is told to
   leave a fix open when it needs a fact that only you have, and to ask. Read
   the changes all the same. A run with
   nobody there to answer goes ahead without the yes, and in trials of earlier
@@ -219,7 +245,8 @@ README has a defect.
 ### 1. PLAN — Set your governors
 
 **First, run the cheap deterministic checks** — build, test, and lint for
-code; links, anchors, code fences, and version strings for prose. State
+code; links, anchors, code fences, and version strings for prose. A check that
+executes the project's own code waits for the yes to the governors. State
 what you ran and what it returned at the top of the review: review
 attention is the expensive resource and must not be spent finding what a
 tool reports for free. PROMPT.md's PLAN section makes this a gate before
@@ -305,7 +332,8 @@ evidence *least disconfirms* — before any verdict (see `PROMPT.md`, CHECK).
 - Apply all fixes
 - Verify (re-run the PLAN entry checks)
 - Retro: scorecard, gap analysis, defect prevention
-- If fixes were applied → cycle back to PLAN
+- If fixes were applied → cycle back to PLAN, on the same yes
+- Write the answer to your question at the top of the review
 
 **Done when a full cycle produces zero new Major Fix outcomes AND the
 review states an Exit Estimate** — the estimated Major defects remaining,
@@ -404,6 +432,13 @@ The following AI systems contributed to the development of Diffract:
 - **Google DeepResearch** (Gemini 3.1 Pro) — External research (RQ2) that
   identified structural anti-manipulation mechanisms from aviation, nuclear,
   medicine, and legal industries.
+- **Claude** (Anthropic, in Claude Code) — Since August 2026: helped to write and
+  revise the protocol, the documentation, the scripts and their tests, reviewed
+  changes, and helped to set up the calibration runs. Both reviewers in the latest
+  run are Claude models as well.
+
+Models from Mistral, OpenAI, Google and xAI prepared or graded that run.
+[RQ6](docs/research/rq6-calibration-run-0.6.0.md) says which did what.
 
 ### Human Contribution
 

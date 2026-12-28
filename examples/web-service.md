@@ -13,10 +13,16 @@ The review itself ran on an earlier version; this file was first published with
 0.1.0. Its form is kept in step with the current version, so the version named
 above, in PLAN and in the Scorecard is that of the form.
 
+**Not yet.** The code builds and its tests pass, but it is not ready to be extracted
+as a reusable library as it was found. The most important findings: the mail sender
+depends on other parts of the service, a phone number is written to the logs, the login
+cookie has no expiry of its own, and callers cannot tell a temporary failure of another
+service from other errors. These were fixed in this review.
+
 ## PLAN
 
-Entry checks ran first: `go build ./...`, `go test ./...`, `go vet ./...`
-— all pass.
+Entry checks to run after the yes, because they execute the project's own code:
+`go build ./...`, `go test ./...`, `go vet ./...`.
 
 ```
 Diffract: 0.7.0
@@ -25,8 +31,10 @@ Diffract: 0.7.0
 ⚖️ Integrity: file:line evidence per lens. Cognitive anchoring required.
 ```
 
-> **Reviewer:** Do these governors match your intent?
+> **Reviewer:** Do these governors match your intent, and may I run these three commands?
 > **User:** Yes — confirmed. Proceed.
+
+All three pass.
 
 ## DO
 

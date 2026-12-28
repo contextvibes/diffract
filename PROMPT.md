@@ -63,7 +63,17 @@ environment offers. Name each check and its result in the output.
 Review attention is the expensive
 resource; it must not be spent finding defects a tool reports for free.
 State the checks run and their results at the top of the review — a passed
-gate must be visible in the output, not assumed. For a review of the
+gate must be visible in the output, not assumed.
+
+**Ask before you run the artifact's own code.** A build, a test run and many
+linters execute code or configuration that the artifact brings, and it may do
+harm. Run a check that only reads the files now. For one that executes the
+artifact's code, name the exact command in the same message as the governors,
+so that one yes covers both, and run it after that yes and before DO. A request
+that already asks for the command is a yes. Without a yes, as in one-shot mode
+or when the user declines, do not run it.
+
+For a review of the
 Diffract repository itself, `scripts/check.py` implements these checks —
 and, in the same run, that repository's own release gates, which are not
 entry criteria: a lens-table diff between README and this file, and a
@@ -80,9 +90,10 @@ target-not-supplied row below governs. It takes the same rule as
 never one the artifact supplies. The outcomes follow from two tables.
 
 **First, classify each check by what is missing for it** — its tool, its
-target, or neither. The *tool* is whatever executes the check: tool
+target, a yes, or nothing. The *tool* is whatever executes the check: tool
 access, an installed linter, a network. The *target* is what the check
-reads: the artifact's build files, its links, its fences. One question
+reads: the artifact's build files, its links, its fences. The *yes* is the one
+above, for a check that executes the artifact's code. One question
 settles each check, asked in this order, and the first yes decides:
 
 | # | Test | The check is |
@@ -90,15 +101,16 @@ settles each check, asked in this order, and the first yes decides:
 | 1 | Does the artifact contain nothing of the kind this check reads — no build to run, no link to resolve? | **inapplicable**: target missing from the artifact itself |
 | 2 | Does the check reach for a file you were not given, while the requester has declared the artifact a subset of a larger repository — as in every blind run this instrument uses for its own calibration? | **not run: target not supplied** |
 | 3 | Is the tool missing — no tool access, no such tool installed, no network at all — for a check whose target you hold? | **not run: no tool** |
-| 4 | None of the above: the tool and the target are both present. | **run**, and it passes or fails |
+| 4 | Does the check execute the artifact's own code, and nobody said yes to it? | **not run: no yes** |
+| 5 | None of the above: nothing is missing. | **run**, and it passes or fails |
 
 A check whose tool and target are both missing is settled by its target,
 rows 1 and 2: with nothing to run against, the tool cannot change the
 outcome. A check that reaches for a file you were not given, when nothing
-declared the artifact a subset, is row 4 and fails — a reference to a file
+declared the artifact a subset, is row 5 and fails — a reference to a file
 that is not there is what a link check exists to find, and a reviewer
 cannot tell it from a file left out of what it was given unless the
-requester says which. A network check fails under row 4 only once the
+requester says which. A network check fails under row 5 only once the
 network is reachable: no network at all is row 3, and a request that
 reached the network and failed on a URL the artifact does not own is a
 failure outside the artifact's control. A check that reads many targets —
@@ -119,9 +131,10 @@ this order — the first that applies:
 | Nothing failed, at least one check ran, and every other check was inapplicable | State each check's result individually, the inapplicable ones included, and proceed | none |
 
 In the partial tag, `<checks not run>` names each check not run and what
-was missing for it — `no tool` or `target not supplied` — because the two
-are different claims: one says the environment could not run the check,
-the other that the reviewer was not given what it would have run on. A
+was missing for it — `no tool`, `target not supplied` or `no yes` — because
+these are different claims: the environment could not run the check, the
+reviewer was not given what it would have run on, or nobody agreed to run
+the artifact's code. A
 partial gate is not a waiver, and it does not claim the unrun checks
 would have passed. Every check that was not run, and every inapplicable
 one, is recorded in the Gap Analysis.
@@ -441,7 +454,10 @@ governor applies and why. Update the CHECK table. The user sets the Compass
    for non-code, the deterministic checks named there — and report their
    results
 3. Produce **scorecard**, **gap analysis**, and **defect prevention**
-4. If fixes were applied → **cycle back to PLAN**
+4. If fixes were applied → **cycle back to PLAN**. The agreed governors stand,
+   and the user's yes covers the later cycles, with the same commands: say that
+   the next cycle starts, and go on without waiting. Ask again only when a
+   governor, the scope or a command changes
 
 *If you cannot apply fixes — no tool access (no file editing, no
 terminal), or a requester who commissioned a review-only run, as blind
@@ -480,6 +496,14 @@ distinguishable from a converged one in the calibration record.
 Zero new Major `Fix` outcomes is a claim about the reviewer; the Exit
 Estimate is the claim about the artifact. An exit with neither an estimate nor the tag is
 incomplete.
+
+#### Answer
+
+Open the review, above everything else, with two to four sentences that answer
+the Compass: "yes", "no" or "not yet" where it asks a question, and otherwise
+whether the artifact meets the goal. Name the Major findings to settle first. If
+the review cannot answer it, say so and why. Write for a reader who does not know
+Diffract, without the terms of this file. Write it last, when the verdicts are in.
 
 #### Scorecard
 
