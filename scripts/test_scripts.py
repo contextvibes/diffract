@@ -1256,9 +1256,15 @@ class Fixtures(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn('NOTE: SUB-2: Line(s) is not read as', out)
 
+    def older_web(self):
+        """The example as a review made before the index block."""
+        text, count = re.subn(r'\| Instrument \| Diffract [\d.]+ \|', '| Instrument | Diffract 0.5.2 |', read(WEB))
+        self.assertEqual(count, 1)
+        return text
+
     def test_77_without_the_artifact(self):
         # Without its block, which would disagree with the changed cell.
-        text, cite = read(WEB).split('```json diffract-index')[0], 'Subtract | 1 | accesslog.go:17 |'
+        text, cite = self.older_web().split('```json diffract-index')[0], 'Subtract | 1 | accesslog.go:17 |'
         self.assertIn(cite, text)
         for cell, code, note in (('', 1, 0), ('banana', 0, 1), ('accesslog.go:9000', 0, 0)):
             with self.subTest(cell):
@@ -1663,7 +1669,7 @@ class Fixtures(unittest.TestCase):
         self.assertLess(len(failures[0]), 200)
 
     def test_43_an_older_review_with_a_block_keeps_the_older_rule(self):
-        text, cite = read(WEB), 'Subtract | 1 | accesslog.go:17 |'
+        text, cite = self.older_web(), 'Subtract | 1 | accesslog.go:17 |'
         self.assertIn(cite, text)
         for cell in ('accesslog.go ¶ 17', 'banana'):
             with self.subTest(cell):

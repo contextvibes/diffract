@@ -1,6 +1,6 @@
 # Example: Web Service Review
 
-> Written against [Diffract v0.5.2](../PROMPT.md).
+> Written against [Diffract v0.6.0](../PROMPT.md).
 
 This is an anonymized example of a full Diffract cycle applied to a
 web service (Go) that calls third-party APIs, sends outbound mail,
@@ -19,7 +19,7 @@ Entry checks ran first: `go build ./...`, `go test ./...`, `go vet ./...`
 — all pass.
 
 ```
-Diffract: 0.5.2
+Diffract: 0.6.0
 🧭 Compass: "Is this code ready to be extracted as a reusable library?"
 🐍 Cobra:   Cautious — library-grade bar; skip only where fixing breaks a published contract.
 ⚖️ Integrity: file:line evidence per lens. Cognitive anchoring required.
@@ -213,7 +213,7 @@ Counts below are derived from the [FINDINGS INDEX](#findings-index).
 |--------|-------|
 | Reviewer | anonymized (AI reviewer; configuration withheld with the project details) |
 | Artifact | anonymized web service repository (identifying details withheld; no public hash) |
-| Instrument | Diffract 0.5.2 |
+| Instrument | Diffract 0.6.0 |
 | Governors | 🧭 "Is this code ready to be extracted as a reusable library?" · 🐍 Library/Framework · ⚖️ file:line + anchoring |
 | Entry checks | `go build ./...`, `go test ./...`, `go vet ./...` — all pass |
 | Findings raised | 15 |

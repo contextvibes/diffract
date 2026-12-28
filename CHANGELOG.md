@@ -14,7 +14,33 @@ never cut as a release; v0.2.0 is the first tagged version.
 A pushed `vX.Y.Z` tag publishes the GitHub Release from that version's entry
 here, by `scripts/release_notes.py` in `.github/workflows/release.yml`.
 
-## [Unreleased]
+## [0.6.0] — 2026-12-28
+
+**A review made under 0.6.0 needs one thing more: a block of JSON below its
+Findings Index.** Without it `check_review.py` fails the review. A review that
+names an older version in its `Instrument` row needs none. `PROMPT.md` changes in
+more than its version line this time, so a reviewer has something new to do, and
+a result measured with an older version says nothing about this one.
+
+What a reviewer does differently: repeat the rows of the index in the block, by
+hand or with `render_scorecard.py --index-block`; cite only lines that exist; use
+an ID once; write the cycle as a number; and leave a blank line under the
+Findings Index and the Scorecard.
+
+**A review that passed 0.5.2's scripts may fail these, whatever its version.**
+These shapes passed and fail now:
+
+- a `Cycle` cell that is not a whole number from 1, or an empty `Line(s)` cell;
+- a block in an older review that is wrong. It did not have to be there;
+- a fence under a list item whose content stands further left than the item's
+  text;
+- a wrong quote from a path with a space in it, which used to go unread.
+
+`score_seeds.py` also refuses cells that it scored before; they are listed below.
+Sound reviews that failed and pass now are those that quote from a path with a
+space, those with code under a list item, and those of a file that ends its lines
+with bare carriage returns. Both lists come from running both versions on altered
+copies of a good review, so there may be more.
 
 **A review ends with its Findings Index as data.** Below the table stands a block,
 `json diffract-index`, that repeats its rows as JSON, so a tool can read the
@@ -28,12 +54,14 @@ meant.
 review has none, and exits 1 as for any change. It refuses, with exit 2, where it
 would have to choose for the reviewer: a block that differs from the table in
 more than `Line(s)` or cannot be read, and a `Line(s)` cell that it cannot read as
-places.
+places. It never rewrites a block that is there, so `SKILL.md` says to delete the
+old one after correcting the table.
 
 The block is asked for from 0.6.0. An older review passes without one, so the two
 frozen 0.3.0 reviews stay as they are: they are evidence of what that version
 produced, and editing them would destroy it. `examples/web-service.md` carries a
-block. A review with a block also passes the scripts of 0.5.2.
+block and moves to 0.6.0 with the version, because it shows the current form and
+carries no hash. A review with a block also passes the scripts of 0.5.2.
 
 Three rules come with it, because the table and the block can only be compared
 when both can be read:
@@ -142,6 +170,39 @@ it does not see a line or a second file inside the text of one, as in
 to be in only one of them. And a cell can be read as something else that fits:
 `spec.md:1,201` as lines 1 and 201, or the `:2` in `spec.md:84; :2` as a line of
 `spec.md`.
+
+### Validation
+
+- **Regression tests.** 51 were added, which makes 156, and they pass.
+- **0.5.2 against 0.6.0.** Both versions of `check_review.py` and `score_seeds.py`
+  ran on altered copies of two published reviews. The lists at the top of this
+  entry come from that run.
+- **Generated reviews.** 120,000 one-row indexes were written with their block,
+  half of them with odd file names and headings. No sound one failed, and no
+  place that was changed in the block passed without a note or a failure. Those
+  with ordinary names got no note; of those with odd names about six in ten did.
+- **The block by hand.** On an earlier wording, two models wrote twelve blocks,
+  196 rows, from a finished table and the text of `PROMPT.md` alone. All twelve
+  agree with their tables.
+
+Not tested: a whole review made under 0.6.0 by a person or a model. No Diffract
+review was run with this version, so it says nothing about whether reviews get
+better, and nothing about calibration. The scripts ran on macOS and, in CI, on
+Linux; Windows is untried.
+
+Known gaps in what is new:
+
+- a difference in `Line(s)` is only a note, so somebody has to read it. It may
+  become a failure once reviews have shown that the notes are reliable;
+- a heading that itself reads as two places, such as `A; b.md:4`, can be written
+  as two places in the block, and no script says so;
+- a second block that is opened another way, with `~~~` or four backticks, is not
+  read, so nothing reports what it says;
+- a file whose real name holds a backtick is reported as not supplied, and its
+  lines are not checked.
+
+The block is one part of #43; the rest of it stays deferred, and so do #22, #23
+and #26, as described in the entry for 0.5.0.
 
 ## [0.5.2] — 2026-12-27
 
